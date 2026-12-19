@@ -1,0 +1,6 @@
+{
+  "name": "chess-shorts-engine",
+  "private": true,
+  "description": "Renders the chess shorts in headless Chrome.",
+  "dependencies": { "playwright": "1.49.1" }
+}
