@@ -1,0 +1,183 @@
+// =====================================================================================
+//  More scenes: life-story tangents, the regret beat, multi-move boards, lesson boards.
+//  Loaded after scenes.js. Same S interface (see scenes.js).
+// =====================================================================================
+const GIRL = { cols: ['#e86aa6', '#e86aa6'], hat: 'none', belt: false };
+const RIDER = { cols: ['#d32f2f', '#d32f2f'], hat: 'none', belt: false };
+function cap(ctx, x, y, s, flip = 1, c = '#d32f2f') { const [hx, hy, hr] = HEADP(x, y, s); ctx.beginPath(); ctx.arc(hx, hy - hr * .15, hr * 1.02, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); fillStroke(ctx, c, 6); rrect(ctx, flip > 0 ? hx - hr * .1 : hx - hr * 1.5, hy - hr * .28, hr * 1.6, hr * .22, hr * .1); fillStroke(ctx, c, 6); }
+CAST.girl = GIRL;
+function girl(ctx, x, y, s, extra = {}) { bun(ctx, x, y, s, extra.flip || 1); drawStick(ctx, C(GIRL, Object.assign({ x, y, s }, extra))); }
+
+// several plies on one board.  params: plies [first, last] (inclusive), at [words or fractions per ply], title, hl, fx (same as board_move)
+SCENES.board_seq = {
+  steps(S) {
+    const [a, b] = S.p.plies, n = b - a + 1, at = S.p.at || [];
+    return Array.from({ length: n }, (_, k) => { const land = S.at(at[k], (k + 1) / (n + 1)); return { ply: a + k, land, t0: Math.max(S.t0 + .1, land - .55) }; });
+  },
+  draw(ctx, S) {
+    boardBG(ctx); pushIn(ctx, S.lt, 540, 700, .012); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
+    const steps = this.steps(S); let pos = posAfter(steps[0].ply), moving = null, last = null;
+    for (const st of steps) {
+      const u = EP.moves[st.ply];
+      if (S.t >= st.land) { pos = applyUci(pos, u); last = u.slice(2, 4); }
+      else if (S.t > st.t0) { moving = { st, u }; break; } else break;
+    }
+    const shown = Object.assign({}, pos); let piece = null;
+    if (moving) { piece = shown[moving.u.slice(0, 2)]; delete shown[moving.u.slice(0, 2)]; }
+    const hl = (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]);
+    if (last && !S.p.hl) hl.push([last, col('green')]);
+    const at = drawBoard(ctx, BX, BY, BS, shown, { hl });
+    if (moving && piece) { const { st, u } = moving, p = clamp((S.t - st.t0) / (st.land - st.t0)), e = ease(p), A = at(u.slice(0, 2)), B = at(u.slice(2, 4)), hop = Math.sin(p * Math.PI);
+      drawPiece(ctx, piece.toLowerCase(), lerp(A[0], B[0], e), lerp(A[1], B[1], e) + SQ * .38 - hop * 70, SQ * .78 * (1 + hop * .3), piece === piece.toUpperCase(), { shadow: false }); }
+    SCENES.board_move.fxDraw.call(this, ctx, S, at, S.t0 + .6 * S.d);
+  },
+  cues(S) { return this.steps(S).map(st => ['click', st.land, .6]).concat(SCENES.board_move.fxCues(S, S.t0 + .6 * S.d)); },
+};
+// a still position with marks.  params: ply, title, marks [{sq, mark: tick|cross}], hl, fx, arrows [[from,to,colour]]
+SCENES.board_static = {
+  draw(ctx, S) {
+    boardBG(ctx); pushIn(ctx, S.lt, 540, 700, .012); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
+    const hl = (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]);
+    const at = drawBoard(ctx, BX, BY, BS, posAfter(S.p.ply ?? 0), { hl });
+    (S.p.arrows || []).forEach(([a, b, c], k) => { const q = clamp((S.lt - .3 - k * .25) / .4); if (q > 0) moveArrow(ctx, at(a), at(b), c === 'green' ? '#3fa35b' : '#e0392f', 26, q); });
+    (S.p.marks || []).forEach((m, k) => {
+      const q = backOut(clamp((S.t - S.at(m.at, .15 + k * .06)) / .25)); if (q <= 0) return; const [x, y] = at(m.sq);
+      ctx.save(); ctx.translate(x + SQ * .28, y - SQ * .28); ctx.scale(q, q); circle(ctx, 0, 0, 30); fillStroke(ctx, m.mark === 'tick' ? '#3fa35b' : '#e0392f', 6);
+      if (m.mark === 'tick') { line(ctx, -13, 0, -3, 11, 8, '#fff'); line(ctx, -3, 11, 14, -11, 8, '#fff'); } else { line(ctx, -11, -11, 11, 11, 8, '#fff'); line(ctx, 11, -11, -11, 11, 8, '#fff'); }
+      ctx.restore();
+    });
+    SCENES.board_move.fxDraw.call(this, ctx, S, at, S.t0 + .4 * S.d);
+  },
+  cues(S) { return (S.p.marks || []).map((m, k) => ['pop', S.at(m.at, .15 + k * .06), .3]).concat(SCENES.board_move.fxCues(S, S.t0 + .4 * S.d)); },
+};
+// the fx painter shared by every board scene (moved out of board_move.draw so seq/static can use it)
+SCENES.board_move.fxDraw = function (ctx, S, at, deflt) {
+  for (const f of S.p.fx || []) {
+    const ft = S.at(f.at, null) ?? deflt, q = clamp((S.t - ft) / .25); if (q <= 0) continue;
+    if (f.kind === 'scope') { const c = at(f.sq || S.lastTo); ctx.save(); ctx.globalAlpha = q; ctx.lineWidth = 8; ctx.strokeStyle = '#e0392f'; circle(ctx, c[0], c[1], SQ * .8); ctx.stroke(); line(ctx, c[0] - SQ, c[1], c[0] + SQ, c[1], 6, '#e0392f'); line(ctx, c[0], c[1] - SQ, c[0], c[1] + SQ, 6, '#e0392f'); ctx.restore(); }
+    if (f.kind === 'laser' || f.kind === 'line') { const A = at(f.from || S.lastTo), B = at(f.to); ctx.save(); if (f.kind === 'laser') { ctx.setLineDash([24, 16]); ctx.lineDashOffset = -S.t * 120; } line(ctx, A[0], A[1], lerp(A[0], B[0], q), lerp(A[1], B[1], q), 10, f.color === 'green' ? '#3fa35b' : '#ff3b30'); ctx.restore(); }
+    if (f.kind === 'arrow') moveArrow(ctx, at(f.from || S.lastTo), at(f.to), f.color === 'green' ? '#3fa35b' : '#e0392f', 26, q);
+    if (f.kind === 'mate') { const k = at(f.king), s = backOut(clamp((S.t - ft) / .3)); ctx.save(); ctx.translate(k[0], k[1] + 40); ctx.scale(s, s); burst(ctx, 0, 0, 70, 9, '#ffd23a', 4); text(ctx, '#', 0, 4, 70, INK, INK, 0, 'Poppins', 700); ctx.restore();
+      if (S.t - ft < .12) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+    if (f.kind === 'stamp') stamp(ctx, 540, f.y || 215, f.text, clamp((S.t - ft) / .15), f.color === 'gold' ? '#f2b52a' : 'rgba(205,40,40,.95)', 96);
+    if (f.kind === 'glow') { const c = at(f.sq), g = .5 + .5 * Math.sin(S.t * 8); ctx.save(); ctx.globalAlpha = q * (.5 + .5 * g); ctx.lineWidth = 12; ctx.strokeStyle = '#ffd23a'; circle(ctx, c[0], c[1], SQ * .62); ctx.stroke(); ctx.restore(); }
+  }
+};
+SCENES.board_move.fxCues = function (S, deflt) {
+  return (S.p.fx || []).map(f => { const ft = S.at(f.at, null) ?? deflt;
+    return f.kind === 'scope' ? ['pop', ft, .35] : f.kind === 'laser' ? ['laser', ft, .2] : f.kind === 'mate' ? ['ding', ft, .3] : f.kind === 'stamp' ? ['thud', ft, .6] : f.kind === 'glow' ? ['pop', ft, .2] : ['click', ft, .3]; });
+};
+
+// ---- comedy scenes ----
+// a 2-minute noodle pot loses a race to the chess clock.  params: label
+SCENES.maggi = {
+  draw(ctx, S) {
+    roomBG(ctx, '#ffe7b8', '#c98a4b'); pushIn(ctx, S.lt, 540, 800, .02);
+    rrect(ctx, 120, 1010, 840, 40, 10); fillStroke(ctx, '#8a5531', 8);
+    rrect(ctx, 120, 860, 60, 26, 12); fillStroke(ctx, '#3b3f4a', 6); rrect(ctx, 460, 860, 60, 26, 12); fillStroke(ctx, '#3b3f4a', 6); rrect(ctx, 160, 820, 320, 190, 40); fillStroke(ctx, '#9aa1ad', 8); ellipse(ctx, 320, 820, 160, 30); fillStroke(ctx, '#6d7480', 8); ellipse(ctx, 320, 822, 140, 22); fillStroke(ctx, '#f2c14e', 5);
+    for (let i = 0; i < 6; i++) { ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = '#d99a2b'; ctx.beginPath(); const x = 230 + i * 34; ctx.moveTo(x, 815); ctx.quadraticCurveTo(x + 20, 800 + Math.sin(S.t * 6 + i) * 8, x + 40, 815); ctx.stroke(); ctx.restore(); }
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.globalAlpha = .55; ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.beginPath(); const sx = 260 + i * 60, yy = 760 - ((S.lt * 140 + i * 50) % 220); ctx.moveTo(sx, yy); ctx.quadraticCurveTo(sx + 30, yy - 50, sx, yy - 100); ctx.stroke(); ctx.restore(); }
+    const left = Math.max(0, 120 - Math.floor(S.lt * 9)); text(ctx, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`, 320, 560, 110, '#fff', INK, 12, 'Poppins', 700);
+    rrect(ctx, 600, 780, 330, 220, 24); fillStroke(ctx, '#2b2f4a', 8); rrect(ctx, 630, 820, 120, 90, 12); fillStroke(ctx, '#f6f2ea', 6); rrect(ctx, 780, 820, 120, 90, 12); fillStroke(ctx, '#f6f2ea', 6);
+    text(ctx, '0:02', 690, 866, 44, INK, INK, 0, 'Poppins', 700); text(ctx, '#', 840, 866, 52, '#e0392f', INK, 0, 'Poppins', 700);
+    stamp(ctx, 765, 600, S.p.label || 'WINNER', clamp((S.t - S.at(S.p.stampAt, .55)) / .15), '#f2b52a', 80);
+  },
+  cues: S => [['thud', S.at(S.p.stampAt, .55), .5]],
+};
+// hero hands the friend the white pieces with a smug smile
+SCENES.handover = {
+  draw(ctx, S) {
+    parkBG(ctx, S.t); pushIn(ctx, S.lt, 540, 900, .02);
+    const k = easeOut(clamp(S.lt / .8)), bx = lerp(420, 640, k);
+    drawStick(ctx, C(HERO, { x: 300, y: 1400, s: 760, face: { eyes: 'smug', mouth: 'smirk', look: [.8, 0] }, arms: { L: [.3, -.1], R: [1.5, -.2] } }));
+    drawStick(ctx, C(DOST, { x: 820, y: 1400, s: 760, flip: -1, face: { eyes: 'happy', mouth: 'grin', look: [-.8, 0] }, arms: { L: [.3, -.1], R: [1.5, -.2] } }));
+    rrect(ctx, bx - 100, 880, 200, 120, 14); fillStroke(ctx, '#c98a4b', 8);
+    ['k', 'q', 'n'].forEach((p, i) => drawPiece(ctx, p, bx - 55 + i * 55, 900, 90, true, { shadow: false }));
+    tableBoard(ctx, START);
+  },
+  cues: S => [['pop', S.t0 + .6, .3]],
+};
+// a character flexing with sparkles (over-confident).  params: who
+SCENES.flex = {
+  draw(ctx, S) {
+    const g = ctx.createRadialGradient(540, 760, 80, 540, 760, 1100); g.addColorStop(0, '#ffcf6b'); g.addColorStop(1, '#e07a2b'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    pushIn(ctx, S.lt, 540, 800, .03); const b = Math.sin(S.t * 6);
+    drawStick(ctx, C(CAST[S.p.who || 'dost'], { x: 540, y: 1420, s: 860, face: { eyes: 'smug', mouth: 'grin' }, arms: { L: [2.3 + b * .15, 1.6], R: [2.3 + b * .15, 1.6] } }));
+    sparkle(ctx, 250, 520, 50, 1); sparkle(ctx, 830, 470, 40, 1); sparkle(ctx, 880, 900, 30, 1);
+    if (S.p.label) text(ctx, S.p.label, 540, 270, 90, '#fff', INK, 14, 'Poppins', 700);
+  },
+  cues: S => [['pop', S.t0 + .2, .3]],
+};
+// a character holding something up like a trophy (e.g. the queen).  params: who, piece, white
+SCENES.trophy = {
+  draw(ctx, S) {
+    const g = ctx.createRadialGradient(540, 700, 50, 540, 760, 1200); g.addColorStop(0, '#fff0a8'); g.addColorStop(1, '#f2a92a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(540, 600); ctx.rotate(S.t * .25); for (let i = 0; i < 16; i++) { ctx.rotate(TAU / 16); ctx.beginPath(); ctx.moveTo(-50, 0); ctx.lineTo(50, 0); ctx.lineTo(0, -1600); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fill(); } ctx.restore();
+    const j = Math.abs(Math.sin(S.lt * 6)) * .03;
+    drawStick(ctx, C(CAST[S.p.who || 'dost'], { x: 540, y: 1420, s: 820, bob: -j, face: { eyes: 'happy', mouth: 'grin' }, arms: POSE.handsUp.arms }));
+    drawPiece(ctx, S.p.piece || 'q', 540, lerp(900, 560, backOut(clamp(S.lt / .45))) - j * 820, 230, S.p.white !== false, { shadow: false });
+    if (S.p.label) text(ctx, S.p.label, 540, 230, 84, '#fff', INK, 14, 'Poppins', 700);
+  },
+  cues: S => [['ding', S.t0 + .3, .25]],
+};
+// a character googling on a phone.  params: who, query
+SCENES.googling = {
+  draw(ctx, S) {
+    ctx.fillStyle = '#3d3566'; ctx.fillRect(0, 0, W, H); pushIn(ctx, S.lt, 540, 800, .03);
+    drawStick(ctx, C(CAST[S.p.who || 'dost'], { x: 400, y: 1900, s: 1300, shadow: false, face: { eyes: 'half', mouth: 'frown', look: [.7, .6] } }));
+    ctx.save(); ctx.translate(800, 1040); ctx.rotate(-.12); rrect(ctx, -170, -320, 340, 640, 40); fillStroke(ctx, '#1c1c24', 10); rrect(ctx, -145, -285, 290, 570, 20); ctx.fillStyle = '#fff'; ctx.fill();
+    rrect(ctx, -125, -230, 250, 70, 35); fillStroke(ctx, '#f1f3f4', 4); const q = S.p.query || 'chess kaise khelte hain', n = Math.floor(clamp(S.lt / 1.6) * q.length);
+    ctx.font = '700 24px Poppins'; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const shown = q.slice(0, n); const words = shown.split(' '); let lineTxt = '', y = -195, lines = [];
+    words.forEach(w => { if (ctx.measureText(lineTxt + w).width > 210) { lines.push(lineTxt); lineTxt = ''; } lineTxt += w + ' '; }); lines.push(lineTxt);
+    lines.slice(0, 2).forEach((l, i) => ctx.fillText(l, -105, y + i * 0 + (lines.length > 1 ? (i - .5) * 26 : 0)));
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = '#e3e6ea'; ctx.fillRect(-120, -110 + i * 80, 240, 18); ctx.fillRect(-120, -82 + i * 80, 170, 14); }
+    ctx.restore();
+  },
+  cues: S => [['click', S.t0 + .2, .2], ['click', S.t0 + .5, .2], ['click', S.t0 + .8, .2]],
+};
+
+// ---- life-story tangents (end on a deadpan look; pair with "regret": true) ----
+// hero catches his girlfriend with a delivery guy.  params: turnAt (word when the hero turns to camera)
+SCENES.tangent_delivery = {
+  draw(ctx, S) {
+    roomBG(ctx, '#d6ecf7', '#b9a48a');
+    rrect(ctx, 600, 430, 330, 870, 10); fillStroke(ctx, '#8a5531', 10); rrect(ctx, 628, 465, 274, 835, 6); fillStroke(ctx, '#f6e7cf', 6);
+    const turned = S.t > S.at(S.p.turnAt, .7);
+    rrect(ctx, 820, 940, 150, 140, 12); fillStroke(ctx, '#e0392f', 8); line(ctx, 830, 990, 960, 990, 6, '#b52a22');
+    drawStick(ctx, C(RIDER, { x: 840, y: 1400, s: 640, flip: -1, face: { eyes: 'happy', mouth: 'grin', look: [-.7, 0] }, arms: { L: [.3, -.1], R: [2.2, -1.2] } })); cap(ctx, 840, 1400, 640, -1);
+    girl(ctx, 600, 1400, 600, { face: { eyes: 'wide', mouth: 'o', look: [-1, 0] }, flip: 1 });
+    drawStick(ctx, C(HERO, { x: 230, y: 1420, s: 720, face: turned ? { eyes: 'half', mouth: 'flat', look: [0, 0] } : { eyes: 'wide', mouth: 'o', look: [1, 0], browUp: 1.4 }, arms: { L: [.2, -.05], R: [.2, -.05] } }));
+    if (!turned) heart(ctx, 720, 640 - (S.lt * 40) % 100, 34, '#ff5c8a');
+  },
+  cues: S => [['thud', S.at(S.p.turnAt, .7), .4]],
+};
+// a friend paying EMI on a phone while the girlfriend walks away.  params: turnAt
+SCENES.tangent_emi = {
+  draw(ctx, S) {
+    parkBG(ctx, S.t);
+    const gx = lerp(900, 1300, easeIn(clamp((S.lt - .4) / (S.d * .6))));
+    girl(ctx, gx, 1380, 560, { flip: -1, face: { eyes: 'half', mouth: 'flat', look: [1, 0] } });
+    const turned = S.t > S.at(S.p.turnAt, .7);
+    drawStick(ctx, C(DOST, { x: 330, y: 1420, s: 780, face: turned ? { eyes: 'half', mouth: 'frown', look: [0, 0] } : { eyes: 'wide', mouth: 'o', look: [1, .2] }, arms: { L: [.3, -.1], R: [1.7, -1.2] } }));
+    ctx.save(); ctx.translate(640, 640); ctx.rotate(.1); rrect(ctx, -110, -200, 220, 400, 28); fillStroke(ctx, '#1c1c24', 8); rrect(ctx, -92, -175, 184, 350, 14); ctx.fillStyle = '#fff'; ctx.fill();
+    text(ctx, 'EMI', 0, -110, 50, '#e0392f', INK, 0, 'Poppins', 700); const k = Math.min(24, 3 + Math.floor(S.lt * 5)); text(ctx, `${k}/24`, 0, -30, 60, INK, INK, 0, 'Poppins', 700);
+    rrect(ctx, -70, 30, 140, 22, 10); ctx.fillStyle = '#e3e6ea'; ctx.fill(); rrect(ctx, -70, 30, 140 * k / 24, 22, 10); ctx.fillStyle = '#e0392f'; ctx.fill(); ctx.restore();
+  },
+  cues: () => [],
+};
+// friend at a wedding buffet, a heart pops with a girl, then a wedding card.  params: cardAt
+SCENES.tangent_shaadi = {
+  draw(ctx, S) {
+    roomBG(ctx, '#fbe3a6', '#b0603a');
+    for (let g = 0; g < 2; g++) for (let i = 0; i < 18; i++) { circle(ctx, i * 62, 120 + g * 70 + Math.sin(i / 17 * Math.PI) * 90, 22); fillStroke(ctx, g ? '#f2b52a' : '#f28c28', 4); }
+    drawStick(ctx, C(DOST, { x: 330, y: 1420, s: 720, face: { eyes: 'happy', mouth: 'grin', look: [1, 0] }, arms: { L: [.4, -.1], R: [1.4, -.9] } }));
+    ellipse(ctx, 330 + 175, 1420 - 720 * .5, 90, 26); fillStroke(ctx, '#fff', 6);
+    girl(ctx, 760, 1420, 620, { flip: -1, face: { eyes: 'happy', mouth: 'smile', look: [-1, 0] } });
+    const hp = backOut(clamp((S.lt - .5) / .3)); if (hp > 0) { ctx.save(); ctx.translate(545, 560); ctx.scale(hp, hp); heart(ctx, 0, 0, 80); ctx.restore(); }
+    const cp = clamp((S.t - S.at(S.p.cardAt, .62)) / .35);
+    if (cp > 0) { ctx.save(); ctx.translate(540, lerp(1900, 760, easeOut(cp))); ctx.rotate(-.05); rrect(ctx, -330, -260, 660, 520, 18); fillStroke(ctx, '#c2185b', 10); rrect(ctx, -300, -230, 600, 460, 12); fillStroke(ctx, '#fff3e0', 6);
+      text(ctx, 'SHAADI', 0, -120, 96, '#c2185b', INK, 0, 'Lora', 700); heart(ctx, 0, 10, 50); text(ctx, 'YOU ARE INVITED', 0, 130, 44, INK, INK, 0, 'Poppins', 700); ctx.restore(); }
+  },
+  cues: S => [['pop', S.t0 + .5, .3], ['whoosh', S.at(S.p.cardAt, .62), .2]],
+};

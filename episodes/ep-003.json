@@ -1,0 +1,361 @@
+{
+  "id": 3,
+  "topic": "Legal's Mate: give the queen, still win",
+  "post": {
+    "title": "रानी दे दी, फिर भी जीत गया 👑 Legal's Mate | Chess Trick",
+    "description": "Queen sacrifice karke checkmate: Legal's Mate (1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6? 5.Nxe5!! Bxd1?? 6.Bxf7+ Ke7 7.Nd5#). Agar dost rani na khaaye aur 5...dxe5 khele, toh 6.Qxg4 aur tu ek pyaada aage. #chess #chesstricks #shorts #legalsmate #chessindia",
+    "tags": [
+      "chess",
+      "legals mate",
+      "queen sacrifice",
+      "chess in hindi",
+      "chess tricks",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "d7d6",
+    "f1c4",
+    "c8g4",
+    "b1c3",
+    "g7g6",
+    "f3e5",
+    "g4d1",
+    "c4f7",
+    "e8e7",
+    "c3d5"
+  ],
+  "lines": [
+    {
+      "text": "Rani de do... aur phir bhi jeet jao. Isse kehte hain asli sigma move.",
+      "tts": "रानी दे दो... और फिर भी जीत जाओ। इसे कहते हैं असली sigma move।",
+      "tts_free": "रानी दे दो, और फिर भी जीत जाओ। इसे कहते हैं असली सिग्मा मूव।",
+      "scenes": [
+        {
+          "type": "board_intro",
+          "title": "QUEEN SACRIFICE"
+        },
+        {
+          "type": "flex",
+          "from": "isse",
+          "who": "hero",
+          "label": "SIGMA MOVE"
+        }
+      ]
+    },
+    {
+      "text": "Shuruaat normal: pyaada e4, ghoda f3, oont c4.",
+      "tts": "शुरुआत नॉर्मल: प्यादा e4, घोड़ा f3, ऊँट c4।",
+      "tts_free": "शुरुआत नॉर्मल: प्यादा ई फोर, घोड़ा एफ थ्री, ऊँट सी फोर।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            4
+          ],
+          "title": "THE OPENING",
+          "at": [
+            "e4",
+            0.32,
+            "f3",
+            0.66,
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dost ka oont aakar tere ghode ko pin kar deta hai. Matlab ghoda hila, toh peeche rani gayi. Tu shaanti se doosra ghoda c3 pe nikaal.",
+      "tts": "दोस्त का ऊँट आकर तेरे घोड़े को pin कर देता है। मतलब घोड़ा हिला, तो पीछे रानी गई। तू शांति से दूसरा घोड़ा c3 पे निकाल।",
+      "tts_free": "दोस्त का ऊँट आकर तेरे घोड़े को पिन कर देता है। मतलब घोड़ा हिला, तो पीछे रानी गई। तू शांति से दूसरा घोड़ा सी थ्री पे निकाल।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            5,
+            6
+          ],
+          "title": "THE PIN",
+          "at": [
+            "aakar",
+            "c3"
+          ],
+          "hl": [
+            [
+              "d1",
+              "gold",
+              "rani"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "line",
+              "from": "g4",
+              "to": "d1",
+              "at": "pin"
+            },
+            {
+              "kind": "stamp",
+              "text": "PIN",
+              "at": "matlab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur dost ek bekaar si chaal chalta hai: pyaada g6. Bas, yahi galti.",
+      "tts": "और दोस्त एक बेकार सी चाल चलता है: प्यादा g6। बस, यही गलती।",
+      "tts_free": "और दोस्त एक बेकार सी चाल चलता है: प्यादा जी सिक्स। बस, यही गलती।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 7,
+          "title": "HIS MOVE",
+          "land": "g6",
+          "hl": [
+            [
+              "g6",
+              "red"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "MISTAKE",
+              "at": "galti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab tu ghoda e5 par maar de. Haan, rani khuli chhod ke.",
+      "tts": "अब तू घोड़ा e5 पर मार दे। हाँ, रानी खुली छोड़ के।",
+      "tts_free": "अब तू घोड़ा ई फाइव पर मार दे। हाँ, रानी खुली छोड़ के।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 8,
+          "title": "KNIGHT TAKES",
+          "land": "e5",
+          "hl": [
+            [
+              "e5",
+              "green"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d1",
+              "at": "rani"
+            },
+            {
+              "kind": "line",
+              "from": "g4",
+              "to": "d1",
+              "at": "khuli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dost sochta hai, \"Free ki rani!\" aur turant kha leta hai.",
+      "tts": "दोस्त सोचता है, \"फ़्री की रानी!\" और तुरंत खा लेता है।",
+      "tts_free": "दोस्त सोचता है, फ़्री की रानी! और तुरंत खा लेता है।",
+      "scenes": [
+        {
+          "type": "trophy",
+          "who": "dost",
+          "piece": "q",
+          "label": "FREE KI RANI!"
+        },
+        {
+          "type": "board_move",
+          "from": "turant",
+          "ply": 9,
+          "title": "HE TAKES IT",
+          "land": "kha",
+          "hl": [
+            [
+              "d1",
+              "red"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Waise rani se yaad aaya... mere dost ne girlfriend ke liye EMI pe iPhone liya tha. EMI abhi bhi chal rahi hai... girlfriend nahi.",
+      "tts": "वैसे रानी से याद आया... मेरे दोस्त ने गर्लफ्रेंड के लिए EMI पे iPhone लिया था। EMI अभी भी चल रही है... गर्लफ्रेंड नहीं।",
+      "tts_free": "वैसे रानी से याद आया, मेरे दोस्त ने गर्लफ्रेंड के लिए ईएमआई पे आईफ़ोन लिया था। ईएमआई अभी भी चल रही है, गर्लफ्रेंड नहीं।",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_emi",
+          "turnAt": "nahi",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Khair... chess mein rani dene ka ghaata nahi hota. Ab oont f7 pe maar, check. Raja ke paas bhaagne ki sirf ek jagah bachti hai: e7.",
+      "tts": "ख़ैर... चेस में रानी देने का घाटा नहीं होता। अब ऊँट f7 पे मार, check। राजा के पास भागने की सिर्फ़ एक जगह बचती है: e7।",
+      "tts_free": "ख़ैर, चेस में रानी देने का घाटा नहीं होता। अब ऊँट एफ सेवन पे मार, चेक। राजा के पास भागने की सिर्फ़ एक जगह बचती है: ई सेवन।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            10,
+            11
+          ],
+          "title": "CHECK!",
+          "at": [
+            "check",
+            "e7"
+          ],
+          "hl": [
+            [
+              "f7",
+              "green",
+              "check"
+            ],
+            [
+              "e7",
+              "gold",
+              "jagah"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur doosra ghoda d5 pe. Checkmate.",
+      "tts": "और दूसरा घोड़ा d5 पे। चेकमेट।",
+      "tts_free": "और दूसरा घोड़ा डी फाइव पे। चेकमेट।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 12,
+          "title": "KNIGHT d5",
+          "land": "d5",
+          "hl": [
+            [
+              "d5",
+              "green"
+            ],
+            [
+              "e7",
+              "red",
+              "checkmate"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e7",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani gayi, par game tera. Isse kehte hain Legal's Mate.",
+      "tts": "रानी गई, पर गेम तेरा। इसे कहते हैं Legal's Mate।",
+      "tts_free": "रानी गई, पर गेम तेरा। इसे कहते हैं लीगल्स मेट।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "LEGAL'S MATE",
+          "sub": "queen gone, game won"
+        }
+      ]
+    },
+    {
+      "text": "Dost ke paas ab teri rani hai... aur zero aura.",
+      "tts": "दोस्त के पास अब तेरी रानी है... और ज़ीरो aura।",
+      "tts_free": "दोस्त के पास अब तेरी रानी है, और ज़ीरो ऑरा।",
+      "scenes": [
+        {
+          "type": "counter",
+          "label": "HIS AURA",
+          "value": 0,
+          "who": "dost",
+          "start": 10000
+        }
+      ]
+    },
+    {
+      "text": "Lekin sun, agar dost rani na khaaye aur ghoda maar de, toh tu uska oont g4 pe kha le. Tab bhi tu ek pyaada aage rahega.",
+      "tts": "लेकिन सुन, अगर दोस्त रानी ना खाए और घोड़ा मार दे, तो तू उसका ऊँट g4 पे खा ले। तब भी तू एक प्यादा आगे रहेगा।",
+      "tts_free": "लेकिन सुन, अगर दोस्त रानी ना खाए और घोड़ा मार दे, तो तू उसका ऊँट जी फोर पे खा ले। तब भी तू एक प्यादा आगे रहेगा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "uci": "d6e5",
+          "base": 9,
+          "title": "BUT IF...",
+          "land": "maar",
+          "hl": [
+            [
+              "e5",
+              "red"
+            ]
+          ]
+        },
+        {
+          "type": "board_move",
+          "from": "toh",
+          "uci": "d1g4",
+          "base": 9,
+          "pre": [
+            "d6e5"
+          ],
+          "title": "QUEEN TAKES g4",
+          "land": "kha",
+          "hl": [
+            [
+              "g4",
+              "green"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "+1 PAWN",
+              "at": "aage",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Follow kar le, kyunki is channel pe rani free mein milti hai... EMI pe nahi.",
+      "tts": "फ़ॉलो कर ले, क्योंकि इस चैनल पे रानी फ़्री में मिलती है... EMI पे नहीं।",
+      "tts_free": "फ़ॉलो कर ले, क्योंकि इस चैनल पे रानी फ़्री में मिलती है, ईएमआई पे नहीं।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Daily chess tricks",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

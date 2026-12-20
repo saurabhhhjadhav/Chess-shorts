@@ -55,6 +55,7 @@ function stamp(ctx, x, y, str, p, c = 'rgba(205,40,40,.95)', size = 120) {
   ctx.font = `700 ${size}px Poppins`; let w = ctx.measureText(str).width + 80; if (w > 940) { const k = 940 / w; ctx.scale(k, k); }
   rrect(ctx, -w / 2, -size * .7, w, size * 1.4, 22); ctx.lineWidth = 14; ctx.strokeStyle = c; ctx.stroke(); text(ctx, str, 0, 6, size, c, INK, 0, 'Poppins', 700); ctx.restore();
 }
+function stampDown(S) { return (S.p.fx || []).some(f => f.kind === 'stamp' && !f.y && S.t >= (S.at(f.at, null) ?? 1e9)); }
 function titleText(ctx, str, lt, y = 200, size = 80) { if (!str) return; const ts = backOut(clamp(lt / .35)); ctx.save(); ctx.translate(540, y); ctx.scale(ts, ts); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; if (w > 960) ctx.scale(960 / w, 960 / w); text(ctx, str, 0, 0, size, '#f2b52a', INK, 14, 'Poppins', 700); ctx.restore(); }
 const BX = 90, BY = 330, BS = 900, SQ = BS / 8;
 function boardBG(ctx) { const g = ctx.createRadialGradient(540, 700, 100, 540, 760, 1100); g.addColorStop(0, '#46507e'); g.addColorStop(1, '#1d1f33'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
@@ -109,11 +110,11 @@ SCENES.board_intro = {
 SCENES.board_move = {
   times(S) { const land = S.at(S.p.land, .35); return { land, t0: Math.max(S.t0 + .15, land - .65) }; },
   uci(S) { return S.p.uci || EP.moves[S.p.ply]; },
-  base(S) { return posAfter(S.p.uci ? (S.p.base || 0) : S.p.ply); },
+  base(S) { let b = posAfter(S.p.uci ? (S.p.base || 0) : S.p.ply); (S.p.pre || []).forEach(u => { b = applyUci(b, u); }); return b; },
   draw(ctx, S) {
     const { land, t0 } = this.times(S), u = this.uci(S), a = u.slice(0, 2), b = u.slice(2, 4);
     boardBG(ctx); const sk = (S.p.shake && S.t > land && S.t < land + .3) ? shake(S.t * 3, 12, 2, 3) : [0, 0]; ctx.translate(sk[0], sk[1]);
-    pushIn(ctx, S.lt, 540, 700, .015); titleText(ctx, S.p.title, S.lt, 200, 72);
+    pushIn(ctx, S.lt, 540, 700, .015); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
     const p = clamp((S.t - t0) / (land - t0)), e = ease(p), base = this.base(S), piece = base[a];
     const pos = p >= 1 ? applyUci(base, u) : Object.assign({}, base); if (p < 1) { delete pos[a]; if (p > .85) delete pos[b]; }
     const hl = (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]);
@@ -122,22 +123,11 @@ SCENES.board_move = {
     if (p < 1 && piece) { const A = at(a), B = at(b), hop = Math.sin(p * Math.PI);
       drawPiece(ctx, piece.toLowerCase(), lerp(A[0], B[0], e), lerp(A[1], B[1], e) + SQ * .38 - hop * 70, SQ * .78 * (1 + hop * .3), piece === piece.toUpperCase(), { shadow: false }); }
     if (p >= 1 && S.t - land < .3) { const B = at(b); ctx.save(); ctx.globalAlpha = 1 - (S.t - land) / .3; ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; circle(ctx, B[0], B[1], SQ * (.5 + (S.t - land) * 2)); ctx.stroke(); ctx.restore(); }
-    for (const f of S.p.fx || []) {
-      const ft = S.at(f.at, f.kind === 'mate' ? null : .6) ?? land + .05, q = clamp((S.t - ft) / .25);
-      if (q <= 0) continue;
-      if (f.kind === 'scope') { const c = at(f.sq || b); ctx.save(); ctx.globalAlpha = q; ctx.lineWidth = 8; ctx.strokeStyle = '#e0392f'; circle(ctx, c[0], c[1], SQ * .8); ctx.stroke(); line(ctx, c[0] - SQ, c[1], c[0] + SQ, c[1], 6, '#e0392f'); line(ctx, c[0], c[1] - SQ, c[0], c[1] + SQ, 6, '#e0392f'); ctx.restore(); }
-      if (f.kind === 'laser') { const A = at(f.from || b), B = at(f.to); ctx.save(); ctx.setLineDash([24, 16]); ctx.lineDashOffset = -S.t * 120; line(ctx, A[0], A[1], lerp(A[0], B[0], q), lerp(A[1], B[1], q), 10, '#ff3b30'); ctx.restore(); circle(ctx, B[0], B[1], 14 * q); ctx.fillStyle = '#ff3b30'; ctx.fill(); }
-      if (f.kind === 'line') { const A = at(f.from), B = at(f.to); line(ctx, A[0], A[1], lerp(A[0], B[0], q), lerp(A[1], B[1], q), 10, '#ff3b30'); }
-      if (f.kind === 'mate') { const k = at(f.king); const s = backOut(clamp((S.t - ft) / .3)); ctx.save(); ctx.translate(k[0], k[1] + 40); ctx.scale(s, s); burst(ctx, 0, 0, 70, 9, '#ffd23a', 4); text(ctx, '#', 0, 4, 70, INK, INK, 0, 'Poppins', 700); ctx.restore();
-        if (S.t - ft < .12) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
-      if (f.kind === 'stamp') stamp(ctx, 540, 1250, f.text, clamp((S.t - ft) / .15), f.color === 'gold' ? '#f2b52a' : 'rgba(205,40,40,.95)', 96);
-    }
+    S.lastTo = b; this.fxDraw(ctx, S, at, land + .05);
   },
   cues(S) {
     const { land } = this.times(S), out = [[S.p.shake ? 'thud' : 'click', land, S.p.shake ? .8 : .7]];
-    for (const f of S.p.fx || []) { const ft = S.at(f.at, f.kind === 'mate' ? null : .6) ?? land + .05;
-      out.push(f.kind === 'scope' ? ['pop', ft, .35] : f.kind === 'laser' ? ['laser', ft, .2] : f.kind === 'mate' ? ['ding', ft, .3] : f.kind === 'stamp' ? ['thud', ft, .6] : ['click', ft, .3]); }
-    return out;
+    return out.concat(this.fxCues(S, land + .05));
   },
 };
 
@@ -242,7 +232,7 @@ SCENES.thought = {
     stamp(ctx, 760, 1090, S.p.stamp ?? 'NOOB', clamp((S.t - S.at(S.p.stampAt, .72)) / .15), 'rgba(205,40,40,.95)', 90);
     miniBoard(ctx, S);
   },
-  cues: S => [['pop', S.t0 + .3, .35], ['thud', S.at(S.p.stampAt, .72), .6]],
+  cues: S => [['pop', S.t0 + .3, .35]].concat(S.p.stamp === '' ? [] : [['thud', S.at(S.p.stampAt, .72), .6]]),
 };
 // "bro is cooked": a character in a cooking pot over fire
 SCENES.cooked = {
@@ -275,9 +265,9 @@ SCENES.look_life = {
 SCENES.counter = {
   draw(ctx, S) {
     ctx.fillStyle = '#9aa0a8'; ctx.fillRect(0, 0, W, H);
-    const target = S.p.value ?? -10000, v = Math.round(target * easeOut(clamp((S.lt - .35 * S.d) / (S.d * .5))));
+    const target = S.p.value ?? -10000, from = S.p.start ?? 0, v = Math.round(from + (target - from) * easeOut(clamp((S.lt - .35 * S.d) / (S.d * .5))));
     text(ctx, S.p.label || 'AURA', 540, 330, 110, '#fff', INK, 14, 'Poppins', 700);
-    text(ctx, v.toLocaleString('en-US'), 540, 520, 190, target < 0 ? '#e0392f' : '#3fa35b', INK, 16, 'Poppins', 700);
+    text(ctx, v.toLocaleString('en-US'), 540, 520, 190, target < from ? '#e0392f' : '#3fa35b', INK, 16, 'Poppins', 700);
     drawStick(ctx, C(CAST[S.p.who || 'dost'], { x: 540, y: 1300, s: 560, lean: -.15, face: { eyes: 'x', mouth: 'frown' }, arms: { L: [.1, -.05], R: [.1, -.05] } }));
   },
   cues: S => [['slide_down', S.t0 + .35 * S.d, .25]],

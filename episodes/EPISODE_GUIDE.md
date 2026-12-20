@@ -12,8 +12,13 @@
   - friend joke → "Follow kar le bhai, kyunki tera dost bhi ye video dekh raha hai."
   - plain tips → "Roz aisi chess tricks ke liye, abhi follow karo."
   - blunder video → "Follow kar, warna agla blunder tera hoga."
+- **One life-story tangent per episode**, right after the main chess moment, triggered by a word in the script ("game se yaad aaya…", "rani se yaad aaya…", "lalach se yaad aaya…"). Spicy and relatable (girlfriend, EMI, shaadi, delivery boy…).
+  - Its scene gets `"regret": true` and `"tr": "cut"`, and its line gets `"pause_after": 0.9`: after the punchline the picture goes grey for a beat (regretting life choices).
+  - The next line starts with **"Khair..."** and **hard-cuts straight to the chessboard**. Never "wapas chess pe".
+  - The line after "Khair..." **bridges the joke's meaning into the chess point** (trapped → the trapped king; losing for a girl → sacrificing the queen; greed → the greedy move).
 - Avoid self-harm jokes (platforms push those down).
-- About 60 s: 15–17 short lines.
+- About 60–75 s: 13–15 short lines. **Must stay under 90 s** (Instagram Reels limit); the pipeline warns when a video is longer.
+- Narrated move order must match the real game move for move (viewers check).
 
 ## File format (`ep-XXX.json`)
 ```json
@@ -39,7 +44,9 @@
 | type | what it shows | params |
 |---|---|---|
 | `board_intro` | pieces drop onto the board under a gold title | `title`, `ply` |
-| `board_move` | one move on a full board | `ply` (plays `moves[ply]`) or `uci` + `base` (a side-line from position `base`), `title`, `land`, `shake`, `hl` [[square, green/red/gold/blue, optional word]], `fx` |
+| `board_move` | one move on a full board | `ply` (plays `moves[ply]`) or `uci` + `base` (+ optional `pre` moves) for a side-line, `title`, `land`, `shake`, `hl` [[square, green/red/gold/blue, optional word]], `fx` |
+| `board_seq` | several moves on one board | `plies` [first, last], `at` [word or fraction per move], `title`, `hl`, `fx` |
+| `board_static` | a still position with marks | `ply`, `title`, `marks` [{sq, mark: tick/cross, at}], `arrows`, `hl`, `fx` |
 | `table_hook` | hero at a chess table, gold aura, friends watching | `ply` |
 | `aunties` | three aunties walk in with mithai boxes | — |
 | `crush_mummy` | crush's mummy with a heart bubble, hero blushing | `bubbleAt` |
@@ -49,13 +56,22 @@
 | `thought` | a character thinking about a piece + stamp | `who`, `piece`, `white`, `stamp`, `stampAt` |
 | `cooked` | a character in a cooking pot over fire | `who` |
 | `look_life` | looks down at the board → at you → up at the sky | `who`, `ply`, `beats` |
-| `counter` | big number counting to a value | `label`, `value`, `who` |
+| `counter` | big number counting to a value | `label`, `value`, `start` (count from), `who` |
 | `react` | close-up reaction with a burst | `who`, `eyes`, `mouth`, `label`, `bg`, `burst` |
 | `bigword` | a big word slams in | `text`, `sub`, `bg` |
 | `warmup` | hero stretching, friends unimpressed | — |
+| `maggi` | a 2-minute noodle pot loses a race to the chess clock | `label`, `stampAt` |
+| `handover` | hero hands the friend the white pieces | — |
+| `flex` | a character flexing, over-confident | `who`, `label` |
+| `trophy` | a character holding a piece up like a trophy | `who`, `piece`, `white`, `label` |
+| `googling` | a character typing a search on a phone | `who`, `query` |
+| `tangent_delivery` | hero catches his girlfriend with a delivery guy | `turnAt` |
+| `tangent_emi` | EMI counter on a phone while the girlfriend walks away | `turnAt` |
+| `tangent_shaadi` | buffet → heart with a girl → wedding card | `cardAt` |
 | `follow` | end card: hero points at you, FOLLOW button gets tapped | `button`, `sub`, `tapAt` |
 
-`fx` on `board_move`: `scope` {at} · `laser` {to, at} · `line` {from, to, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red}.
-`who`: `hero` (green), `dost` (red), `extra` (purple). Any comedy scene takes `mini`: {ply, label, corner: tl|tr, hl}.
+`fx` on any board scene: `scope` {sq, at} · `laser` {from, to, at} · `line` {from, to, at, color} · `arrow` {from, to, at, color} · `glow` {sq, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red} (stamps land on the title at the top).
+Any scene: `"regret": true` (goes grey after its line), `"tr": "cut"` (hard cut into the next scene). Any line: `"pause_after"` seconds of silence.
+`who`: `hero` (green), `dost` (red), `extra` (purple), `girl` (pink). Any comedy scene takes `mini`: {ply, label, corner: tl|tr, hl}.
 
 Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin teeth o flat frown smirk`.

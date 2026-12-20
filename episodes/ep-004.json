@@ -1,0 +1,107 @@
+{
+  "id": 4,
+  "topic": "Blackburne Shilling trap: the greedy friend",
+  "post": {
+    "title": "लालची दोस्त के लिए Chess Trap 😈 Blackburne Shilling",
+    "description": "Free ka pyaada... aur poora kingdom gaya. Blackburne Shilling trap (1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4 4.Nxe5? Qg5! 5.Nxf7?? Qxg2 6.Rf1 Qxe4+ 7.Be2 Nf3#). Sirf lalchi doston pe: samajhdaar dost 4.Nxd4 ya castle karega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": ["chess", "chess trap", "blackburne shilling", "chess in hindi", "chess tricks", "shorts"]
+  },
+  "moves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "c6d4", "f3e5", "d8g5", "e5f7", "g5g2", "h1f1", "g2e4", "c4e2", "d4f3"],
+  "lines": [
+    {
+      "text": "Har group mein ek dost hota hai jo free ka maal dekh ke ruk nahi sakta. Ye video usi ke liye hai.",
+      "tts": "हर ग्रुप में एक दोस्त होता है जो फ़्री का माल देख के रुक नहीं सकता। ये वीडियो उसी के लिए है।",
+      "scenes": [
+        { "type": "board_intro", "title": "GREEDY TRAP" },
+        { "type": "thought", "from": "free", "who": "dost", "piece": "p", "stamp": "FREE?", "stampAt": "ruk" }
+      ]
+    },
+    {
+      "text": "Dost normal shuru karta hai: pyaada e4, ghoda f3, oont c4.",
+      "tts": "दोस्त नॉर्मल शुरू करता है: प्यादा e4, घोड़ा f3, ऊँट c4।",
+      "tts_free": "दोस्त नॉर्मल शुरू करता है: प्यादा ई फोर, घोड़ा एफ थ्री, ऊँट सी फोर।",
+      "scenes": [{ "type": "board_seq", "plies": [0, 4], "title": "THE OPENING", "at": ["e4", 0.36, "f3", 0.7, "c4"] }]
+    },
+    {
+      "text": "Tu ghoda d4 pe rakh de. Aur haan, e5 ka pyaada khula chhod de.",
+      "tts": "तू घोड़ा d4 पे रख दे। और हाँ, e5 का प्यादा खुला छोड़ दे।",
+      "tts_free": "तू घोड़ा डी फोर पे रख दे। और हाँ, ई फाइव का प्यादा खुला छोड़ दे।",
+      "scenes": [{ "type": "board_move", "ply": 5, "title": "YOUR MOVE", "land": "d4",
+                   "fx": [{ "kind": "glow", "sq": "e5", "at": "khula" }] }]
+    },
+    {
+      "text": "Lalchi dost turant ghode se pyaada kha leta hai. \"Free ka pyaada, bhai!\"",
+      "tts": "लालची दोस्त तुरंत घोड़े से प्यादा खा लेता है। \"फ़्री का प्यादा, भाई!\"",
+      "tts_free": "लालची दोस्त तुरंत घोड़े से प्यादा खा लेता है। फ़्री का प्यादा, भाई!",
+      "scenes": [
+        { "type": "board_move", "ply": 6, "title": "HE TAKES", "land": "kha", "hl": [["e5", "red"]] },
+        { "type": "trophy", "from": "free", "who": "dost", "piece": "p", "white": false, "label": "FREE KA PYAADA!" }
+      ]
+    },
+    {
+      "text": "Ab teri rani g5 pe. Wo g2 ka pyaada bhi dekh rahi hai, aur uska ghoda bhi.",
+      "tts": "अब तेरी रानी g5 पे। वो g2 का प्यादा भी देख रही है, और उसका घोड़ा भी।",
+      "tts_free": "अब तेरी रानी जी फाइव पे। वो जी टू का प्यादा भी देख रही है, और उसका घोड़ा भी।",
+      "scenes": [{ "type": "board_move", "ply": 7, "title": "QUEEN g5", "land": "g5", "hl": [["g5", "green"]],
+                   "fx": [{ "kind": "arrow", "from": "g5", "to": "g2", "at": "g2" }, { "kind": "arrow", "from": "g5", "to": "e5", "at": "ghoda" }] }]
+    },
+    {
+      "text": "Aur dost? Ab bhi bhookha hai. Ghoda f7 pe maar ke teri rani aur haathi, dono pe hamla.",
+      "tts": "और दोस्त? अब भी भूखा है। घोड़ा f7 पे मार के तेरी रानी और हाथी, दोनों पे हमला।",
+      "tts_free": "और दोस्त? अब भी भूखा है। घोड़ा एफ सेवन पे मार के तेरी रानी और हाथी, दोनों पे हमला।",
+      "scenes": [{ "type": "board_move", "ply": 8, "title": "STILL HUNGRY", "land": "f7", "hl": [["f7", "red"]],
+                   "fx": [{ "kind": "arrow", "from": "f7", "to": "g5", "at": "rani" }, { "kind": "arrow", "from": "f7", "to": "h8", "at": "haathi" }, { "kind": "stamp", "text": "FORK", "at": "hamla" }] }]
+    },
+    {
+      "text": "Waise lalach se yaad aaya... mera dost free buffet ke chakkar mein galat shaadi mein ghus gaya. Wahan dulhe ki cousin se set ho gaya... ab usi ki shaadi mein jaana hai.",
+      "tts": "वैसे लालच से याद आया... मेरा दोस्त फ़्री बुफ़े के चक्कर में गलत शादी में घुस गया। वहाँ दूल्हे की कज़िन से सेट हो गया... अब उसी की शादी में जाना है।",
+      "tts_free": "वैसे लालच से याद आया, मेरा दोस्त फ़्री बुफ़े के चक्कर में गलत शादी में घुस गया। वहाँ दूल्हे की कज़िन से सेट हो गया, अब उसी की शादी में जाना है।",
+      "pause_after": 0.9,
+      "scenes": [{ "type": "tangent_shaadi", "cardAt": "jaana", "regret": true, "tr": "cut" }]
+    },
+    {
+      "text": "Khair... lalach ka anjaam ya toh shaadi hota hai, ya checkmate. Tu uske hamle ki parwah mat kar, rani se g2 ka pyaada kha le. Ab uske haathi pe hamla.",
+      "tts": "ख़ैर... लालच का अंजाम या तो शादी होता है, या चेकमेट। तू उसके हमले की परवाह मत कर, रानी से g2 का प्यादा खा ले। अब उसके हाथी पे हमला।",
+      "tts_free": "ख़ैर, लालच का अंजाम या तो शादी होता है, या चेकमेट। तू उसके हमले की परवाह मत कर, रानी से जी टू का प्यादा खा ले। अब उसके हाथी पे हमला।",
+      "scenes": [{ "type": "board_move", "ply": 9, "title": "IGNORE HIM", "land": "g2", "hl": [["g2", "green"]],
+                   "fx": [{ "kind": "arrow", "from": "g2", "to": "h1", "at": "haathi" }] }]
+    },
+    {
+      "text": "Dost haathi bacha ke f1 pe le jaata hai.",
+      "tts": "दोस्त हाथी बचा के f1 पे ले जाता है।",
+      "tts_free": "दोस्त हाथी बचा के एफ वन पे ले जाता है।",
+      "scenes": [{ "type": "board_move", "ply": 10, "title": "ROOK f1", "land": "f1" }]
+    },
+    {
+      "text": "Ab rani se e4 ka pyaada kha ke check. Dost ghabra ke oont e2 pe laga deta hai.",
+      "tts": "अब रानी से e4 का प्यादा खा के check। दोस्त घबरा के ऊँट e2 पे लगा देता है।",
+      "tts_free": "अब रानी से ई फोर का प्यादा खा के चेक। दोस्त घबरा के ऊँट ई टू पे लगा देता है।",
+      "scenes": [{ "type": "board_seq", "plies": [11, 12], "title": "CHECK!", "at": ["check", "e2"], "hl": [["e1", "red", "check"]] }]
+    },
+    {
+      "text": "Aur ab ghoda f3 pe. Checkmate.",
+      "tts": "और अब घोड़ा f3 पे। चेकमेट।",
+      "tts_free": "और अब घोड़ा एफ थ्री पे। चेकमेट।",
+      "scenes": [{ "type": "board_move", "ply": 13, "title": "KNIGHT f3", "land": "f3", "hl": [["f3", "green"], ["e1", "red", "checkmate"]],
+                   "fx": [{ "kind": "mate", "king": "e1", "at": "checkmate" }, { "kind": "stamp", "text": "CHECKMATE", "at": "checkmate", "color": "gold" }] }]
+    },
+    {
+      "text": "Pyaada free tha... bas poore kingdom ki keemat pe.",
+      "tts": "प्यादा फ़्री था... बस पूरे kingdom की कीमत पे।",
+      "tts_free": "प्यादा फ़्री था, बस पूरे किंगडम की कीमत पे।",
+      "scenes": [{ "type": "bigword", "text": "GREEDY", "sub": "1 free pawn = game over" }]
+    },
+    {
+      "text": "Lekin dhyaan rakh, ye trick sirf lalchi doston pe chalti hai. Samajhdaar dost tera ghoda maar dega ya castle kar lega, aur tab mushkil tujhe hogi. Lalach hi uska red flag hai.",
+      "tts": "लेकिन ध्यान रख, ये ट्रिक सिर्फ़ लालची दोस्तों पे चलती है। समझदार दोस्त तेरा घोड़ा मार देगा या castle कर लेगा, और तब मुश्किल तुझे होगी। लालच ही उसका red flag है।",
+      "tts_free": "लेकिन ध्यान रख, ये ट्रिक सिर्फ़ लालची दोस्तों पे चलती है। समझदार दोस्त तेरा घोड़ा मार देगा या कैसल कर लेगा, और तब मुश्किल तुझे होगी। लालच ही उसका रेड फ़्लैग है।",
+      "scenes": [{ "type": "board_static", "ply": 6, "title": "THE SMART REPLY",
+                   "fx": [{ "kind": "arrow", "from": "f3", "to": "d4", "at": "maar", "color": "green" }, { "kind": "arrow", "from": "e1", "to": "g1", "at": "castle", "color": "green" }, { "kind": "stamp", "text": "RED FLAG", "at": "red" }] }]
+    },
+    {
+      "text": "Follow kar, aur ye video us dost ko bhej jo free ka maal dekh ke ruk nahi paata.",
+      "tts": "फ़ॉलो कर, और ये वीडियो उस दोस्त को भेज जो फ़्री का माल देख के रुक नहीं पाता।",
+      "scenes": [{ "type": "follow", "button": "FOLLOW FOR MORE", "sub": "Send this to that friend", "tapAt": "follow" }]
+    }
+  ]
+}

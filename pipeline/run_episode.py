@@ -51,7 +51,7 @@ def validate(ep):
             if sc['type'] == 'board_move':
                 if 'uci' in sc:
                     bb = chess.Board()
-                    for u in ep['moves'][:sc.get('base', 0)]: bb.push_uci(u)
+                    for u in ep['moves'][:sc.get('base', 0)] + sc.get('pre', []): bb.push_uci(u)
                     assert chess.Move.from_uci(sc['uci']) in bb.legal_moves, f'line {i}: side-line move {sc["uci"]} is not legal'
                 else:
                     assert 0 <= sc['ply'] < len(ep['moves']), f'line {i}: board_move ply {sc["ply"]} is outside the moves list'
@@ -138,7 +138,7 @@ def voice_elevenlabs(ep):
         a, w = _trim(*_tts_line(tx, prev, nxt, key, voice, model, vs))
         a, f = squeeze(a); w = [(f(x), f(y)) for x, y in w]
         lines.append([(s + t, e + t) for s, e in w])
-        gap = 0.45 if re.search(r'[.?!।]$', tx) else 0.25
+        gap = (0.45 if re.search(r'[.?!।]$', tx) else 0.25) + float(ep['lines'][i].get('pause_after', 0))
         parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
         log(f'  line {i}: {len(a) / SR_V:.1f}s')
     return np.concatenate(parts), lines
@@ -167,7 +167,7 @@ def voice_free(ep):
         dur = len(s) / SR_V; rw = [w for w in ln['text'].split() if norm(w)]; tot = sum(len(w) + 1 for w in rw); c = t; tw = []
         for w in rw:
             d = dur * (len(w) + 1) / tot; tw.append((c, c + d * .9)); c += d
-        lines.append(tw); gap = 0.45 if re.search(r'[.?!।]$', (ln.get('tts_free') or ln['tts']).strip()) else 0.25
+        lines.append(tw); gap = (0.45 if re.search(r'[.?!।]$', (ln.get('tts_free') or ln['tts']).strip()) else 0.25) + float(ln.get('pause_after', 0))
         parts += [s, np.zeros(int(gap * SR_V), np.float32)]; t += dur + gap
         log(f'  line {i}: {dur:.1f}s')
     return np.concatenate(parts), lines
@@ -181,7 +181,7 @@ def estimate_times(ep, total):
         d = speak * L / sum(lens); rw = [w for w in ln['text'].split() if norm(w)]; tot = sum(len(w) + 1 for w in rw); c = t; tw = []
         for w in rw:
             wd = d * (len(w) + 1) / tot; tw.append((c, c + wd * .9)); c += wd
-        out.append(tw); t += d + gap
+        out.append(tw); t += d + gap + float(ln.get('pause_after', 0))
     return out
 
 
@@ -262,9 +262,10 @@ def main():
        '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-movflags', '+faststart', '-shortest', out)
     thumb = RENDERS / f'ep-{n:03d}-thumbnail.jpg'
     sh('ffmpeg', '-v', 'error', '-y', '-ss', '1.6', '-i', out, '-frames:v', '1', '-q:v', '2', thumb)
-    sh('ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', 'fps=1,scale=216:384,tile=10x7:padding=4', '-frames:v', '1', RENDERS / f'ep-{n:03d}-sheet.jpg')
+    sh('ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', 'fps=1,scale=216:384,tile=10x9:padding=4', '-frames:v', '1', RENDERS / f'ep-{n:03d}-sheet.jpg')
     vd = duration(out); log(f'{out.name}: {vd:.1f}s, {out.stat().st_size / 1e6:.1f} MB')
     if abs(vd - end) > 1.0: raise SystemExit('rendered length does not match the timeline')
+    if vd > 89.5: log(f'WARNING: {vd:.0f}s is longer than 90 s: Instagram may refuse it as a Reel; shorten the script')
 
     link = None
     if not a.no_upload:
