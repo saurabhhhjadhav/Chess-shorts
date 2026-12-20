@@ -1,0 +1,124 @@
+{
+  "id": 1,
+  "topic": "Scholar's Mate: aura farming in 4 moves",
+  "post": {
+    "title": "4 चालों में Checkmate 😳 Aura Farming Chess Trick",
+    "description": "Doston ke saamne aura farming karni hai? Ye 4 chaal seekh le: Scholar's Mate (1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6?? 4.Qxf7#). Par dhyaan rakh, g6 ya Qe7 se ye trick fail ho jaati hai. #chess #chesstricks #shorts #chessindia #scholarsmate",
+    "tags": ["chess", "chess tricks", "scholars mate", "chess in hindi", "checkmate", "shorts"]
+  },
+  "moves": ["e2e4", "e7e5", "f1c4", "b8c6", "d1h5", "g8f6", "h5f7"],
+  "lines": [
+    {
+      "text": "Agar doston ke saamne aura farming karni hai, toh bas ye chaar chaalein seekh le.",
+      "tts": "अगर दोस्तों के सामने aura farming करनी है, तो बस ये चार चालें सीख ले।",
+      "tts_free": "अगर दोस्तों के सामने ऑरा फार्मिंग करनी है, तो बस ये चार चालें सीख ले।",
+      "scenes": [
+        { "type": "board_intro", "title": "4 MOVE TRICK" },
+        { "type": "table_hook", "from": "karni" }
+      ]
+    },
+    {
+      "text": "Phir padosi wali aunties apni beti ka rishta lekar tere ghar aayengi...",
+      "tts": "फिर पड़ोस वाली आंटियाँ अपनी बेटी का रिश्ता लेकर तेरे घर आएँगी...",
+      "scenes": [{ "type": "aunties" }]
+    },
+    {
+      "text": "aur teri crush ki mummy tujhe abhi se damaad ji bolne lagegi.",
+      "tts": "और तेरी crush की मम्मी तुझे अभी से दामाद जी बोलने लगेगी।",
+      "tts_free": "और तेरी क्रश की मम्मी तुझे अभी से दामाद जी बोलने लगेगी।",
+      "scenes": [{ "type": "crush_mummy", "bubbleAt": "damaad" }]
+    },
+    {
+      "text": "Pehli chaal: paidal e4 par. Seedha center mein, jaise shaadi ke buffet mein bina invite ghuste hain.",
+      "tts": "पहली चाल: पैदल e4 पर। सीधा सेंटर में, जैसे शादी के buffet में बिना invite घुसते हैं।",
+      "tts_free": "पहली चाल: पैदल ई फोर पर। सीधा सेंटर में, जैसे शादी के बुफ़े में बिना इनवाइट घुसते हैं।",
+      "scenes": [
+        { "type": "board_move", "ply": 0, "title": "MOVE 1", "land": "e4" },
+        { "type": "buffet", "from": "jaise", "stampAt": "invite", "mini": { "ply": 1, "label": "MOVE 1", "y": 330, "hl": [["e4", "green"]] } }
+      ]
+    },
+    {
+      "text": "Doosri chaal: oont c4 par. Ye oont nahi hai bhai, ye sniper hai. Aur uska target? f7.",
+      "tts": "दूसरी चाल: ऊँट c4 पर। ये ऊँट नहीं है भाई, ये sniper है। और उसका target? f7.",
+      "tts_free": "दूसरी चाल: ऊँट सी फोर पर। ये ऊँट नहीं है भाई, ये स्नाइपर है। और उसका टारगेट? एफ सेवन।",
+      "scenes": [
+        { "type": "board_move", "ply": 2, "title": "MOVE 2", "land": "c4",
+          "hl": [["c4", "green"], ["f7", "red", "target"]],
+          "fx": [{ "kind": "scope", "at": "sniper" }, { "kind": "laser", "to": "f7", "at": "target" }] }
+      ]
+    },
+    {
+      "text": "Sabse kamzor point, bilkul tere dost ki tarah.",
+      "tts": "सबसे कमज़ोर पॉइंट, बिल्कुल तेरे दोस्त की तरह।",
+      "scenes": [{ "type": "weak_point", "who": "dost" }]
+    },
+    {
+      "text": "Teesri chaal: rani h5 par.",
+      "tts": "तीसरी चाल: रानी h5 पर।",
+      "tts_free": "तीसरी चाल: रानी एच फाइव पर।",
+      "scenes": [{ "type": "board_move", "ply": 4, "title": "MOVE 3", "land": "h5" }]
+    },
+    {
+      "text": "Ab chehre pe woh wali smile la... jo papa ke saamne aati hai, jab result kal aane wala ho.",
+      "tts": "अब चेहरे पे वो वाली smile ला... जो पापा के सामने आती है, जब result कल आने वाला हो।",
+      "tts_free": "अब चेहरे पे वो वाली स्माइल ला... जो पापा के सामने आती है, जब रिज़ल्ट कल आने वाला हो।",
+      "scenes": [{ "type": "papa_result", "smileAt": "smile" }]
+    },
+    {
+      "text": "Ab tera dost sochta hai, rani itni jaldi bahar? Ye toh nausikhiya hai.",
+      "tts": "अब तेरा दोस्त सोचता है, \"रानी इतनी जल्दी बाहर? ये तो नौसिखिया है।\"",
+      "scenes": [{ "type": "thought", "who": "dost", "piece": "q", "stamp": "NOOB", "stampAt": "nausikhiya",
+                   "mini": { "ply": 5, "label": "MOVE 3", "hl": [["h5", "green"]] } }]
+    },
+    {
+      "text": "Aur poore confidence se ghoda f6 par rakh deta hai.",
+      "tts": "और पूरे confidence से घोड़ा f6 पर रख देता है।",
+      "tts_free": "और पूरे कॉन्फिडेंस से घोड़ा एफ सिक्स पर रख देता है।",
+      "scenes": [{ "type": "board_move", "ply": 5, "title": "CONFIDENCE 100", "land": "rakh", "shake": true, "hl": [["f6", "red"]] }]
+    },
+    {
+      "text": "Bro is cooked.",
+      "tts": "Bro is cooked.",
+      "tts_free": "ब्रो इज़ कुक्ड।",
+      "scenes": [{ "type": "cooked", "who": "dost" }]
+    },
+    {
+      "text": "Chauthi chaal: rani f7 par. Checkmate!",
+      "tts": "चौथी चाल: रानी f7 पर। चेकमेट!",
+      "tts_free": "चौथी चाल: रानी एफ सेवन पर। चेकमेट!",
+      "scenes": [{ "type": "board_move", "ply": 6, "title": "MOVE 4", "land": "f7",
+                   "hl": [["f7", "red"], ["e8", "red", "checkmate"]],
+                   "fx": [{ "kind": "mate", "king": "e8", "at": "checkmate" }, { "kind": "stamp", "text": "CHECKMATE", "at": "checkmate", "color": "gold" }] }]
+    },
+    {
+      "text": "Dost pehle board ko dekhta hai... phir tujhe... phir apni poori zindagi ke faislon ko.",
+      "tts": "दोस्त पहले बोर्ड को देखता है... फिर तुझे... फिर अपनी पूरी ज़िंदगी के फ़ैसलों को।",
+      "scenes": [{ "type": "look_life", "who": "dost", "ply": 7 }]
+    },
+    {
+      "text": "Uski aura? Minus das hazaar.",
+      "tts": "उसकी aura? माइनस दस हज़ार।",
+      "tts_free": "उसकी ऑरा? माइनस दस हज़ार।",
+      "scenes": [{ "type": "counter", "label": "AURA", "value": -10000, "who": "dost" }]
+    },
+    {
+      "text": "Lekin sun. Agar saamne wala g6 ya rani e7 khel de, toh ye trick fail.",
+      "tts": "लेकिन सुन। अगर सामने वाला g6 या रानी e7 खेल दे, तो ये ट्रिक फेल।",
+      "tts_free": "लेकिन सुन। अगर सामने वाला जी सिक्स या रानी ई सेवन खेल दे, तो ये ट्रिक फेल।",
+      "scenes": [{ "type": "board_move", "uci": "g7g6", "base": 5, "title": "BUT...", "land": "g6",
+                   "hl": [["g6", "green"], ["h5", "red", "rani"]],
+                   "fx": [{ "kind": "line", "from": "g6", "to": "h5", "at": "rani" }, { "kind": "stamp", "text": "TRICK FAIL", "at": "fail" }] }]
+    },
+    {
+      "text": "Tab chupchaap bol dena: main toh bas warm-up kar raha tha.",
+      "tts": "तब चुपचाप बोल देना: \"मैं तो बस वार्म-अप कर रहा था।\"",
+      "scenes": [{ "type": "warmup" }]
+    },
+    {
+      "text": "Aur aisi aur chaalon ke liye, abhi follow kar... warna agli baar teri aura minus hogi.",
+      "tts": "और ऐसी और चालों के लिए, अभी follow कर... वरना अगली बार तेरी aura माइनस होगी।",
+      "tts_free": "और ऐसी और चालों के लिए, अभी फॉलो कर... वरना अगली बार तेरी ऑरा माइनस होगी।",
+      "scenes": [{ "type": "follow", "button": "FOLLOW FOR MORE", "sub": "Daily chess tricks", "tapAt": "follow" }]
+    }
+  ]
+}

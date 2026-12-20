@@ -1,0 +1,7 @@
+numpy
+soundfile
+requests
+chess
+kokoro-onnx
+google-api-python-client
+google-auth

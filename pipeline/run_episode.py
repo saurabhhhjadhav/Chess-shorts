@@ -1,0 +1,252 @@
+"""Make (and optionally publish) one chess short.
+
+  python pipeline/run_episode.py                     next episode from state/progress.json, voice auto, upload to Drive
+  python pipeline/run_episode.py --ep 3              a specific episode
+  python pipeline/run_episode.py --voice free        free Kokoro Hindi voice (no ElevenLabs credits)
+  python pipeline/run_episode.py --voice elevenlabs  ElevenLabs with exact word timings (needs the secrets)
+  python pipeline/run_episode.py --audio my.mp3      your own recorded voice (word times estimated)
+  python pipeline/run_episode.py --no-upload         render only (renders/ep-XXX.mp4)
+
+Voice "auto" (the default) uses ElevenLabs when ELEVENLABS_API_KEY is set, otherwise the free voice.
+Env (GitHub secrets): ELEVENLABS_API_KEY · ELEVENLABS_VOICE_ID · ELEVENLABS_MODEL (default eleven_multilingual_v2)
+                      GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET · GOOGLE_REFRESH_TOKEN (Drive upload, see README)
+"""
+import argparse, base64, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ENGINE, BUILD, RENDERS, STATE = ROOT / 'engine', ROOT / 'build', ROOT / 'renders', ROOT / 'state' / 'progress.json'
+CACHE = Path(os.environ.get('CHESS_SHORTS_CACHE', Path.home() / '.cache' / 'chess-shorts'))
+OUTRO = 1.0
+SR_V = 44100
+norm = lambda w: re.sub(r"[^a-z0-9]+", '', w.lower())
+
+
+def log(*a): print('[run]', *a, flush=True)
+def sh(*cmd, cwd=None, env=None):
+    r = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, env=env)
+    out = (r.stdout or '') + (r.stderr or '')
+    if r.returncode: raise SystemExit(f'FAILED: {" ".join(map(str, cmd))}\n{out[-3000:]}')
+    return out
+def duration(f): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).strip())
+
+
+# ---------- checks ----------
+def validate(ep):
+    assert ep.get('lines'), 'episode has no lines'
+    for i, ln in enumerate(ep['lines']):
+        for k in ('text', 'tts', 'scenes'):
+            assert ln.get(k), f'line {i} is missing "{k}"'
+    try:
+        import chess
+    except ImportError:
+        log('python-chess not installed: skipping the move check'); return
+    b = chess.Board()
+    for i, u in enumerate(ep.get('moves', [])):
+        m = chess.Move.from_uci(u)
+        assert m in b.legal_moves, f'move {i + 1} ({u}) is not legal in {b.fen()}'
+        b.push(m)
+    for i, ln in enumerate(ep['lines']):
+        for sc in ln['scenes']:
+            if sc['type'] == 'board_move':
+                if 'uci' in sc:
+                    bb = chess.Board()
+                    for u in ep['moves'][:sc.get('base', 0)]: bb.push_uci(u)
+                    assert chess.Move.from_uci(sc['uci']) in bb.legal_moves, f'line {i}: side-line move {sc["uci"]} is not legal'
+                else:
+                    assert 0 <= sc['ply'] < len(ep['moves']), f'line {i}: board_move ply {sc["ply"]} is outside the moves list'
+
+
+# ---------- voices ----------
+def _decode(mp3_bytes):
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', str(SR_V), '-f', 'f32le', 'pipe:1'], input=mp3_bytes, capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+def _tts_line(text, prev, nxt, key, voice, model, vs):
+    import requests
+    body = {'text': text, 'model_id': model, 'voice_settings': vs}
+    if prev: body['previous_text'] = prev
+    if nxt: body['next_text'] = nxt
+    for attempt in range(3):
+        r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128',
+                          headers={'xi-api-key': key, 'Content-Type': 'application/json'}, json=body, timeout=120)
+        if r.ok: break
+        log(f'ElevenLabs error {r.status_code}: {r.text[:300]}')
+        if r.status_code in (400, 401, 402, 403, 404, 422): raise SystemExit(f'ElevenLabs refused the request ({r.status_code}); fix the key, voice or plan, then re-run')
+        time.sleep(5 * (attempt + 1))
+    else: raise SystemExit('ElevenLabs failed 3 times')
+    j = r.json(); audio = _decode(base64.b64decode(j['audio_base64']))
+    al = j['alignment']; cs, ce, ch = al['character_start_times_seconds'], al['character_end_times_seconds'], al['characters']
+    words, cur = [], None
+    for i, c in enumerate(ch):
+        if c.strip():
+            if cur is None: cur = [cs[i], ce[i]]
+            else: cur[1] = ce[i]
+        elif cur is not None: words.append(tuple(cur)); cur = None
+    if cur is not None: words.append(tuple(cur))
+    return audio, words
+
+
+def _trim(audio, words):
+    """Trim silence at both ends of a line and shift the word times to match."""
+    if not words: return audio, words
+    a = max(0, int((words[0][0] - .03) * SR_V)); b = min(len(audio), int((words[-1][1] + .08) * SR_V))
+    return audio[a:b], [(s - a / SR_V, e - a / SR_V) for s, e in words]
+
+
+def voice_elevenlabs(ep):
+    import numpy as np
+    key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
+    if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
+    model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
+    vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True})
+    texts = [re.sub(r'\s+', ' ', ln['tts'].replace('...', '…')).strip() for ln in ep['lines']]
+    parts, lines, t = [], [], 0.0
+    for i, tx in enumerate(texts):
+        prev = ' '.join(texts[max(0, i - 2):i]); nxt = texts[i + 1] if i + 1 < len(texts) else ''
+        a, w = _trim(*_tts_line(tx, prev, nxt, key, voice, model, vs))
+        lines.append([(s + t, e + t) for s, e in w])
+        gap = 0.28 if re.search(r'[.?!।]$', tx) else 0.14
+        parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
+        log(f'  line {i}: {len(a) / SR_V:.1f}s')
+    return np.concatenate(parts), lines
+
+
+KOKORO = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
+def voice_free(ep):
+    """Free local Hindi voice (Kokoro). No word timestamps: words get times spread across each line."""
+    import numpy as np, requests
+    CACHE.mkdir(parents=True, exist_ok=True)
+    for f in ('kokoro-v1.0.onnx', 'voices-v1.0.bin'):
+        if not (CACHE / f).exists():
+            log(f'downloading {f} (once)'); r = requests.get(KOKORO + f, timeout=600); r.raise_for_status(); (CACHE / f).write_bytes(r.content)
+    from kokoro_onnx import Kokoro
+    k = Kokoro(str(CACHE / 'kokoro-v1.0.onnx'), str(CACHE / 'voices-v1.0.bin'))
+    voice, speed = ep.get('free_voice', 'hm_omega'), float(ep.get('free_speed', 1.25))
+    parts, lines, t = [], [], 0.0
+    for i, ln in enumerate(ep['lines']):
+        s, sr = k.create(ln.get('tts_free') or ln['tts'], voice=voice, speed=speed, lang='hi')
+        s = np.asarray(s, np.float32)
+        if sr != SR_V: s = np.interp(np.arange(int(len(s) * SR_V / sr)) * sr / SR_V, np.arange(len(s)), s).astype(np.float32)
+        idx = np.where(np.abs(s) > 0.01)[0]
+        if len(idx): s = s[max(0, idx[0] - int(.02 * SR_V)):idx[-1] + int(.05 * SR_V)]
+        dur = len(s) / SR_V; rw = [w for w in ln['text'].split() if norm(w)]; tot = sum(len(w) + 1 for w in rw); c = t; tw = []
+        for w in rw:
+            d = dur * (len(w) + 1) / tot; tw.append((c, c + d * .9)); c += d
+        lines.append(tw); gap = 0.2
+        parts += [s, np.zeros(int(gap * SR_V), np.float32)]; t += dur + gap
+        log(f'  line {i}: {dur:.1f}s')
+    return np.concatenate(parts), lines
+
+
+def estimate_times(ep, total):
+    """For a recorded voice: spread lines (by length) and their words across the recording."""
+    lens = [len(ln['text']) for ln in ep['lines']]; gap = 0.25; speak = max(1.0, total - gap * (len(lens) - 1))
+    t, out = 0.0, []
+    for ln, L in zip(ep['lines'], lens):
+        d = speak * L / sum(lens); rw = [w for w in ln['text'].split() if norm(w)]; tot = sum(len(w) + 1 for w in rw); c = t; tw = []
+        for w in rw:
+            wd = d * (len(w) + 1) / tot; tw.append((c, c + wd * .9)); c += wd
+        out.append(tw); t += d + gap
+    return out
+
+
+def map_words(ep, line_times):
+    """Roman caption words get times from the spoken words at the same relative position in the line."""
+    words, out = [], []
+    for i, (ln, tw) in enumerate(zip(ep['lines'], line_times)):
+        rw = [w for w in ln['text'].split() if norm(w)]
+        lens = [len(w) for w in rw]; tot = sum(lens); c = 0
+        for w, L in zip(rw, lens):
+            k = min(len(tw) - 1, int((c + L * 0.15) / tot * len(tw))); c += L
+            words.append({'w': w, 'line': i, 's': round(tw[k][0], 3), 'e': round(tw[k][1], 3)})
+        lw = [w for w in words if w['line'] == i]
+        for a, b in zip(lw, lw[1:]):
+            if b['s'] <= a['s']: b['s'] = round(a['s'] + 0.06, 3)
+        for a, b in zip(lw, lw[1:]): a['e'] = max(a['e'], round(b['s'] - .01, 3))
+        out.append({'i': i, 'start': lw[0]['s'], 'end': round(max(tw[-1][1], lw[-1]['s'] + .1), 3)})
+    return words, out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--ep', type=int); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
+    ap.add_argument('--audio'); ap.add_argument('--no-upload', action='store_true')
+    a = ap.parse_args()
+    import numpy as np, soundfile as sf
+    state = json.loads(STATE.read_text()) if STATE.exists() else {'next_ep': 1, 'log': []}
+    n = a.ep or state['next_ep']
+    epf = ROOT / 'episodes' / f'ep-{n:03d}.json'
+    if not epf.exists(): raise SystemExit(f'No episode file for episode {n}: {epf.name}. Add it, then re-run.')
+    ep = json.loads(epf.read_text()); validate(ep)
+    log(f'episode {n}: {ep.get("topic")}')
+
+    if BUILD.exists(): shutil.rmtree(BUILD)
+    BUILD.mkdir(); shutil.copytree(ENGINE / 'web', BUILD / 'web'); shutil.copytree(ENGINE / 'tools', BUILD / 'tools')
+    data = BUILD / 'web' / 'data'; data.mkdir(exist_ok=True)
+
+    mode = a.voice
+    if mode == 'auto': mode = 'elevenlabs' if os.environ.get('ELEVENLABS_API_KEY') else 'free'
+    if a.audio:
+        mode = 'recording'; tmp = BUILD / 'rec.wav'
+        sh('ffmpeg', '-v', 'error', '-y', '-i', a.audio, '-ac', '1', '-ar', str(SR_V), tmp)
+        audio, _ = sf.read(tmp); line_times = estimate_times(ep, len(audio) / SR_V)
+    else:
+        log(f'voice: {mode}')
+        audio, line_times = voice_elevenlabs(ep) if mode == 'elevenlabs' else voice_free(ep)
+    speed = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.08' if mode == 'elevenlabs' else '1.0')))
+    raw = BUILD / 'voice_raw.wav'; sf.write(raw, audio, SR_V)
+    voice_wav = BUILD / 'voice.wav'
+    filt = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90'
+    if abs(speed - 1) > 0.01:
+        filt = f'atempo={speed},' + filt
+        line_times = [[(s / speed, e / speed) for s, e in tw] for tw in line_times]
+    sh('ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', filt, '-ar', '48000', '-ac', '1', voice_wav)
+    vdur = duration(voice_wav); log(f'voice {vdur:.1f}s (speed x{speed})')
+    chars = sum(len(l['tts']) for l in ep['lines']); exp = chars / 14.0
+    if not (0.4 * exp < vdur < 2.5 * exp): raise SystemExit(f'voice length {vdur:.1f}s looks wrong (expected ~{exp:.0f}s): refusing to publish')
+
+    words, lines = map_words(ep, line_times)
+    end = round(max(vdur, lines[-1]['end']) + OUTRO, 3)
+    (data / 'episode.js').write_text('const EP = ' + json.dumps(ep, ensure_ascii=False) + ';\n')
+    (data / 'timing.js').write_text('const WORDS = ' + json.dumps(words, ensure_ascii=False) + ';\nconst LINES = ' + json.dumps(lines) + f';\nconst END = {end};\n')
+
+    env = {**os.environ, 'NODE_PATH': str(ROOT / 'engine' / 'node_modules')}
+    chk = sh('node', 'tools/render.js', 'check', cwd=BUILD, env=env)
+    log(chk.strip().splitlines()[-1])
+    if 'CHECK OK' not in chk: raise SystemExit('engine check failed:\n' + chk[-3000:])
+    sh('node', 'tools/render.js', 'cues', 'cues.json', cwd=BUILD, env=env)
+    sh(sys.executable, ROOT / 'pipeline' / 'mix.py', voice_wav, BUILD / 'cues.json', BUILD / 'mix.wav')
+    log('rendering…'); t0 = time.time()
+    sh('node', 'tools/render.js', 'video', 'silent.mp4', cwd=BUILD, env=env)
+    log(f'rendered in {time.time() - t0:.0f}s')
+    RENDERS.mkdir(exist_ok=True)
+    out = RENDERS / f'ep-{n:03d}.mp4'
+    sh('ffmpeg', '-v', 'error', '-y', '-i', BUILD / 'silent.mp4', '-i', BUILD / 'mix.wav', '-map', '0:v', '-map', '1:a',
+       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p',
+       '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-movflags', '+faststart', '-shortest', out)
+    thumb = RENDERS / f'ep-{n:03d}-thumbnail.jpg'
+    sh('ffmpeg', '-v', 'error', '-y', '-ss', '1.6', '-i', out, '-frames:v', '1', '-q:v', '2', thumb)
+    sh('ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', 'fps=1,scale=216:384,tile=10x7:padding=4', '-frames:v', '1', RENDERS / f'ep-{n:03d}-sheet.jpg')
+    vd = duration(out); log(f'{out.name}: {vd:.1f}s, {out.stat().st_size / 1e6:.1f} MB')
+    if abs(vd - end) > 1.0: raise SystemExit('rendered length does not match the timeline')
+
+    link = None
+    if not a.no_upload:
+        sys.path.insert(0, str(ROOT / 'pipeline'))
+        from upload_drive import upload, upload_thumbnail
+        post = ep.get('post', {})
+        link = upload(out, f'Ep {n:03d} - {ep.get("topic", "")}', post.get('title', ''), post.get('description', ''), post.get('tags', []))
+        log('uploaded:', link)
+        try: log('thumbnail:', upload_thumbnail(thumb, f'Ep {n:03d} - thumbnail.jpg'))
+        except Exception as ex: log('thumbnail upload failed (video already uploaded):', ex)
+        if not a.ep or a.ep == state['next_ep']: state['next_ep'] = n + 1
+        state.setdefault('log', []).append({'ep': n, 'topic': ep.get('topic'), 'voice': mode, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'drive': link})
+        STATE.parent.mkdir(exist_ok=True); STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False) + '\n')
+    print(json.dumps({'ep': n, 'video': str(out), 'drive': link}))
+
+
+if __name__ == '__main__':
+    main()
