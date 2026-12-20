@@ -41,22 +41,25 @@ function drawPiece(ctx, type, x, y, s, white = true, o = {}) {
 }
 
 // flat top-down board; pos = {'e4':'P', 'e8':'k', ...} upper = white
+// Black's point of view: set per scene by build.js from the episode's "pov" (or a scene's "flip")
+let BOARD_FLIP = false;
 function drawBoard(ctx, x0, y0, size, pos = {}, o = {}) {
-  const sq = size / 8;
+  const sq = size / 8, flip = o.flip ?? BOARD_FLIP;
   // frame
   rrect(ctx, x0 - 26, y0 - 26, size + 52, size + 52, 22); fillStroke(ctx, '#6b3b22', 10);
   for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
     ctx.fillStyle = (r + c) % 2 ? DARK_SQ : LIGHT_SQ; ctx.fillRect(x0 + c * sq, y0 + r * sq, sq + .5, sq + .5);
   }
-  const at = n => [x0 + ('abcdefgh'.indexOf(n[0]) + .5) * sq, y0 + (8 - +n[1] + .5) * sq];
+  const at = n => { const f = 'abcdefgh'.indexOf(n[0]), r = +n[1];
+    return flip ? [x0 + (7 - f + .5) * sq, y0 + (r - 1 + .5) * sq] : [x0 + (f + .5) * sq, y0 + (8 - r + .5) * sq]; };
   (o.hl || []).forEach(([n, col]) => { const [cx, cy] = at(n); ctx.fillStyle = col; ctx.fillRect(cx - sq / 2, cy - sq / 2, sq, sq); });
   rrect(ctx, x0, y0, size, size, 2); fillStroke(ctx, null, 8);
   // coordinates
   for (let i = 0; i < 8; i++) {
-    text(ctx, 'abcdefgh'[i], x0 + (i + .88) * sq, y0 + size - 14, 22, (i % 2) ? LIGHT_SQ : DARK_SQ, INK, 0, 'Poppins', 700);
-    text(ctx, String(8 - i), x0 + 12, y0 + (i + .15) * sq, 22, (i % 2) ? LIGHT_SQ : DARK_SQ, INK, 0, 'Poppins', 700);
+    text(ctx, (flip ? 'hgfedcba' : 'abcdefgh')[i], x0 + (i + .88) * sq, y0 + size - 14, 22, (i % 2) ? LIGHT_SQ : DARK_SQ, INK, 0, 'Poppins', 700);
+    text(ctx, String(flip ? i + 1 : 8 - i), x0 + 12, y0 + (i + .15) * sq, 22, (i % 2) ? LIGHT_SQ : DARK_SQ, INK, 0, 'Poppins', 700);
   }
-  for (const n in pos) { const [cx, cy] = at(n); const p = pos[n]; drawPiece(ctx, p.toLowerCase(), cx, cy + sq * .38, sq * .78, p === p.toUpperCase(), { shadow: false }); }
+  for (const n of Object.keys(pos).sort((a, b) => at(a)[1] - at(b)[1])) { const [cx, cy] = at(n); const p = pos[n]; drawPiece(ctx, p.toLowerCase(), cx, cy + sq * .38, sq * .78, p === p.toUpperCase(), { shadow: false }); }
   return at;
 }
 

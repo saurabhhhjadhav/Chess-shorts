@@ -39,7 +39,7 @@ const SHOTS = []; window.CUES = []; window.BUILD_ERRORS = [];
       const w = wordTime(it.i, spec); if (w == null) { BUILD_ERRORS.push(`line ${it.i}: word "${spec}" not found`); return S.t0 + (dflt ?? .5) * S.d; } return w;
     };
     SHOTS.push({ start: it.start, end, tr: it.sc.tr || (n + 1 < list.length ? 'whip' : 'cut'), type: it.sc.type,
-      draw(ctx, lt, t) { S.lt = lt; S.t = t; def.draw(ctx, S); if (it.sc.regret) regretBeat(ctx, t, LINES[it.i].end); } });
+      draw(ctx, lt, t) { S.lt = lt; S.t = t; BOARD_FLIP = it.sc.flip ?? (EP.pov === 'black'); def.draw(ctx, S); if (it.sc.regret) regretBeat(ctx, t, LINES[it.i].end); } });
     try { (def.cues ? def.cues(S) : []).forEach(c => CUES.push(c)); } catch (e) { BUILD_ERRORS.push(`cues ${it.sc.type}: ${e.message}`); }
     if (n > 0) CUES.push(['whoosh', it.start - .2, .22]);
   });

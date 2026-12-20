@@ -1,51 +1,137 @@
 {
   "id": 2,
   "topic": "Fool's Mate: checkmate in 2 moves",
+  "pov": "black",
   "post": {
     "title": "2 चाल में Checkmate 🤯 Fool's Mate | Chess Trick",
     "description": "Chess ka sabse fast checkmate: Fool's Mate (1.f3 e5 2.g4?? Qh4#). Ye tabhi hota hai jab saamne wala raja ke paas ke f aur g pyaade hila de, isliye tu kabhi mat hilana. #chess #chesstricks #shorts #foolsmate #chessindia",
-    "tags": ["chess", "fools mate", "fastest checkmate", "chess in hindi", "chess tricks", "shorts"]
+    "tags": [
+      "chess",
+      "fools mate",
+      "fastest checkmate",
+      "chess in hindi",
+      "chess tricks",
+      "shorts"
+    ]
   },
-  "moves": ["f2f3", "e7e5", "g2g4", "d8h4"],
+  "moves": [
+    "f2f3",
+    "e7e5",
+    "g2g4",
+    "d8h4"
+  ],
   "lines": [
     {
       "text": "Chess ka sabse fast speedrun: sirf 2 chaal mein checkmate. Itni jaldi toh Maggi bhi nahi banti.",
       "tts": "चेस का सबसे फ़ास्ट speedrun: सिर्फ़ 2 चाल में चेकमेट। इतनी जल्दी तो मैगी भी नहीं बनती।",
       "tts_free": "चेस का सबसे फ़ास्ट स्पीडरन: सिर्फ़ दो चाल में चेकमेट। इतनी जल्दी तो मैगी भी नहीं बनती।",
       "scenes": [
-        { "type": "board_intro", "title": "2 MOVE CHECKMATE" },
-        { "type": "maggi", "from": "itni", "label": "CHESS WINS", "stampAt": "banti" }
+        {
+          "type": "board_intro",
+          "title": "2 MOVE CHECKMATE"
+        },
+        {
+          "type": "maggi",
+          "from": "itni",
+          "label": "CHESS WINS",
+          "stampAt": "banti"
+        }
       ]
     },
     {
       "text": "Bas dost ko White pieces de... aur uski shakal dekhta reh.",
       "tts": "बस दोस्त को White pieces दे... और उसकी शक्ल देखता रह।",
       "tts_free": "बस दोस्त को व्हाइट पीसेस दे, और उसकी शक्ल देखता रह।",
-      "scenes": [{ "type": "handover" }]
+      "scenes": [
+        {
+          "type": "handover"
+        }
+      ]
     },
     {
       "text": "Pehli chaal: dost f3 khelta hai. Kyun? Pata nahi. Shayad sapne mein dikha tha.",
       "tts": "पहली चाल: दोस्त f3 खेलता है। क्यों? पता नहीं। शायद सपने में दिखा था।",
       "tts_free": "पहली चाल: दोस्त एफ थ्री खेलता है। क्यों? पता नहीं। शायद सपने में दिखा था।",
       "scenes": [
-        { "type": "board_move", "ply": 0, "title": "MOVE 1", "land": "f3" },
-        { "type": "thought", "from": "kyun", "who": "dost", "piece": "p", "stamp": "", "mini": { "ply": 1, "label": "f3 ??", "hl": [["f3", "red"]] } }
+        {
+          "type": "board_move",
+          "ply": 0,
+          "title": "MOVE 1",
+          "land": "f3"
+        },
+        {
+          "type": "thought",
+          "from": "kyun",
+          "who": "dost",
+          "piece": "p",
+          "stamp": "",
+          "mini": {
+            "ply": 1,
+            "label": "f3 ??",
+            "hl": [
+              [
+                "f3",
+                "red"
+              ]
+            ]
+          }
+        }
       ]
     },
     {
       "text": "Tu aaram se e5 khel. Ab teri rani ka raasta khul gaya.",
       "tts": "तू आराम से e5 खेल। अब तेरी रानी का रास्ता खुल गया।",
       "tts_free": "तू आराम से ई फाइव खेल। अब तेरी रानी का रास्ता खुल गया।",
-      "scenes": [{ "type": "board_move", "ply": 1, "title": "YOUR MOVE", "land": "e5",
-                   "fx": [{ "kind": "glow", "sq": "d8", "at": "rani" }, { "kind": "line", "from": "d8", "to": "h4", "at": "raasta", "color": "green" }] }]
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 1,
+          "title": "YOUR MOVE",
+          "land": "e5",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d8",
+              "at": "rani"
+            },
+            {
+              "kind": "line",
+              "from": "d8",
+              "to": "h4",
+              "at": "raasta",
+              "color": "green"
+            }
+          ]
+        }
+      ]
     },
     {
       "text": "Doosri chaal: dost g4 khelta hai, aur sochta hai bada attack kar raha hai.",
       "tts": "दूसरी चाल: दोस्त g4 खेलता है, और सोचता है बड़ा अटैक कर रहा है।",
       "tts_free": "दूसरी चाल: दोस्त जी फोर खेलता है, और सोचता है बड़ा अटैक कर रहा है।",
       "scenes": [
-        { "type": "board_move", "ply": 2, "title": "MOVE 2", "land": "g4", "hl": [["f3", "red"], ["g4", "red"]] },
-        { "type": "flex", "from": "sochta", "who": "dost", "label": "ATTACK!!" }
+        {
+          "type": "board_move",
+          "ply": 2,
+          "title": "MOVE 2",
+          "land": "g4",
+          "hl": [
+            [
+              "f3",
+              "red"
+            ],
+            [
+              "g4",
+              "red"
+            ]
+          ]
+        },
+        {
+          "type": "flex",
+          "from": "sochta",
+          "who": "dost",
+          "label": "ATTACK!!"
+        }
       ]
     },
     {
@@ -53,63 +139,227 @@
       "tts": "असल में ये फुल NPC move था। उसने अपने ही राजा के घर का दरवाज़ा तोड़ दिया।",
       "tts_free": "असल में ये फुल एनपीसी मूव था। उसने अपने ही राजा के घर का दरवाज़ा तोड़ दिया।",
       "scenes": [
-        { "type": "react", "who": "dost", "label": "NPC MOVE", "eyes": "half", "mouth": "o" },
-        { "type": "board_static", "from": "usne", "ply": 3, "title": "DOOR OPEN", "hl": [["e1", "red"], ["f2", "red"], ["g3", "red"], ["h4", "red"]] }
+        {
+          "type": "react",
+          "who": "dost",
+          "label": "NPC MOVE",
+          "eyes": "half",
+          "mouth": "o"
+        },
+        {
+          "type": "board_static",
+          "from": "usne",
+          "ply": 3,
+          "title": "DOOR OPEN",
+          "hl": [
+            [
+              "e1",
+              "red"
+            ],
+            [
+              "f2",
+              "red"
+            ],
+            [
+              "g3",
+              "red"
+            ],
+            [
+              "h4",
+              "red"
+            ]
+          ]
+        }
       ]
     },
     {
       "text": "Ab bas ek chaal: rani h4 par.",
       "tts": "अब बस एक चाल: रानी h4 पर।",
       "tts_free": "अब बस एक चाल: रानी एच फोर पर।",
-      "scenes": [{ "type": "board_move", "ply": 3, "title": "QUEEN h4", "land": "h4" }]
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 3,
+          "title": "QUEEN h4",
+          "land": "h4"
+        }
+      ]
     },
     {
       "text": "Checkmate. Game khatam.",
       "tts": "चेकमेट। गेम ख़त्म।",
-      "scenes": [{ "type": "board_static", "ply": 4, "hl": [["e1", "red"]],
-                   "fx": [{ "kind": "mate", "king": "e1", "at": "checkmate" }, { "kind": "stamp", "text": "CHECKMATE", "at": "khatam", "color": "gold" }] }]
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 4,
+          "hl": [
+            [
+              "e1",
+              "red"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e1",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "khatam",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
     },
     {
       "text": "Waise game se yaad aaya... maine ek baar apni girlfriend ko Zomato delivery wale ke saath pakda tha. Order mera tha... delivery usko ho gayi.",
       "tts": "वैसे गेम से याद आया... मैंने एक बार अपनी गर्लफ्रेंड को Zomato डिलीवरी वाले के साथ पकड़ा था। ऑर्डर मेरा था... डिलीवरी उसको हो गई।",
       "tts_free": "वैसे गेम से याद आया, मैंने एक बार अपनी गर्लफ्रेंड को ज़ोमैटो डिलीवरी वाले के साथ पकड़ा था। ऑर्डर मेरा था, डिलीवरी उसको हो गई।",
       "pause_after": 0.9,
-      "scenes": [{ "type": "tangent_delivery", "turnAt": "usko", "regret": true, "tr": "cut" }]
+      "scenes": [
+        {
+          "type": "tangent_delivery",
+          "turnAt": "usko",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
     },
     {
       "text": "Khair... us din mere paas bhi bhaagne ka raasta nahi tha, bilkul is raja ki tarah. Uske apne hi pieces ne usse gher rakha hai.",
       "tts": "ख़ैर... उस दिन मेरे पास भी भागने का रास्ता नहीं था, बिल्कुल इस राजा की तरह। उसके अपने ही pieces ने उसे घेर रखा है।",
       "tts_free": "ख़ैर, उस दिन मेरे पास भी भागने का रास्ता नहीं था, बिल्कुल इस राजा की तरह। उसके अपने ही पीसेस ने उसे घेर रखा है।",
-      "scenes": [{ "type": "board_static", "ply": 4, "title": "NO ESCAPE", "hl": [["e1", "red"]],
-                   "fx": [{ "kind": "line", "from": "h4", "to": "e1", "at": 0.05 }],
-                   "marks": [{ "sq": "f2", "mark": "cross", "at": "raja" }, { "sq": "d2", "mark": "cross", "at": "pieces" }, { "sq": "e2", "mark": "cross", "at": "pieces" }, { "sq": "f1", "mark": "cross", "at": "pieces" }, { "sq": "d1", "mark": "cross", "at": "gher" }] }]
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 4,
+          "title": "NO ESCAPE",
+          "hl": [
+            [
+              "e1",
+              "red"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "line",
+              "from": "h4",
+              "to": "e1",
+              "at": 0.05
+            }
+          ],
+          "marks": [
+            {
+              "sq": "f2",
+              "mark": "cross",
+              "at": "raja"
+            },
+            {
+              "sq": "d2",
+              "mark": "cross",
+              "at": "pieces"
+            },
+            {
+              "sq": "e2",
+              "mark": "cross",
+              "at": "pieces"
+            },
+            {
+              "sq": "f1",
+              "mark": "cross",
+              "at": "pieces"
+            },
+            {
+              "sq": "d1",
+              "mark": "cross",
+              "at": "gher"
+            }
+          ]
+        }
+      ]
     },
     {
       "text": "Isse kehte hain Fool's Mate. Chess ka sabse chhota game.",
       "tts": "इसे कहते हैं Fool's Mate। चेस का सबसे छोटा गेम।",
       "tts_free": "इसे कहते हैं फूल्स मेट। चेस का सबसे छोटा गेम।",
-      "scenes": [{ "type": "bigword", "text": "FOOL'S MATE", "sub": "the shortest game in chess" }]
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "FOOL'S MATE",
+          "sub": "the shortest game in chess"
+        }
+      ]
     },
     {
       "text": "Dost pehle board dekhta hai... phir tujhe... phir chupchaap phone pe \"chess kaise khelte hain\" search karta hai.",
       "tts": "दोस्त पहले बोर्ड देखता है... फिर तुझे... फिर चुपचाप फ़ोन पे \"चेस कैसे खेलते हैं\" सर्च करता है।",
       "tts_free": "दोस्त पहले बोर्ड देखता है, फिर तुझे, फिर चुपचाप फ़ोन पे चेस कैसे खेलते हैं सर्च करता है।",
       "scenes": [
-        { "type": "look_life", "who": "dost", "ply": 4, "beats": [0.45, 0.8] },
-        { "type": "googling", "from": "chupchaap", "who": "dost", "query": "chess kaise khelte hain" }
+        {
+          "type": "look_life",
+          "who": "dost",
+          "ply": 4,
+          "beats": [
+            0.45,
+            0.8
+          ]
+        },
+        {
+          "type": "googling",
+          "from": "chupchaap",
+          "who": "dost",
+          "query": "chess kaise khelte hain"
+        }
       ]
     },
     {
       "text": "Lekin yaad rakh, ye tabhi hota hai jab saamne wala raja ke paas ke pyaade hila de. Tu kabhi mat hilana.",
       "tts": "लेकिन याद रख, ये तभी होता है जब सामने वाला राजा के पास के प्यादे हिला दे। तू कभी मत हिलाना।",
-      "scenes": [{ "type": "board_static", "ply": 0, "title": "LESSON",
-                   "marks": [{ "sq": "f2", "mark": "cross", "at": "pyaade" }, { "sq": "g2", "mark": "cross", "at": "pyaade" }, { "sq": "e2", "mark": "tick", "at": "kabhi" }, { "sq": "d2", "mark": "tick", "at": "kabhi" }] }]
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 0,
+          "title": "LESSON",
+          "marks": [
+            {
+              "sq": "f7",
+              "mark": "cross",
+              "at": "pyaade"
+            },
+            {
+              "sq": "g7",
+              "mark": "cross",
+              "at": "pyaade"
+            },
+            {
+              "sq": "e7",
+              "mark": "tick",
+              "at": "kabhi"
+            },
+            {
+              "sq": "d7",
+              "mark": "tick",
+              "at": "kabhi"
+            }
+          ]
+        }
+      ]
     },
     {
       "text": "Follow kar le, warna agla 2 chaal wala checkmate tere saath hoga.",
       "tts": "फ़ॉलो कर ले, वरना अगला 2 चाल वाला चेकमेट तेरे साथ होगा।",
       "tts_free": "फ़ॉलो कर ले, वरना अगला दो चाल वाला चेकमेट तेरे साथ होगा।",
-      "scenes": [{ "type": "follow", "button": "FOLLOW FOR MORE", "sub": "Daily chess tricks", "tapAt": "follow" }]
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Daily chess tricks",
+          "tapAt": "follow"
+        }
+      ]
     }
   ]
 }

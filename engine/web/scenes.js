@@ -77,7 +77,7 @@ function tableBoard(ctx, pos) {
   const P = (u, v) => [lerp(lerp(bl[0], br[0], u), lerp(fl[0], fr[0], u), v), lerp(bl[1], fl[1], v)];
   path(ctx, [[bl[0] - 12, bl[1] - 8], [br[0] + 12, br[1] - 8], [fr[0] + 16, fr[1] + 10], [fl[0] - 16, fl[1] + 10]]); fillStroke(ctx, '#6b3b22', 8);
   for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { path(ctx, [P(c / 8, r / 8), P((c + 1) / 8, r / 8), P((c + 1) / 8, (r + 1) / 8), P(c / 8, (r + 1) / 8)]); ctx.fillStyle = (r + c) % 2 ? DARK_SQ : LIGHT_SQ; ctx.fill(); }
-  Object.entries(pos).map(([n, p]) => ({ c: 'abcdefgh'.indexOf(n[0]), r: 8 - +n[1], p })).sort((a, b) => a.r - b.r)
+  Object.entries(pos).map(([n, p]) => { let c = 'abcdefgh'.indexOf(n[0]), r = 8 - +n[1]; if (BOARD_FLIP) { c = 7 - c; r = 7 - r; } return { c, r, p }; }).sort((a, b) => a.r - b.r)
     .forEach(({ c, r, p }) => { const [x, y] = P((c + .5) / 8, (r + .7) / 8); drawPiece(ctx, p.toLowerCase(), x, y, 52 * lerp(.8, 1.1, r / 7), p === p.toUpperCase(), { shadow: false }); });
 }
 function auraRings(ctx, t, x, y, a) {
