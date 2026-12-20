@@ -2,7 +2,7 @@ name: Daily chess short
 
 on:
   schedule:
-    - cron: '50 3 * * *'         # 03:50 UTC = 9:20 AM IST, every day (posts land around 10 AM after GitHub's usual delay + render)
+    - cron: '50 12 * * *'        # 12:50 UTC = 6:20 PM IST, every day (posts land around 7 PM after GitHub's usual delay + render)
   workflow_dispatch:
     inputs:
       ep:
