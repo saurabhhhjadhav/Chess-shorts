@@ -2,7 +2,7 @@
 
 Uses your own Google account through an OAuth refresh token (scope drive.file: this app can only see files and
 folders it created itself). Secrets: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN.
-Folder: DRIVE_FOLDER_NAME (default "AI Series - Ready to post"); created on the first run if missing.
+Folder: DRIVE_FOLDER_NAME (default "Chess Shorts - Ready to post"); created on the first run if missing.
 """
 import os
 from google.oauth2.credentials import Credentials
@@ -25,13 +25,33 @@ def folder_id(svc, name):
     return svc.files().create(body={'name': name, 'mimeType': 'application/vnd.google-apps.folder'}, fields='id').execute()['id']
 
 
+PROP_LIMIT = 124      # Drive: a custom property's key + value may be at most 124 bytes (UTF-8), not characters
+YT_TITLE_CHARS = 100  # YouTube: a title may be at most 100 characters, without < or >
+
+
+def cut_bytes(s, max_bytes):
+    """Shorten s to at most max_bytes of UTF-8 without splitting a character (Hindi letters are 3 bytes, emoji 4)."""
+    b = (s or '').encode('utf-8')
+    if len(b) <= max_bytes: return s or ''
+    return b[:max_bytes].decode('utf-8', 'ignore').rstrip()
+
+
+def prop(key, value):
+    return cut_bytes(value, PROP_LIMIT - len(key.encode('utf-8')))
+
+
+def yt_title(s):
+    s = ' '.join((s or '').replace('<', '').replace('>', '').replace('/', '-').split())
+    return s if len(s) <= YT_TITLE_CHARS else s[:YT_TITLE_CHARS - 1].rstrip() + '…'
+
+
 def upload(path, fallback_name, title, description, tags):
     svc = service()
     fid = folder_id(svc, os.environ.get('DRIVE_FOLDER_NAME', 'Chess Shorts - Ready to post'))
-    name = (title or fallback_name).replace('/', '-').strip()
+    name = yt_title(title or fallback_name)
     if name.lower().endswith('.mp4'): name = name[:-4]   # file name = YouTube title (no extension)
     body = {'name': name, 'parents': [fid], 'description': description,
-            'properties': {'yt_title': (title or '')[:100], 'tags': ','.join(tags)[:100]}}
+            'properties': {'yt_title': prop('yt_title', name), 'tags': prop('tags', ','.join(tags))}}
     f = svc.files().create(body=body, media_body=MediaFileUpload(str(path), mimetype='video/mp4', resumable=True), fields='id,webViewLink').execute()
     return f['webViewLink']
 
