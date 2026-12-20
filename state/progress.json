@@ -1,4 +1,12 @@
 {
- "next_ep": 1,
- "log": []
+ "next_ep": 2,
+ "log": [
+  {
+   "ep": 1,
+   "topic": "Scholar's Mate: aura farming in 4 moves",
+   "voice": "elevenlabs",
+   "at": "2026-12-20 16:33 UTC",
+   "drive": "https://drive.google.com/file/d/1uCwLZAnwqRBNgbQhOCvWu-V1bx3mA66B/view?usp=drivesdk"
+  }
+ ]
 }
