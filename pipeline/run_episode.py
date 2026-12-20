@@ -89,6 +89,35 @@ def _tts_line(text, prev, nxt, key, voice, model, vs):
     return audio, words
 
 
+def squeeze(audio, max_gap=0.5, keep=0.35, thresh=0.012):
+    """Shorten every silence longer than max_gap seconds to `keep` seconds (no dead air inside a line).
+    Returns the new audio and a function that maps an old time (s) to the new time."""
+    import numpy as np
+    hop = int(0.01 * SR_V); n = len(audio) // hop
+    if n < 3: return audio, (lambda t: t)
+    rms = np.sqrt(np.mean(audio[:n * hop].reshape(n, hop) ** 2, axis=1)); quiet = rms < thresh
+    cuts, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]: j += 1
+            if (j - i) * hop / SR_V > max_gap: cuts.append((i * hop + int(keep / 2 * SR_V), j * hop - int(keep / 2 * SR_V)))
+            i = j
+        else: i += 1
+    if not cuts: return audio, (lambda t: t)
+    keep_parts, last = [], 0
+    for a, b in cuts: keep_parts.append(audio[last:a]); last = b
+    keep_parts.append(audio[last:]); out = np.concatenate(keep_parts)
+    cuts_s = [(a / SR_V, b / SR_V) for a, b in cuts]
+    def tmap(t):
+        d = 0.0
+        for a, b in cuts_s:
+            if t >= b: d += b - a
+            elif t > a: d += t - a
+        return t - d
+    return out, tmap
+
+
 def _trim(audio, words):
     """Trim silence at both ends of a line and shift the word times to match."""
     if not words: return audio, words
@@ -107,8 +136,9 @@ def voice_elevenlabs(ep):
     for i, tx in enumerate(texts):
         prev = ' '.join(texts[max(0, i - 2):i]); nxt = texts[i + 1] if i + 1 < len(texts) else ''
         a, w = _trim(*_tts_line(tx, prev, nxt, key, voice, model, vs))
+        a, f = squeeze(a); w = [(f(x), f(y)) for x, y in w]
         lines.append([(s + t, e + t) for s, e in w])
-        gap = 0.28 if re.search(r'[.?!।]$', tx) else 0.14
+        gap = 0.45 if re.search(r'[.?!।]$', tx) else 0.25
         parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
         log(f'  line {i}: {len(a) / SR_V:.1f}s')
     return np.concatenate(parts), lines
@@ -124,18 +154,20 @@ def voice_free(ep):
             log(f'downloading {f} (once)'); r = requests.get(KOKORO + f, timeout=600); r.raise_for_status(); (CACHE / f).write_bytes(r.content)
     from kokoro_onnx import Kokoro
     k = Kokoro(str(CACHE / 'kokoro-v1.0.onnx'), str(CACHE / 'voices-v1.0.bin'))
-    voice, speed = ep.get('free_voice', 'hm_omega'), float(ep.get('free_speed', 1.25))
+    voice, speed = ep.get('free_voice', 'hm_omega'), float(ep.get('free_speed', 1.2))
     parts, lines, t = [], [], 0.0
     for i, ln in enumerate(ep['lines']):
-        s, sr = k.create(ln.get('tts_free') or ln['tts'], voice=voice, speed=speed, lang='hi')
+        txt = re.sub(r'\s*(\.\.\.|…)\s*', ', ', ln.get('tts_free') or ln['tts']).strip(', ')
+        s, sr = k.create(txt, voice=voice, speed=speed, lang='hi')
         s = np.asarray(s, np.float32)
         if sr != SR_V: s = np.interp(np.arange(int(len(s) * SR_V / sr)) * sr / SR_V, np.arange(len(s)), s).astype(np.float32)
         idx = np.where(np.abs(s) > 0.01)[0]
         if len(idx): s = s[max(0, idx[0] - int(.02 * SR_V)):idx[-1] + int(.05 * SR_V)]
+        s, _ = squeeze(s)
         dur = len(s) / SR_V; rw = [w for w in ln['text'].split() if norm(w)]; tot = sum(len(w) + 1 for w in rw); c = t; tw = []
         for w in rw:
             d = dur * (len(w) + 1) / tot; tw.append((c, c + d * .9)); c += d
-        lines.append(tw); gap = 0.2
+        lines.append(tw); gap = 0.45 if re.search(r'[.?!।]$', (ln.get('tts_free') or ln['tts']).strip()) else 0.25
         parts += [s, np.zeros(int(gap * SR_V), np.float32)]; t += dur + gap
         log(f'  line {i}: {dur:.1f}s')
     return np.concatenate(parts), lines
@@ -172,13 +204,14 @@ def map_words(ep, line_times):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ep', type=int); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
+    ap.add_argument('--ep', type=int); ap.add_argument('--file'); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
     ap.add_argument('--audio'); ap.add_argument('--no-upload', action='store_true')
     a = ap.parse_args()
     import numpy as np, soundfile as sf
     state = json.loads(STATE.read_text()) if STATE.exists() else {'next_ep': 1, 'log': []}
     n = a.ep or state['next_ep']
-    epf = ROOT / 'episodes' / f'ep-{n:03d}.json'
+    epf = Path(a.file).resolve() if a.file else ROOT / 'episodes' / f'ep-{n:03d}.json'
+    if a.file: n = json.loads(epf.read_text()).get('id', 0); a.no_upload = True
     if not epf.exists(): raise SystemExit(f'No episode file for episode {n}: {epf.name}. Add it, then re-run.')
     ep = json.loads(epf.read_text()); validate(ep)
     log(f'episode {n}: {ep.get("topic")}')
@@ -196,7 +229,7 @@ def main():
     else:
         log(f'voice: {mode}')
         audio, line_times = voice_elevenlabs(ep) if mode == 'elevenlabs' else voice_free(ep)
-    speed = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.08' if mode == 'elevenlabs' else '1.0')))
+    speed = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.0' if mode == 'elevenlabs' else '1.0')))
     raw = BUILD / 'voice_raw.wav'; sf.write(raw, audio, SR_V)
     voice_wav = BUILD / 'voice.wav'
     filt = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90'

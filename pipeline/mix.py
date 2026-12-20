@@ -10,6 +10,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
+MUSIC_LEVEL = float(__import__('os').environ.get('MUSIC_LEVEL', '0.03'))  # background music volume (was 0.07)
 rng = np.random.default_rng(3)
 
 
@@ -62,8 +63,8 @@ def main(voice_path, cues_path, out_path):
         x = SOUNDS[name](); i = int(max(0, t) * SR); j = min(N, i + len(x))
         if i < N: sfx[i:j] += g * x[:j - i]
     win = int(.15 * SR); lev = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
-    duck = 1 - .6 * np.clip(lev / (lev.max() * .25 + 1e-9), 0, 1)
-    mix = voice + sfx + music(N, end) * .07 * duck
+    duck = 1 - .75 * np.clip(lev / (lev.max() * .25 + 1e-9), 0, 1)
+    mix = voice + sfx + music(N, end) * MUSIC_LEVEL * duck
     mix /= max(1, np.abs(mix).max() / .95)
     sf.write(out_path, np.stack([mix, mix], 1), SR)
 

@@ -1,0 +1,74 @@
+{
+  "id": 901,
+  "topic": "TEST: 30-second aura farming cut",
+  "post": { "title": "TEST", "description": "test render, not for posting", "tags": [] },
+  "moves": ["e2e4", "e7e5", "f1c4", "b8c6", "d1h5", "g8f6", "h5f7"],
+  "lines": [
+    {
+      "text": "Agar doston ke saamne aura farming karni hai, toh bas ye chaar chaalein seekh le.",
+      "tts": "अगर दोस्तों के सामने aura farming करनी है, तो बस ये चार चालें सीख ले।",
+      "tts_free": "अगर दोस्तों के सामने ऑरा फार्मिंग करनी है, तो बस ये चार चालें सीख ले।",
+      "scenes": [
+        { "type": "board_intro", "title": "4 MOVE TRICK" },
+        { "type": "table_hook", "from": "karni" }
+      ]
+    },
+    {
+      "text": "Pehli chaal: paidal e4 par.",
+      "tts": "पहली चाल: पैदल e4 पर।",
+      "tts_free": "पहली चाल: पैदल ई फोर पर।",
+      "scenes": [{ "type": "board_move", "ply": 0, "title": "MOVE 1", "land": "e4" }]
+    },
+    {
+      "text": "Doosri chaal: oont c4 par. Ye oont nahi, sniper hai, aur target hai f7.",
+      "tts": "दूसरी चाल: ऊँट c4 पर। ये ऊँट नहीं, sniper है, और target है f7.",
+      "tts_free": "दूसरी चाल: ऊँट सी फोर पर। ये ऊँट नहीं, स्नाइपर है, और टारगेट है एफ सेवन।",
+      "scenes": [
+        { "type": "board_move", "ply": 2, "title": "MOVE 2", "land": "c4",
+          "hl": [["c4", "green"], ["f7", "red", "target"]],
+          "fx": [{ "kind": "scope", "at": "sniper" }, { "kind": "laser", "to": "f7", "at": "target" }] }
+      ]
+    },
+    {
+      "text": "Teesri chaal: rani h5 par.",
+      "tts": "तीसरी चाल: रानी h5 पर।",
+      "tts_free": "तीसरी चाल: रानी एच फाइव पर।",
+      "scenes": [{ "type": "board_move", "ply": 4, "title": "MOVE 3", "land": "h5" }]
+    },
+    {
+      "text": "Dost sochta hai ye toh nausikhiya hai, aur ghoda f6 par rakh deta hai.",
+      "tts": "दोस्त सोचता है ये तो नौसिखिया है, और घोड़ा f6 पर रख देता है।",
+      "tts_free": "दोस्त सोचता है ये तो नौसिखिया है, और घोड़ा एफ सिक्स पर रख देता है।",
+      "scenes": [
+        { "type": "thought", "who": "dost", "piece": "q", "stamp": "NOOB", "stampAt": "nausikhiya" },
+        { "type": "board_move", "from": "ghoda", "ply": 5, "title": "CONFIDENCE 100", "land": "rakh", "shake": true, "hl": [["f6", "red"]] }
+      ]
+    },
+    {
+      "text": "Bro is cooked.",
+      "tts": "Bro is cooked.",
+      "tts_free": "ब्रो इज़ कुक्ड।",
+      "scenes": [{ "type": "cooked", "who": "dost" }]
+    },
+    {
+      "text": "Chauthi chaal: rani f7 par. Checkmate!",
+      "tts": "चौथी चाल: रानी f7 पर। चेकमेट!",
+      "tts_free": "चौथी चाल: रानी एफ सेवन पर। चेकमेट!",
+      "scenes": [{ "type": "board_move", "ply": 6, "title": "MOVE 4", "land": "f7",
+                   "hl": [["f7", "red"], ["e8", "red", "checkmate"]],
+                   "fx": [{ "kind": "mate", "king": "e8", "at": "checkmate" }, { "kind": "stamp", "text": "CHECKMATE", "at": "checkmate", "color": "gold" }] }]
+    },
+    {
+      "text": "Uski aura? Minus das hazaar.",
+      "tts": "उसकी aura? माइनस दस हज़ार।",
+      "tts_free": "उसकी ऑरा? माइनस दस हज़ार।",
+      "scenes": [{ "type": "counter", "label": "AURA", "value": -10000, "who": "dost" }]
+    },
+    {
+      "text": "Aisi aur chaalon ke liye abhi follow kar, warna agli baar teri aura minus hogi.",
+      "tts": "ऐसी और चालों के लिए अभी follow कर, वरना अगली बार तेरी aura माइनस होगी।",
+      "tts_free": "ऐसी और चालों के लिए अभी फॉलो कर, वरना अगली बार तेरी ऑरा माइनस होगी।",
+      "scenes": [{ "type": "follow", "button": "FOLLOW FOR MORE", "sub": "Daily chess tricks", "tapAt": "follow" }]
+    }
+  ]
+}
