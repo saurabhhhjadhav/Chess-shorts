@@ -1,6 +1,6 @@
 # Chess Shorts: automatic daily chess videos
 
-Every day at about **7:00 PM IST** (the run starts at 6:20 PM), GitHub Actions:
+Every day at about **6:30–6:45 PM IST** (the run starts at 6:00 PM), GitHub Actions:
 1. takes the next episode (`episodes/ep-XXX.json`),
 2. makes the Hinglish voice: **ElevenLabs** with exact word timings if the key is set, otherwise a **free** Hindi voice (Kokoro),
 3. renders a 1080×1920 stick-figure chess short (board scenes, comedy scenes, word-timed captions, sound effects and music, all drawn in code),
