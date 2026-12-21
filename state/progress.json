@@ -1,5 +1,5 @@
 {
- "next_ep": 2,
+ "next_ep": 3,
  "log": [
   {
    "ep": 1,
@@ -21,6 +21,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-20 18:15 UTC",
    "drive": "https://drive.google.com/file/d/1iltDVlXdZFd6NC0vSQ6m_ISc8c2ogXK_/view?usp=drivesdk"
+  },
+  {
+   "ep": 2,
+   "topic": "Fool's Mate: checkmate in 2 moves",
+   "voice": "elevenlabs",
+   "at": "2026-12-21 13:40 UTC",
+   "drive": "https://drive.google.com/file/d/1hPbqw7TAn7lFV4RzDkQ4RYJcY8HemLEy/view?usp=drivesdk"
   }
  ]
 }
