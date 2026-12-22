@@ -1,0 +1,309 @@
+{
+  "id": 6,
+  "topic": "Stafford Gambit trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "रानी फ्री में दी, 8 चाल में Checkmate 😈 Stafford Trap",
+    "description": "Rani free mein do, phir checkmate: Stafford Gambit trap (1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6 4.Nxc6 dxc6 5.d3 Bc5 6.Bg5? Nxe4! 7.Bxd8?? Bxf2+ 8.Ke2 Bg4#). 7.dxe4 khela toh Bxf2+ aur uski rani teri. Samajhdaar dost 6.Be2 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "stafford gambit",
+      "chess trap",
+      "queen sacrifice",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "g8f6",
+    "f3e5",
+    "b8c6",
+    "e5c6",
+    "d7c6",
+    "d2d3",
+    "f8c5",
+    "c1g5",
+    "f6e4",
+    "g5d8",
+    "c5f2",
+    "e1e2",
+    "c8g4"
+  ],
+  "lines": [
+    {
+      "text": "Rani de do... aur aath chaal mein checkmate. Itna bada red flag toh uski ex bhi nahi thi.",
+      "tts": "रानी दे दो... और आठ चाल में चेकमेट। इतना बड़ा रेड फ्लैग तो उसकी एक्स भी नहीं थी।",
+      "scenes": [
+        {
+          "type": "board_intro",
+          "title": "FREE QUEEN?"
+        },
+        {
+          "type": "bigword",
+          "from": "itna",
+          "text": "RED FLAG",
+          "sub": "uski ex se bhi bada"
+        }
+      ]
+    },
+    {
+      "text": "Dost khelta hai pyaada e4, tu e5. Uska ghoda f3, tera ghoda f6.",
+      "tts": "दोस्त खेलता है प्यादा e4, तू e5। उसका घोड़ा f3, तेरा घोड़ा f6।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            3
+          ],
+          "title": "THE SETUP",
+          "at": [
+            "e4",
+            "e5",
+            "f3",
+            "f6"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo tera e5 ka pyaada kha leta hai. Khaane de. Tu ghoda c6 pe nikaal.",
+      "tts": "वो तेरा e5 का प्यादा खा लेता है। खाने दे। तू घोड़ा c6 पे निकाल।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            4,
+            5
+          ],
+          "title": "LET HIM EAT",
+          "at": [
+            "kha",
+            "c6"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ghode se ghoda kata, tu d wale pyaade se wapas maar. Dost soch raha hai, \"Ye toh bachcha hai.\"",
+      "tts": "घोड़े से घोड़ा कटा, तू डी वाले प्यादे से वापस मार। दोस्त सोच रहा है, <dost>\"ये तो बच्चा है।\"</>",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            6,
+            7
+          ],
+          "title": "LET HIM EAT",
+          "at": [
+            "kata",
+            "maar"
+          ]
+        },
+        {
+          "type": "flex",
+          "from": "dost",
+          "who": "dost",
+          "label": "BACHCHA HAI"
+        }
+      ]
+    },
+    {
+      "text": "Wo pyaada d3 khelta hai, tu oont c5 pe. Chup chaap f2 pe nazar.",
+      "tts": "वो प्यादा d3 खेलता है, तू ऊँट c5 पे। चुपचाप f2 पे नज़र।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            8,
+            9
+          ],
+          "title": "EYES ON f2",
+          "at": [
+            "d3",
+            "c5"
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c5",
+              "to": "f2",
+              "at": "f2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab dost oont g5 pe laata hai. Tera ghoda hila, toh rani gayi. Usko lagta hai tu phas gaya.",
+      "tts": "अब दोस्त ऊँट g5 पे लाता है। तेरा घोड़ा हिला, तो रानी गई। उसको लगता है तू फँस गया।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 10,
+          "title": "THE PIN",
+          "land": "g5",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "g5",
+              "to": "d8",
+              "at": "rani"
+            },
+            {
+              "kind": "stamp",
+              "text": "PHAS GAYA?",
+              "at": "phas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tu phir bhi ghoda hila. Ghode se e4 ka pyaada kha ja.",
+      "tts": "तू फिर भी घोड़ा हिला। घोड़े से e4 का प्यादा खा जा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 11,
+          "title": "MOVE IT ANYWAY",
+          "land": "kha"
+        }
+      ]
+    },
+    {
+      "text": "Dost ki aankhein chamak gayi. \"Rani free!\" Aur usne kha li.",
+      "tts": "दोस्त की आँखें चमक गईं। <dost>\"रानी फ्री!\"</> और उसने खा ली।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 12,
+          "title": "HE TAKES IT",
+          "land": "kha"
+        }
+      ]
+    },
+    {
+      "text": "Raat ke do baje mere dost ko ladki ka message aaya: \"Ghar pe koi nahi hai, aa jao.\" Bhai perfume laga ke pahunch gaya. Sach mein koi nahi tha... ladki bhi nahi. Watchman bola, \"Sir, aaj aap chauthe ho.\"",
+      "tts": "रात के दो बजे मेरे दोस्त को लड़की का मैसेज आया, <girl>\"घर पे कोई नहीं है, आ जाओ।\"</> भाई परफ्यूम लगा के पहुँच गया। सच में कोई नहीं था... लड़की भी नहीं। वॉचमैन बोला, <watchman>\"सर, आज आप चौथे हो।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_watchman",
+          "msgAt": "ghar",
+          "arriveAt": "pahunch",
+          "punchAt": "sir",
+          "numAt": "chauthe",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Watchman ne sach bol diya. Board pe bhi ek trap hai, aur tera dost chautha banega. Oont se f2 maar, check.",
+      "tts": "वॉचमैन ने सच बोल दिया। बोर्ड पे भी एक ट्रैप है, और तेरा दोस्त चौथा बनेगा। ऊँट से f2 मार, चेक।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 13,
+          "title": "THE TRAP",
+          "land": "maar"
+        }
+      ]
+    },
+    {
+      "text": "Raja ke paas ek hi jagah hai: e2. Ab doosra oont g4 pe. Checkmate.",
+      "tts": "राजा के पास एक ही जगह है, e2। अब दूसरा ऊँट g4 पे। चेकमेट।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            14,
+            15
+          ],
+          "title": "THE FINISH",
+          "at": [
+            "e2",
+            "g4"
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e2",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani uske paas, game tere paas.",
+      "tts": "रानी उसके पास, गेम तेरे पास।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "GAME TERA",
+          "sub": "Rani uski, jeet teri"
+        }
+      ]
+    },
+    {
+      "text": "Agar wo rani chhod ke tera ghoda maare, tab bhi oont f2 pe de, check. Uski rani teri.",
+      "tts": "अगर वो रानी छोड़ के तेरा घोड़ा मारे, तब भी ऊँट f2 पे दे, चेक। उसकी रानी तेरी।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 12,
+          "pre": [
+            "d3e4"
+          ],
+          "uci": "c5f2",
+          "title": "IF HE TAKES THE KNIGHT",
+          "land": "f2",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d8",
+              "to": "d1",
+              "at": "uski"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Lekin samajhdaar dost oont e2 pe rakhega. Tab tu ek pyaada peeche hai.",
+      "tts": "लेकिन समझदार दोस्त ऊँट e2 पे रखेगा। तब तू एक प्यादा पीछे है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 10,
+          "uci": "f1e2",
+          "title": "THE SMART REPLY",
+          "land": "e2"
+        }
+      ]
+    },
+    {
+      "text": "Follow kar le, ghar pe koi ho ya na ho.",
+      "tts": "फ़ॉलो कर ले, घर पे कोई हो या ना हो।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Ghar pe koi ho ya na ho",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

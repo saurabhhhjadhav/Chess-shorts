@@ -12,3 +12,8 @@ A video is posted only when it has a file in `episodes/`.
 - Don't use "Khair" or "yaad aaya" every time; vary how the joke starts and ends.
 - Two hooks about an ex/crush never come back to back.
 - Humour can be salty (breakup, exam, EMI, job, marriage). No death, illness or suicide jokes about the friend.
+
+**How we work (owner's rules, 22 Dec 2026)**
+- Build only when he says "next batch": 5 episodes at a time. Show free-voice previews first. Push only when he says "push".
+- Until Dec 31 keep the ep 4 style. New formats, shorter videos and an earlier joke start on Jan 1.
+- Pronunciation is the main risk: use simple Hindi words, add fixes to `pipeline/pronounce.json`.

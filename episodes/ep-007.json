@@ -1,0 +1,290 @@
+{
+  "id": 7,
+  "topic": "Elephant Trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "फ्री का प्यादा दिखाओ, मोहरा ले जाओ 🐘 Elephant Trap",
+    "description": "Free pyaada ka jaal: Elephant Trap (1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5?? Nxd5! 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8). Tu ek ghoda aage. Samajhdaar dost 6.e3 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "elephant trap",
+      "queens gambit",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "d2d4",
+    "d7d5",
+    "c2c4",
+    "e7e6",
+    "b1c3",
+    "g8f6",
+    "c1g5",
+    "b8d7",
+    "c4d5",
+    "e6d5",
+    "c3d5",
+    "f6d5",
+    "g5d8",
+    "f8b4",
+    "d1d2",
+    "b4d2",
+    "e1d2",
+    "e8d8"
+  ],
+  "lines": [
+    {
+      "text": "Dost ko lagega wo cook kar raha hai... asal mein wahi cooked hai. Bas ek free pyaada dikhana hai.",
+      "tts": "दोस्त को लगेगा वो कुक कर रहा है... असल में वही कुक्ड है। बस एक फ्री प्यादा दिखाना है।",
+      "scenes": [
+        {
+          "type": "board_intro",
+          "title": "FREE PAWN TRAP"
+        },
+        {
+          "type": "cooked",
+          "from": "asal",
+          "who": "dost"
+        }
+      ]
+    },
+    {
+      "text": "Wo khelta hai pyaada d4, tu d5. Uska c4, tera e6.",
+      "tts": "वो खेलता है प्यादा d4, तू d5। उसका c4, तेरा e6।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            3
+          ],
+          "title": "THE SETUP",
+          "at": [
+            "d4",
+            "d5",
+            "c4",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Uska ghoda c3, tera f6. Phir uska oont g5. Ab tera ghoda rani ke saamne phasa hai.",
+      "tts": "उसका घोड़ा c3, तेरा f6। फिर उसका ऊँट g5। अब तेरा घोड़ा रानी के सामने फँसा है।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            4,
+            6
+          ],
+          "title": "THE PIN",
+          "at": [
+            "c3",
+            "f6",
+            "g5"
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "g5",
+              "to": "d8",
+              "at": "rani"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tu ghoda d7 pe rakh. Bahut masoom chaal. Yahi jaal hai.",
+      "tts": "तू घोड़ा d7 पे रख। बहुत मासूम चाल। यही जाल है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 7,
+          "title": "LOOKS INNOCENT",
+          "land": "d7",
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "JAAL",
+              "at": "jaal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dost pyaade se pyaada maarta hai, tu bhi maar. Ab d5 pe akela pyaada khada hai. Bilkul free.",
+      "tts": "दोस्त प्यादे से प्यादा मारता है, तू भी मार। अब d5 पे अकेला प्यादा खड़ा है। बिल्कुल फ्री।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            8,
+            9
+          ],
+          "title": "THE BAIT",
+          "at": [
+            "maarta",
+            "maar"
+          ],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d5",
+              "at": "akela"
+            },
+            {
+              "kind": "arrow",
+              "from": "c3",
+              "to": "d5",
+              "at": "free"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Usko lagta hai tera ghoda hil nahi sakta, warna rani gayi. Toh wo ghode se d5 kha leta hai.",
+      "tts": "उसको लगता है तेरा घोड़ा हिल नहीं सकता, वरना रानी गई। तो वो घोड़े से d5 खा लेता है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 10,
+          "title": "HE BITES",
+          "land": "kha"
+        }
+      ]
+    },
+    {
+      "text": "Tu ghoda hila de. d5 pe uska ghoda kha ja. Haan, rani chhod de.",
+      "tts": "तू घोड़ा हिला दे। d5 पे उसका घोड़ा खा जा। हाँ, रानी छोड़ दे।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 11,
+          "title": "MOVE IT ANYWAY",
+          "land": "kha"
+        }
+      ]
+    },
+    {
+      "text": "Wo khush hoke teri rani kha leta hai.",
+      "tts": "वो ख़ुश होके तेरी रानी खा लेता है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 12,
+          "title": "HE TAKES THE QUEEN",
+          "land": "kha"
+        }
+      ]
+    },
+    {
+      "text": "Bhai har Saturday raat biwi ko sula ke girlfriend se milne jaata tha. Ek din jaldi ghar aa gaya... bed khaali. Takiye pe note tha: \"Tum Saturday jaate ho. Main baaki chhe din.\"",
+      "tts": "भाई हर सैटरडे रात बीवी को सुला के गर्लफ्रेंड से मिलने जाता था। एक दिन जल्दी घर आ गया... बेड ख़ाली। तकिये पे नोट था, <girl>\"तुम सैटरडे जाते हो। मैं बाक़ी छह दिन।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_note",
+          "outAt": "girlfriend",
+          "emptyAt": "jaldi",
+          "noteAt": "note",
+          "restAt": "main",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Usko laga biwi so rahi hai. Tere dost ko bhi laga tera ghoda phasa hua hai. Ab oont b4 pe, check.",
+      "tts": "उसको लगा बीवी सो रही है। तेरे दोस्त को भी लगा तेरा घोड़ा फँसा हुआ है। अब ऊँट b4 पे, चेक।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 13,
+          "title": "SURPRISE",
+          "land": "b4"
+        }
+      ]
+    },
+    {
+      "text": "Raja ke paas bhaagne ki jagah nahi. Bachne ke liye rani d2 pe laani padegi.",
+      "tts": "राजा के पास भागने की जगह नहीं। बचने के लिए रानी d2 पे लानी पड़ेगी।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 14,
+          "title": "ONLY MOVE",
+          "land": "d2"
+        }
+      ]
+    },
+    {
+      "text": "Rani kha ja. Wo raja se maarega. Ab uska oont d8 pe baitha hai, raja se wo bhi kha ja.",
+      "tts": "रानी खा जा। वो राजा से मारेगा। अब उसका ऊँट d8 पे बैठा है, राजा से वो भी खा जा।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            15,
+            17
+          ],
+          "title": "COLLECT EVERYTHING",
+          "at": [
+            "kha",
+            "maarega",
+            "bhi"
+          ],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d8",
+              "at": "baitha"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tu poora ek ghoda aage hai. Usne sirf ek pyaada dekha tha.",
+      "tts": "तू पूरा एक घोड़ा आगे है। उसने सिर्फ़ एक प्यादा देखा था।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "+1 GHODA",
+          "sub": "1 knight for 1 pawn"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost d5 nahi khaata, pyaada e3 khelta hai.",
+      "tts": "समझदार दोस्त d5 नहीं खाता, प्यादा e3 खेलता है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 10,
+          "uci": "e2e3",
+          "title": "THE SMART REPLY",
+          "land": "e3"
+        }
+      ]
+    },
+    {
+      "text": "Follow kar le, baaki chhe din bhi video aate hain.",
+      "tts": "फ़ॉलो कर ले, बाक़ी छह दिन भी वीडियो आते हैं।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Baaki 6 din bhi video aate hain",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

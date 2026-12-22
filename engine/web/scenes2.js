@@ -208,3 +208,88 @@ SCENES.tangent_hotel = {
   },
   cues(S) { const p = S.at(S.p.punchAt, .6), st = Math.max(.5, (p - S.t0) / 5); return [1, 2, 3, 4].map(k => ['pop', S.t0 + k * st, .25]).concat([['ding', p, .3], ['thud', S.at(S.p.cardAt, .75), .45]]); },
 };
+
+// ---- the 2 AM message and the watchman.  params: msgAt, arriveAt, punchAt, numAt, msg [2 lines], num
+const WATCHMAN = { cols: ['#3f5f86', '#3f5f86'], hat: 'none', belt: false };
+function nightStreet(ctx, t) {
+  const g = ctx.createLinearGradient(0, 0, 0, 1400); g.addColorStop(0, '#141a3a'); g.addColorStop(1, '#3a3f73'); ctx.fillStyle = g; ctx.fillRect(-300, -300, 1700, 2600);
+  const r = rng(11); for (let i = 0; i < 40; i++) { ctx.globalAlpha = .35 + .5 * Math.abs(Math.sin(t * 1.3 + i)); circle(ctx, r() * 1080, r() * 700, 2 + r() * 3); ctx.fillStyle = '#fff'; ctx.fill(); } ctx.globalAlpha = 1;
+  circle(ctx, 170, 330, 78); ctx.fillStyle = '#f6ecc4'; ctx.fill(); circle(ctx, 202, 312, 70); ctx.fillStyle = '#1d2347'; ctx.fill();
+  ctx.fillStyle = '#4b4a5e'; ctx.fillRect(-300, 1400, 1700, 900); ctx.fillStyle = '#5d5c73'; ctx.fillRect(-300, 1400, 1700, 16);
+}
+SCENES.tangent_watchman = {
+  draw(ctx, S) {
+    const arr = S.at(S.p.arriveAt, .4), punch = S.t - S.at(S.p.punchAt, .8), here = S.t >= arr;
+    pushIn(ctx, S.lt, 540, 800, .012);
+    if (!here) {
+      ctx.fillStyle = '#20264d'; ctx.fillRect(-300, -300, 1700, 2600); ctx.fillStyle = '#171c3a'; ctx.fillRect(-300, 1400, 1700, 900);
+      const glow = ctx.createRadialGradient(540, 900, 40, 540, 900, 620); glow.addColorStop(0, 'rgba(150,190,255,.35)'); glow.addColorStop(1, 'rgba(150,190,255,0)'); ctx.fillStyle = glow; ctx.fillRect(-300, -300, 1700, 2600);
+      const on = S.t >= S.at(S.p.msgAt, .25), q = backOut(clamp((S.t - S.at(S.p.msgAt, .25)) / .3));
+      drawStick(ctx, C(DOST, { x: 540, y: 1450, s: 800, face: on ? { eyes: 'wide', mouth: 'grin', look: [0, -1], browUp: 1 } : { eyes: 'half', mouth: 'flat', look: [.6, .6] }, arms: { L: [.35, -.1], R: [1.5, -1.9] } }));
+      text(ctx, '2:00 AM', 540, 260, 92, '#cfe0ff', INK, 0, 'Poppins', 700);
+      if (q > 0) { const L = S.p.msg || ['Ghar pe koi nahi hai', 'aa jao ;)']; ctx.save(); ctx.translate(540, 520); ctx.scale(q, q); rrect(ctx, -410, -130, 820, 260, 44); fillStroke(ctx, '#ffffff', 8); circle(ctx, -330, -62, 34); fillStroke(ctx, '#e86aa6', 6); text(ctx, L[0], 48, -58, 57, INK, INK, 0, 'Poppins', 700); text(ctx, L[1], 0, 52, 72, '#d0397f', INK, 0, 'Poppins', 700); ctx.restore(); }
+      return;
+    }
+    nightStreet(ctx, S.t);
+    rrect(ctx, 380, 420, 780, 990, 10); fillStroke(ctx, '#7c5a4a', 10);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { rrect(ctx, 440 + c * 210, 490 + r * 200, 130, 130, 8); fillStroke(ctx, '#2a2f55', 8); }
+    rrect(ctx, 640, 960, 250, 450, 10); fillStroke(ctx, '#4a2f25', 10); rrect(ctx, 735, 1170, 60, 56, 10); fillStroke(ctx, '#ffd23a', 6); ctx.beginPath(); ctx.arc(765, 1172, 22, Math.PI, 0); ctx.lineWidth = 9; ctx.strokeStyle = '#d9d9e2'; ctx.stroke();
+    const walk = clamp((S.t - arr) / .9), x = lerp(-120, 300, ease(walk)), bobbing = walk < 1 ? Math.abs(Math.sin(S.t * 11)) * 14 : 0;
+    drawStick(ctx, C(DOST, { x, y: 1450 - bobbing, s: 740, face: punch > .5 ? { eyes: 'wide', mouth: 'frown', look: [1, 0], browUp: 1.4 } : { eyes: 'happy', mouth: 'grin', look: [1, 0] }, arms: { L: [.3, -.1], R: [1.2, -1.5] } }));
+    if (punch < .5) { ctx.save(); ctx.translate(x + 175, 1080 - bobbing); flower(ctx, 0, 30, '#e0392f', S.t); flower(ctx, 34, 40, '#e86aa6', S.t + 1); ctx.restore(); }
+    line(ctx, 960, 1010, 960, 1450, 16, '#a8693a');
+    drawStick(ctx, C(WATCHMAN, { x: 850, y: 1450, s: 760, flip: -1, face: punch > 0 ? { eyes: 'smug', mouth: 'smirk', look: [-1, 0] } : { eyes: 'half', mouth: 'flat', look: [-1, 0] }, arms: { L: [.75, -.5], R: punch > 0 ? [1.7, -.8] : [.3, -.1] } }));
+    cap(ctx, 850, 1450, 760, -1, '#2b4365');
+    const q = backOut(clamp((S.t - S.at(S.p.numAt, .92)) / .3));
+    if (q > 0) { ctx.save(); ctx.translate(540, 640); ctx.rotate(-.08); ctx.scale(q, q); rrect(ctx, -250, -130, 500, 260, 26); fillStroke(ctx, '#ffc531', 12); text(ctx, S.p.num || 'NO. 4', 0, 6, 130, '#7a1f3d', INK, 0, 'Poppins', 700); ctx.restore(); }
+  },
+  cues(S) { return [['ding', S.at(S.p.msgAt, .25), .4], ['ding', S.at(S.p.msgAt, .25) + .16, .3], ['thud', S.at(S.p.numAt, .92), .5]]; },
+};
+
+// ---- he sneaks out every Saturday; one night the bed is empty and there is a note.  params: outAt, emptyAt, noteAt, note [2 rows of [left, right]]
+SCENES.tangent_note = {
+  draw(ctx, S) {
+    const emp = S.at(S.p.emptyAt, .6), empty = S.t >= emp, note = S.t - S.at(S.p.noteAt, .75);
+    ctx.fillStyle = '#2f2c5c'; ctx.fillRect(-300, -300, 1700, 2600); ctx.fillStyle = '#4b3148'; ctx.fillRect(-300, 1400, 1700, 900); pushIn(ctx, S.lt, 540, 800, .012);
+    rrect(ctx, 90, 330, 300, 330, 14); fillStroke(ctx, '#141a3a', 12); circle(ctx, 270, 450, 46); ctx.fillStyle = '#f6ecc4'; ctx.fill(); line(ctx, 240, 330, 240, 660, 10); line(ctx, 90, 495, 390, 495, 10);
+    rrect(ctx, 560, 360, 400, 110, 20); fillStroke(ctx, '#fff6e2', 8); text(ctx, 'SATURDAY', 760, 417, 62, INK, INK, 0, 'Poppins', 700);
+    rrect(ctx, 950, 860, 60, 560, 16); fillStroke(ctx, '#8a4f2c', 10); rrect(ctx, 400, 1150, 600, 200, 24); fillStroke(ctx, '#f3e9ff', 10); rrect(ctx, 400, 1290, 600, 90, 14); fillStroke(ctx, '#8a4f2c', 10); line(ctx, 430, 1380, 430, 1430, 22, '#5d331c'); line(ctx, 970, 1380, 970, 1430, 22, '#5d331c');
+    rrect(ctx, 770, 1070, 190, 110, 40); fillStroke(ctx, '#ffffff', 8);
+    if (!empty) {
+      const br = Math.sin(S.t * 2.2) * 5; circle(ctx, 905, 985 + br, 44); fillStroke(ctx, '#3b2a2a', 6); circle(ctx, 850, 1050 + br, 84); fillStroke(ctx, HEAD, 9);
+      ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.lineCap = 'round'; [[815, 1052], [872, 1052]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y + br, 15, .15 * Math.PI, .85 * Math.PI); ctx.stroke(); }); circle(ctx, 843, 1092 + br, 8); ctx.fillStyle = INK; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(410, 1300); ctx.quadraticCurveTo(430, 1120 + br, 620, 1130 + br); ctx.quadraticCurveTo(800, 1110 + br, 800, 1180); ctx.lineTo(800, 1300); ctx.closePath(); fillStroke(ctx, '#e86aa6', 9);
+      [0, 1, 2].forEach(i => { const p = (S.t * .5 + i / 3) % 1; ctx.save(); ctx.globalAlpha = 1 - p; text(ctx, 'z', 740 - p * 90 - i * 10, 960 - p * 190, 50 + p * 50, '#fff', INK, 0, 'Poppins', 700); ctx.restore(); });
+    } else {
+      ctx.beginPath(); ctx.moveTo(410, 1300); ctx.quadraticCurveTo(470, 1210, 620, 1250); ctx.lineTo(640, 1300); ctx.closePath(); fillStroke(ctx, '#e86aa6', 9);
+      ctx.save(); ctx.translate(865, 1115); ctx.rotate(.12); ctx.fillStyle = '#fff3b0'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.rect(-42, -30, 84, 60); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    const out = S.t - S.at(S.p.outAt, .3), tip = !empty && out > 0, x = empty ? lerp(-120, 230, ease(clamp((S.t - emp + .25) / .6))) : (tip ? lerp(250, -190, clamp(out / 1.7)) : 250), hop = tip ? Math.abs(Math.sin(out * 8)) * 16 : 0;
+    drawStick(ctx, C(DOST, { x, y: 1450 - hop, s: 740, flip: empty ? 1 : -1, face: empty ? { eyes: 'wide', mouth: note > 0 ? 'frown' : 'o', look: [1, 0], browUp: 1.4 } : { eyes: 'smug', mouth: 'smirk', look: [-1, 0] }, arms: empty ? { L: [.3, -.1], R: [.5, -.2] } : { L: [1.2, -1.9], R: [1.2, -1.9] } }));
+    const q = backOut(clamp(note / .3));
+    if (q > 0) { const N = S.p.note || [['TUM', 'SATURDAY'], ['MAIN', 'BAAKI 6 DIN']], two = S.t >= S.at(S.p.restAt, .9); ctx.save(); ctx.translate(540, 720); ctx.rotate(-.04); ctx.scale(q, q); rrect(ctx, -400, -190, 800, 380, 10); fillStroke(ctx, '#fff3b0', 10); N.forEach((r, i) => { if (i && !two) return; const yy = -80 + i * 160; text(ctx, r[0] + ':', -350, yy, 76, '#7a1f3d', INK, 0, 'Poppins', 700, 'left'); text(ctx, r[1], 350, yy, 76, INK, INK, 0, 'Poppins', 700, 'right'); }); ctx.restore(); }
+  },
+  cues(S) { return [['pop', S.at(S.p.noteAt, .75), .35], ['thud', S.at(S.p.restAt, .9), .5]]; },
+};
+
+// ---- medical store: he whispers, his ex answers from behind.  params: exAt, sizeAt, card [2 lines]
+const UNCLE = { cols: ['#f4f4f4', '#f4f4f4'], hat: 'none', belt: false };
+SCENES.tangent_medical = {
+  draw(ctx, S) {
+    roomBG(ctx, '#d9efe6', '#7f9a92'); pushIn(ctx, S.lt, 540, 800, .012);
+    const ex = S.t - S.at(S.p.exAt, .6), out = ex > 0;
+    rrect(ctx, 520, 300, 470, 120, 18); fillStroke(ctx, '#2f9e64', 8); text(ctx, '+ MEDICAL', 755, 362, 70, '#fff', INK, 0, 'Poppins', 700);
+    const r = rng(4), cc = ['#e0584a', '#4a9ad6', '#f2a92a', '#8f5fd0', '#ffffff']; for (let k = 0; k < 2; k++) { for (let i = 0; i < 7; i++) { const h = 56 + r() * 44; rrect(ctx, 560 + i * 58, 590 + k * 150 - h, 42, h, 5); fillStroke(ctx, cc[Math.floor(r() * 5)], 5); } rrect(ctx, 530, 590 + k * 150, 450, 16, 4); fillStroke(ctx, '#a8693a', 5); }
+    drawStick(ctx, C(UNCLE, { x: 830, y: 1440, s: 740, flip: -1, face: out ? { eyes: 'wide', mouth: 'smirk', look: [-1, 0], browUp: 1 } : { eyes: 'half', mouth: 'flat', look: [-1, 0] }, arms: { L: [.4, -.2], R: [.4, -.2] } }));
+    { const [hx, hy, hr] = HEADP(830, 1440, 740); ctx.lineWidth = 7; ctx.strokeStyle = INK; [-.42, .38].forEach(d => { circle(ctx, hx + d * hr - hr * .1, hy - hr * .02, hr * .33); ctx.stroke(); }); ctx.beginPath(); ctx.moveTo(hx - hr * .55, hy + hr * .42); ctx.quadraticCurveTo(hx - hr * .1, hy + hr * .22, hx + hr * .35, hy + hr * .42); ctx.lineWidth = 16; ctx.stroke(); }
+    rrect(ctx, 640, 1120, 440, 330, 10); fillStroke(ctx, '#ffffff', 10); rrect(ctx, 612, 1085, 480, 52, 12); fillStroke(ctx, '#2f9e64', 8); text(ctx, '+', 860, 1290, 170, '#2f9e64', INK, 0, 'Poppins', 700);
+    const gx = lerp(-160, 165, ease(clamp((ex + .35) / .45)));
+    girl(ctx, gx, 1450, 690, { face: { eyes: 'smug', mouth: ex > 0 ? 'grin' : 'smirk', look: [1, 0] }, arms: { L: [.3, -.1], R: ex > 0 ? [1.5, -.9] : [.3, -.1] } });
+    const sh = ex > .1 && ex < 1 ? Math.sin(S.t * 60) * 4 : 0;
+    drawStick(ctx, C(DOST, { x: 450 + sh, y: 1450, s: 720, face: out ? { eyes: 'wide', mouth: 'frown', look: [0, 0], browUp: 1.5 } : { eyes: 'half', mouth: 'flat', look: [1, 0] }, arms: { L: [.3, -.1], R: out ? [.3, -.1] : [1.5, -1.7] } }));
+    if (ex > .2) sweat(ctx, 575, 800, 46, clamp((ex - .2) / .3));
+    const q = backOut(clamp((S.t - S.at(S.p.sizeAt, .75)) / .3));
+    if (q > 0) { const L = S.p.card || ['SIZE: XS', '1 PIECE']; ctx.save(); ctx.translate(540, 580); ctx.rotate(-.06); ctx.scale(q, q); rrect(ctx, -310, -140, 620, 280, 26); fillStroke(ctx, '#ffc531', 12); text(ctx, L[0], 0, -44, 116, '#7a1f3d', INK, 0, 'Poppins', 700); text(ctx, L[1], 0, 70, 70, '#7a1f3d', INK, 0, 'Poppins', 700); ctx.restore(); }
+  },
+  cues(S) { return [['ding', S.at(S.p.exAt, .6), .25], ['thud', S.at(S.p.sizeAt, .75), .5]]; },
+};

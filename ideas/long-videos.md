@@ -4,19 +4,19 @@ Ep 5 (beat Scholar's Mate, hotel joke) is already in `episodes/ep-005.json` for 
 "Idea" is the number used while planning; the real episode number follows the posting order.
 Moves were checked with python-chess and Stockfish.
 
-## Dec 23, 6 PM: Stafford Gambit trap (black) (idea 6)
+## Dec 23, 6 PM: Stafford Gambit trap (black) (idea 6, BUILT as ep 6)
 - **Hook:** Rani de do, aur aath chaal mein checkmate. Itna bada red flag toh uski ex bhi nahi thi.
 - **Joke:** Raat ke do baje mere dost ko ladki ka message aaya: "Ghar pe koi nahi hai, aa jao." Bhai perfume laga ke pahunch gaya. Sach mein koi nahi tha... ladki bhi nahi. Watchman bola, "Sir, aaj aap chauthe ho."
 - **Back to the board:** Watchman ne sach bol diya. Ab board pe bhi ek trap hai... aur tera dost chautha banega. (suggested)
 - **Moves:** 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6 4.Nxc6 dxc6 5.d3 Bc5 6.Bg5 Nxe4 7.Bxd8 Bxf2+ 8.Ke2 Bg4#
 
-## Dec 24, 9 AM: Elephant Trap (black) (idea 7)
+## Dec 24, 9 AM: Elephant Trap (black) (idea 7, BUILT as ep 7)
 - **Hook:** Dost ko lagega wo cook kar raha hai... asal mein wahi cooked hai. Bas ek free pyaada dikhana hai.
 - **Joke:** Bhai har Saturday raat biwi ko sula ke girlfriend se milne jaata tha. Ek din jaldi ghar aa gaya... bed khaali. Takiye pe note tha: "Tum Saturday jaate ho. Main baaki chhe din."
 - **Back to the board:** Usko laga biwi so rahi hai. Tere dost ko bhi lagta hai tera ghoda phasa hua hai.
 - **Moves:** 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5 Nxd5 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8
 
-## Dec 24, 6 PM: Englund Gambit trap (black) (idea 13)
+## Dec 24, 6 PM: Englund Gambit trap (black) (idea 13, BUILT as ep 8)
 - **Hook:** Jo dost d4 khel ke sigma ban raha hai, aath chaal mein uski LinkedIn pe "Open to work" lagwa de.
 - **Joke:** Bhai medical store pe dheere se "wo wala packet" maang raha tha. Uncle ne poocha, "Size?" Peeche se ex boli, "Uncle, sabse chhota. Aur ek hi dena, do minute ka kaam hai."
 - **Back to the board:** Peeche dekhna zaroori hai. Safed raja ne nahi dekha.

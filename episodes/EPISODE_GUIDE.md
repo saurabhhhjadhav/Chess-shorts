@@ -81,6 +81,9 @@ Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says
 | `tangent_emi` | EMI counter on a phone while the girlfriend walks away | `turnAt` |
 | `tangent_shaadi` | buffet → heart with a girl → wedding card | `cardAt` |
 | `tangent_hotel` | hotel desk, a different "cousin" every weekend, the receptionist's card | `punchAt`, `cardAt`, `card` [2 lines] |
+| `tangent_watchman` | 2 AM message on screen, then the watchman at the locked building | `msgAt`, `arriveAt`, `punchAt`, `numAt`, `msg` [2 lines], `num` |
+| `tangent_note` | wife asleep, he sneaks out; later an empty bed and a note | `outAt`, `emptyAt`, `noteAt`, `restAt`, `note` [[left, right] x2] |
+| `tangent_medical` | medical store, uncle behind the counter, his ex behind him | `exAt`, `sizeAt`, `card` [2 lines] |
 | `follow` | end card: hero points at you, FOLLOW button gets tapped | `button`, `sub`, `tapAt` |
 
 `fx` on any board scene: `scope` {sq, at} · `laser` {from, to, at} · `line` {from, to, at, color} · `arrow` {from, to, at, color} · `glow` {sq, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red} (stamps land on the title at the top).
