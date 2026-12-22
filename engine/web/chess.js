@@ -1,5 +1,5 @@
 // ---------- flat wooden-colour board, like on chess sites (pieces: pieces.js) ----------
-const LIGHT_SQ = '#edd6b0', DARK_SQ = '#a06c48';
+const LIGHT_SQ = '#edd6b0', DARK_SQ = '#ac7a55';
 const HL_MOVE = '#dbc34c';                   // last move: from + to square
 const HL_DANGER = 'rgba(232,64,44,.72)';     // king in check, a target
 const CHECK_SQ = '#e5533d';                   // a king in check
