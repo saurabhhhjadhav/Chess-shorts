@@ -281,6 +281,29 @@ def map_words(ep, line_times):
     return words, out
 
 
+FINAL_LUFS = float(os.environ.get('FINAL_LUFS', '-14.5'))  # same loudness for every video
+def loudness(f):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(f), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, check=True).stderr
+    return float(re.search(r'I:\s+(-?[\d.]+) LUFS', r[r.rindex('Summary'):]).group(1))
+
+
+def level_voice(f, target=-24.0):
+    """Bring the narration to one fixed level before mixing, so sounds and music always sit the same distance below it."""
+    tmp = Path(f).with_suffix('.lv.wav')
+    sh('ffmpeg', '-v', 'error', '-y', '-i', f, '-af', f'volume={target - loudness(f):.2f}dB', '-c:a', 'pcm_f32le', tmp); os.replace(tmp, f)
+
+
+def master(mix, out):
+    """Raise the mix to FINAL_LUFS; the limiter catches loud taps, and the level is measured and corrected afterwards."""
+    gain = FINAL_LUFS - loudness(mix)
+    for _ in range(4):
+        sh('ffmpeg', '-v', 'error', '-y', '-i', mix, '-af', f'aresample=192000,volume={gain:.2f}dB,alimiter=limit=0.82:attack=2:release=60:level=disabled,aresample=48000', '-c:a', 'pcm_s16le', out)
+        got = loudness(out)
+        if abs(got - FINAL_LUFS) < .15: break
+        gain += FINAL_LUFS - got
+    log(f'final loudness {got:.1f} LUFS')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', type=int); ap.add_argument('--file'); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
@@ -330,15 +353,17 @@ def main():
     log(chk.strip().splitlines()[-1])
     if 'CHECK OK' not in chk: raise SystemExit('engine check failed:\n' + chk[-3000:])
     sh('node', 'tools/render.js', 'cues', 'cues.json', cwd=BUILD, env=env)
+    level_voice(voice_wav)
     sh(sys.executable, ROOT / 'pipeline' / 'mix.py', voice_wav, BUILD / 'cues.json', BUILD / 'mix.wav')
+    master(BUILD / 'mix.wav', BUILD / 'final.wav')
     log('rendering…'); t0 = time.time()
     sh('node', 'tools/render.js', 'video', 'silent.mp4', cwd=BUILD, env=env)
     log(f'rendered in {time.time() - t0:.0f}s')
     RENDERS.mkdir(exist_ok=True)
     out = RENDERS / f'ep-{n:03d}.mp4'
-    sh('ffmpeg', '-v', 'error', '-y', '-i', BUILD / 'silent.mp4', '-i', BUILD / 'mix.wav', '-map', '0:v', '-map', '1:a',
+    sh('ffmpeg', '-v', 'error', '-y', '-i', BUILD / 'silent.mp4', '-i', BUILD / 'final.wav', '-map', '0:v', '-map', '1:a',
        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p',
-       '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-af', 'loudnorm=I=-14:TP=-1.5', '-movflags', '+faststart', '-shortest', out)
+       '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-shortest', out)
     thumb = RENDERS / f'ep-{n:03d}-thumbnail.jpg'
     sh('ffmpeg', '-v', 'error', '-y', '-ss', '1.6', '-i', out, '-frames:v', '1', '-q:v', '2', thumb)
     sh('ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', 'fps=1,scale=216:384,tile=10x9:padding=4', '-frames:v', '1', RENDERS / f'ep-{n:03d}-sheet.jpg')

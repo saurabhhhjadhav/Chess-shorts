@@ -78,8 +78,7 @@ def main(voice_path, cues_path, out_path):
     win = int(.15 * SR); lev = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
     duck = 1 - .75 * np.clip(lev / (lev.max() * .25 + 1e-9), 0, 1)
     mix = voice + sfx + music(N, end) * MUSIC_LEVEL * duck
-    mix /= max(1, np.abs(mix).max() / .95)
-    sf.write(out_path, np.stack([mix, mix], 1), SR)
+    sf.write(out_path, np.stack([mix, mix], 1), SR, subtype='FLOAT')
 
 
 if __name__ == '__main__':
