@@ -1,5 +1,5 @@
 {
- "next_ep": 4,
+ "next_ep": 5,
  "log": [
   {
    "ep": 1,
@@ -42,6 +42,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-22 07:04 UTC",
    "drive": "https://drive.google.com/file/d/1yb6VA-NOT2adFvtPLbuK2iGGNKUIJcyn/view?usp=drivesdk"
+  },
+  {
+   "ep": 4,
+   "topic": "Blackburne Shilling trap: the greedy friend",
+   "voice": "elevenlabs",
+   "at": "2026-12-22 13:37 UTC",
+   "drive": "https://drive.google.com/file/d/1-e4wmWiOJUPMQw4npvzi08mrQO1iiYgg/view?usp=drivesdk"
   }
  ]
 }
