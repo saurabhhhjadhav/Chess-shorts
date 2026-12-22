@@ -74,4 +74,7 @@
 Any scene: `"regret": true` (goes grey after its line), `"tr": "cut"` (hard cut into the next scene). Any line: `"pause_after"` seconds of silence.
 `who`: `hero` (green), `dost` (red), `extra` (purple), `girl` (pink). Any comedy scene takes `mini`: {ply, label, corner: tl|tr, hl}.
 
+**Board look:** the squares a move left and landed on are always yellow (automatic). A king in check turns red by itself. Use `red` in `hl` only for danger (a king in check, a target) and `gold` for "look here". Pieces glide like on chess.com, with a wooden tap for a move and a double knock for a capture.
+**Side:** `"pov": "black"` at the top of an episode when the viewer plays Black.
+
 Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin teeth o flat frown smirk`.

@@ -59,3 +59,4 @@ CHROME=/path/to/chrome python pipeline/run_episode.py --ep 1 --voice free --no-u
 
 ## Credits
 The drawing engine comes from the stick-figure animation skill (Poppins and Lora fonts, OFL licensed). All sounds and music are synthesised in code.
+Chess piece shapes by Colin M.L. Burnett (Wikimedia Commons), used under his open licences.

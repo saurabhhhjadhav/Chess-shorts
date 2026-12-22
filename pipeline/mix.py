@@ -2,7 +2,7 @@
 
   python pipeline/mix.py <narration.wav> <cues.json> <out.wav>
 
-Cue names: whoosh · pop · click · thud · ding · boom · laser · slide_down. Everything is synthesised here,
+Cue names: move · capture · whoosh · pop · click · thud · ding · boom · laser · slide_down. Everything is synthesised here,
 so there are no audio files to license. The music ducks under the voice.
 """
 import json, sys
@@ -35,7 +35,20 @@ def boom():
 def slide(f0, f1, d):
     n = int(d * SR); f = np.linspace(f0, f1, n); return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .01, d)
 
-SOUNDS = {'whoosh': whoosh, 'pop': lambda: pop(1000), 'click': click, 'thud': thud, 'ding': ding, 'boom': boom,
+def knock(f, g=1.0):
+    """A wooden piece on a wooden board: a short bright tap, two wood resonances and a soft low body."""
+    n = int(.16 * SR); t = np.arange(n) / SR
+    tap = np.convolve(rng.standard_normal(n), np.ones(5) / 5, 'same') * np.exp(-t / .0035) * .9
+    wood = np.sin(2 * np.pi * f * t) * np.exp(-t / .022) * .6 + np.sin(2 * np.pi * f * 2.42 * t) * np.exp(-t / .011) * .3
+    low = np.sin(2 * np.pi * 165 * t) * np.exp(-t / .035) * .55
+    return (tap + wood + low) * np.minimum(t / .0006, 1) * g
+def move():
+    return knock(540 * rng.uniform(.95, 1.06))
+def capture():
+    a, b = knock(760, .7), knock(430, 1.1); d = int(.055 * SR); out = np.zeros(d + len(b)); out[:len(a)] += a; out[d:] += b
+    return out
+
+SOUNDS = {'move': move, 'capture': capture, 'whoosh': whoosh, 'pop': lambda: pop(1000), 'click': click, 'thud': thud, 'ding': ding, 'boom': boom,
           'laser': lambda: slide(1500, 900, .3), 'slide_down': lambda: slide(600, 150, 1.2)}
 
 

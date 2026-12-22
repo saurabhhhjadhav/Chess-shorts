@@ -12,26 +12,29 @@ function girl(ctx, x, y, s, extra = {}) { bun(ctx, x, y, s, extra.flip || 1); dr
 SCENES.board_seq = {
   steps(S) {
     const [a, b] = S.p.plies, n = b - a + 1, at = S.p.at || [];
-    return Array.from({ length: n }, (_, k) => { const land = S.at(at[k], (k + 1) / (n + 1)); return { ply: a + k, land, t0: Math.max(S.t0 + .1, land - .55) }; });
+    const land = Array.from({ length: n }, (_, k) => S.at(at[k], (k + 1) / (n + 1)));
+    // a reply given as a fraction lands midway between the spoken moves around it, so moves never overlap or jump
+    for (let k = 1; k < n - 1; k++) if (typeof at[k] === 'number' && typeof at[k + 1] === 'string') land[k] = (land[k - 1] + land[k + 1]) / 2;
+    for (let k = 1; k < n; k++) land[k] = Math.max(land[k], land[k - 1] + .2);
+    return land.map((l, k) => ({ ply: a + k, land: l, t0: Math.max(S.t0 + .1, l - SLIDE, k ? land[k - 1] + .02 : 0) }));
   },
   draw(ctx, S) {
     boardBG(ctx); pushIn(ctx, S.lt, 540, 700, .012); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
-    const steps = this.steps(S); let pos = posAfter(steps[0].ply), moving = null, last = null;
+    const steps = this.steps(S); let pos = posAfter(steps[0].ply), moving = null, last = null, from = null;
     for (const st of steps) {
       const u = EP.moves[st.ply];
-      if (S.t >= st.land) { pos = applyUci(pos, u); last = u.slice(2, 4); }
+      if (S.t >= st.land) { pos = applyUci(pos, u); last = u.slice(2, 4); from = u.slice(0, 2); }
       else if (S.t > st.t0) { moving = { st, u }; break; } else break;
     }
     const shown = Object.assign({}, pos); let piece = null;
-    if (moving) { piece = shown[moving.u.slice(0, 2)]; delete shown[moving.u.slice(0, 2)]; }
+    if (moving) { piece = shown[moving.u.slice(0, 2)]; delete shown[moving.u.slice(0, 2)]; if ((S.t - moving.st.t0) / (moving.st.land - moving.st.t0) > .8) delete shown[moving.u.slice(2, 4)]; }
     const hl = (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]);
-    if (last && !S.p.hl) hl.push([last, col('green')]);
-    const at = drawBoard(ctx, BX, BY, BS, shown, { hl });
-    if (moving && piece) { const { st, u } = moving, p = clamp((S.t - st.t0) / (st.land - st.t0)), e = ease(p), A = at(u.slice(0, 2)), B = at(u.slice(2, 4)), hop = Math.sin(p * Math.PI);
-      drawPiece(ctx, piece.toLowerCase(), lerp(A[0], B[0], e), lerp(A[1], B[1], e) + SQ * .38 - hop * 70, SQ * .78 * (1 + hop * .3), piece === piece.toUpperCase(), { shadow: false }); }
+    if (moving) hl.unshift([moving.u.slice(0, 2), HL_MOVE]); else if (last) hl.splice(0, hl.length, ...moveHl(from, last, hl, true));
+    const at = drawBoard(ctx, BX, BY, BS, shown, { hl, checkPos: pos });
+    if (moving && piece) slidePiece(ctx, piece, at(moving.u.slice(0, 2)), at(moving.u.slice(2, 4)), clamp((S.t - moving.st.t0) / (moving.st.land - moving.st.t0)));
     SCENES.board_move.fxDraw.call(this, ctx, S, at, S.t0 + .6 * S.d);
   },
-  cues(S) { return this.steps(S).map(st => ['click', st.land, .6]).concat(SCENES.board_move.fxCues(S, S.t0 + .6 * S.d)); },
+  cues(S) { return this.steps(S).map(st => [isCapture(posAfter(st.ply), EP.moves[st.ply]) ? 'capture' : 'move', st.land - .02, .85]).concat(SCENES.board_move.fxCues(S, S.t0 + .6 * S.d)); },
 };
 // a still position with marks.  params: ply, title, marks [{sq, mark: tick|cross}], hl, fx, arrows [[from,to,colour]]
 SCENES.board_static = {
@@ -55,9 +58,10 @@ SCENES.board_move.fxDraw = function (ctx, S, at, deflt) {
   for (const f of S.p.fx || []) {
     const ft = S.at(f.at, null) ?? deflt, q = clamp((S.t - ft) / .25); if (q <= 0) continue;
     if (f.kind === 'scope') { const c = at(f.sq || S.lastTo); ctx.save(); ctx.globalAlpha = q; ctx.lineWidth = 8; ctx.strokeStyle = '#e0392f'; circle(ctx, c[0], c[1], SQ * .8); ctx.stroke(); line(ctx, c[0] - SQ, c[1], c[0] + SQ, c[1], 6, '#e0392f'); line(ctx, c[0], c[1] - SQ, c[0], c[1] + SQ, 6, '#e0392f'); ctx.restore(); }
-    if (f.kind === 'laser' || f.kind === 'line') { const A = at(f.from || S.lastTo), B = at(f.to); ctx.save(); if (f.kind === 'laser') { ctx.setLineDash([24, 16]); ctx.lineDashOffset = -S.t * 120; } line(ctx, A[0], A[1], lerp(A[0], B[0], q), lerp(A[1], B[1], q), 10, f.color === 'green' ? '#3fa35b' : '#ff3b30'); ctx.restore(); }
-    if (f.kind === 'arrow') moveArrow(ctx, at(f.from || S.lastTo), at(f.to), f.color === 'green' ? '#3fa35b' : '#e0392f', 26, q);
-    if (f.kind === 'mate') { const k = at(f.king), s = backOut(clamp((S.t - ft) / .3)); ctx.save(); ctx.translate(k[0], k[1] + 40); ctx.scale(s, s); burst(ctx, 0, 0, 70, 9, '#ffd23a', 4); text(ctx, '#', 0, 4, 70, INK, INK, 0, 'Poppins', 700); ctx.restore();
+    if (f.kind === 'line') moveArrow(ctx, at(f.from || S.lastTo), at(f.to), f.color === 'green' ? '#3fa35b' : ARROW_RED, 24, q);
+    if (f.kind === 'laser') { const A = at(f.from || S.lastTo), B = at(f.to); ctx.save(); if (f.kind === 'laser') { ctx.setLineDash([24, 16]); ctx.lineDashOffset = -S.t * 120; } line(ctx, A[0], A[1], lerp(A[0], B[0], q), lerp(A[1], B[1], q), 10, f.color === 'green' ? '#3fa35b' : '#ff3b30'); ctx.restore(); }
+    if (f.kind === 'arrow') moveArrow(ctx, at(f.from || S.lastTo), at(f.to), f.color === 'green' ? '#3fa35b' : ARROW_RED, 24, q);
+    if (f.kind === 'mate') { const k = at(f.king), s = backOut(clamp((S.t - ft) / .3)); ctx.save(); ctx.translate(k[0] + SQ * .42, k[1] - SQ * .42); ctx.scale(s, s); circle(ctx, 0, 0, 33); fillStroke(ctx, '#e0392f', 5); text(ctx, '#', 0, 3, 46, '#fff', INK, 0, 'Poppins', 700); ctx.restore();
       if (S.t - ft < .12) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
     if (f.kind === 'stamp') stamp(ctx, 540, f.y || 215, f.text, clamp((S.t - ft) / .15), f.color === 'gold' ? '#f2b52a' : 'rgba(205,40,40,.95)', 96);
     if (f.kind === 'glow') { const c = at(f.sq), g = .5 + .5 * Math.sin(S.t * 8); ctx.save(); ctx.globalAlpha = q * (.5 + .5 * g); ctx.lineWidth = 12; ctx.strokeStyle = '#ffd23a'; circle(ctx, c[0], c[1], SQ * .62); ctx.stroke(); ctx.restore(); }
@@ -72,7 +76,7 @@ SCENES.board_move.fxCues = function (S, deflt) {
 // a 2-minute noodle pot loses a race to the chess clock.  params: label
 SCENES.maggi = {
   draw(ctx, S) {
-    roomBG(ctx, '#ffe7b8', '#c98a4b'); pushIn(ctx, S.lt, 540, 800, .02);
+    roomBG(ctx, '#ffe7b8', '#c98a4b', { lamp: 560, plant: 1010 }); pushIn(ctx, S.lt, 540, 800, .02);
     rrect(ctx, 120, 1010, 840, 40, 10); fillStroke(ctx, '#8a5531', 8);
     rrect(ctx, 120, 860, 60, 26, 12); fillStroke(ctx, '#3b3f4a', 6); rrect(ctx, 460, 860, 60, 26, 12); fillStroke(ctx, '#3b3f4a', 6); rrect(ctx, 160, 820, 320, 190, 40); fillStroke(ctx, '#9aa1ad', 8); ellipse(ctx, 320, 820, 160, 30); fillStroke(ctx, '#6d7480', 8); ellipse(ctx, 320, 822, 140, 22); fillStroke(ctx, '#f2c14e', 5);
     for (let i = 0; i < 6; i++) { ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = '#d99a2b'; ctx.beginPath(); const x = 230 + i * 34; ctx.moveTo(x, 815); ctx.quadraticCurveTo(x + 20, 800 + Math.sin(S.t * 6 + i) * 8, x + 40, 815); ctx.stroke(); ctx.restore(); }
@@ -141,7 +145,7 @@ SCENES.googling = {
 // hero catches his girlfriend with a delivery guy.  params: turnAt (word when the hero turns to camera)
 SCENES.tangent_delivery = {
   draw(ctx, S) {
-    roomBG(ctx, '#d6ecf7', '#b9a48a');
+    roomBG(ctx, '#d6ecf7', '#b9a48a', { window: [110, 330], plant: 1020 });
     rrect(ctx, 600, 430, 330, 870, 10); fillStroke(ctx, '#8a5531', 10); rrect(ctx, 628, 465, 274, 835, 6); fillStroke(ctx, '#f6e7cf', 6);
     const turned = S.t > S.at(S.p.turnAt, .7);
     rrect(ctx, 820, 940, 150, 140, 12); fillStroke(ctx, '#e0392f', 8); line(ctx, 830, 990, 960, 990, 6, '#b52a22');

@@ -14,7 +14,10 @@ function drawStick(ctx, o) {
   const sil = o.sil; // silhouette colour or undefined
   const lw = .017, limbW = .028;
   const ink = sil || INK;
-  const bounce = o.bob || 0;
+  // idle life: a soft breath and a natural blink (each character on its own rhythm)
+  const idleT = window.NOW_T || 0, seed = (o.x || 0) * .013 + s * .007;
+  if (o.face && o.face.blink == null) { const k = (idleT + seed) % 3.4; if (k < .13) o = Object.assign({}, o, { face: Object.assign({}, o.face, { blink: Math.sin(k / .13 * Math.PI) }) }); }
+  const bounce = (o.bob || 0) + Math.sin(idleT * 2.2 + seed) * .003;
   ctx.save();
   ctx.translate(o.x, o.y);
   if (o.alpha != null) ctx.globalAlpha = o.alpha;

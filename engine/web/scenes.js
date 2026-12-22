@@ -12,9 +12,11 @@ const EXTRA = { cols: PAL.purple, hat: 'none', belt: false };
 const CAST = { hero: HERO, dost: DOST, extra: EXTRA };
 const C = (base, extra) => Object.assign({}, base, extra);
 const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
-function pushIn(ctx, lt, cx, cy, rate) { const z = 1 + lt * rate; ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); }
+function pushIn(ctx, lt, cx, cy, rate) { const z = 1 + (rate < .02 ? Math.min(.06, lt * rate) : lt * rate); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); }
 const HEADP = (x, y, s) => [x, y - .765 * s, .19 * s];
-const COL = { green: 'rgba(111,207,120,.65)', red: 'rgba(224,57,47,.55)', gold: 'rgba(242,181,42,.6)', blue: 'rgba(70,140,230,.55)' };
+const COL = { move: HL_MOVE, green: HL_MOVE, red: HL_DANGER, gold: 'rgba(255,170,40,.6)', blue: 'rgba(70,140,230,.5)' };
+// a move's own two squares are always yellow; an episode's extra highlights are drawn on top (its own colour for the landing square is skipped)
+function moveHl(a, b, extra, landed) { return [[a, HL_MOVE]].concat(landed ? [[b, HL_MOVE]] : [], extra.filter(([q]) => q !== a && q !== b)); }
 const col = c => COL[c] || c;
 
 // ---------- chess positions from UCI moves ----------
@@ -31,20 +33,57 @@ function applyUci(pos, u) {
   return p;
 }
 const POS_CACHE = [START];
+function isCapture(pos, u) { const pc = pos[u.slice(0, 2)] || ''; return !!pos[u.slice(2, 4)] || (pc.toLowerCase() === 'p' && u[0] !== u[2]); }
 function posAfter(n) { n = Math.max(0, Math.min(n, ((typeof EP !== 'undefined' && EP.moves) || []).length)); const mv = (typeof EP !== 'undefined' && EP.moves) || []; for (let i = POS_CACHE.length; i <= n; i++) POS_CACHE[i] = applyUci(POS_CACHE[i - 1], mv[i - 1]); return POS_CACHE[Math.max(0, Math.min(n, mv.length))]; }
 
 // ---------- small props ----------
 function bush(ctx, x, y, s, seed) { ctx.save(); cloudShape(ctx, x, y, s, seed); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); cloudShape(ctx, x, y, s, seed); ctx.fillStyle = '#4fae5c'; ctx.fill(); ctx.restore(); }
+function tree(ctx, x, y, s, t) {
+  const sway = Math.sin(t * 1.1 + x) * .012;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(sway);
+  path(ctx, [[-.07, 0], [-.045, -.62], [.045, -.62], [.07, 0]]); fillStroke(ctx, '#8a5a33', .022);
+  line(ctx, 0, -.45, .13, -.62, .035, '#8a5a33');
+  const blobs = [[-.2, -.72, .2], [.2, -.72, .2], [0, -.92, .25], [0, -.68, .2]];
+  blobs.forEach(([a, b, r]) => { circle(ctx, a, b, r + .012); ctx.fillStyle = INK; ctx.fill(); });
+  blobs.forEach(([a, b, r]) => { circle(ctx, a, b, r); ctx.fillStyle = '#4fae5c'; ctx.fill(); });
+  [[-.08, -1.0, .1], [-.24, -.78, .08], [.16, -.8, .08]].forEach(([a, b, r]) => { circle(ctx, a, b, r); ctx.fillStyle = 'rgba(150,220,130,.6)'; ctx.fill(); });
+  ctx.restore();
+}
+function bench(ctx, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  [-.4, .4].forEach(k => line(ctx, k, -.02, k, -.42, .04, '#4a4f5c'));
+  [[-.44, .0], [-.33, .0], [-.2, .0]].forEach(([yy]) => { rrect(ctx, -.5, yy, 1, .075, .02); fillStroke(ctx, '#c98a4b', .018); });
+  ctx.restore();
+}
+function flower(ctx, x, y, c, t) { const a = Math.sin(t * 1.6 + x) * 3; line(ctx, x, y, x + a, y - 34, 5, '#3c8f4a'); for (let i = 0; i < 5; i++) { const g = i / 5 * TAU; circle(ctx, x + a + Math.cos(g) * 9, y - 38 + Math.sin(g) * 9, 7); ctx.fillStyle = c; ctx.fill(); } circle(ctx, x + a, y - 38, 6); ctx.fillStyle = '#ffd23a'; ctx.fill(); }
+function birds(ctx, t) { for (let i = 0; i < 3; i++) { const x = (t * 46 + i * 90) % 1300 - 110, y = 640 + i * 34 + Math.sin(t * 2 + i) * 8, f = Math.sin(t * 9 + i) * 10; ctx.beginPath(); ctx.moveTo(x - 20, y - f); ctx.quadraticCurveTo(x - 8, y - 10, x, y); ctx.quadraticCurveTo(x + 8, y - 10, x + 20, y - f); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.strokeStyle = '#3a4a5c'; ctx.stroke(); } }
 function parkBG(ctx, t) {
   drawSky(ctx, '#45aef0', '#d4f0fb', -200, 1100); drawSun(ctx, 880, 230, 70, t, .8);
-  drawCloud(ctx, 200 + t * 10, 330, 110, 1); drawCloud(ctx, 760 + t * 7, 520, 80, 2);
+  drawCloud(ctx, 200 + t * 10, 330, 110, 1); drawCloud(ctx, 760 + t * 7, 520, 80, 2); birds(ctx, t);
+  ctx.beginPath(); ctx.moveTo(-300, 1000); ctx.quadraticCurveTo(120, 800, 520, 960); ctx.quadraticCurveTo(860, 820, 1400, 990); ctx.lineTo(1400, 1100); ctx.lineTo(-300, 1100); ctx.closePath(); ctx.fillStyle = '#a9dc8c'; ctx.fill();
   ctx.fillStyle = '#8fd16a'; ctx.fillRect(-300, 980, W + 600, 1400);
-  bush(ctx, 80, 990, 130, 3); bush(ctx, 1000, 1000, 150, 4);
+  ctx.beginPath(); ctx.moveTo(430, 980); ctx.bezierCurveTo(500, 1150, 180, 1400, 60, 2000); ctx.lineTo(620, 2000); ctx.bezierCurveTo(560, 1450, 640, 1150, 490, 980); ctx.closePath(); ctx.fillStyle = '#ecd9a6'; ctx.fill();
+  tree(ctx, 60, 1040, 430, t); tree(ctx, 1010, 1030, 380, t); bench(ctx, 640, 1080, 230);
+  bush(ctx, 210, 1010, 80, 3); bush(ctx, 880, 1020, 90, 4);
+  const R = rng(12); for (let i = 0; i < 26; i++) { const x = R() * W, y = 1120 + R() * 700; line(ctx, x, y, x - 7, y - 20, 4, '#6fb84f'); line(ctx, x, y, x + 7, y - 22, 4, '#6fb84f'); }
+  [[90, 1560, '#ff7ba5'], [960, 1540, '#ffffff'], [800, 1660, '#c58bff'], [250, 1700, '#ffffff'], [1010, 1720, '#ff7ba5']].forEach(([x, y, c]) => flower(ctx, x, y, c, t));
 }
-function roomBG(ctx, wall = '#f4d9b0', floor = '#c98a4b') {
-  ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(0,0,0,.04)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 0, 45, 1300);
-  ctx.fillStyle = floor; ctx.fillRect(0, 1300, W, H); line(ctx, 0, 1300, W, 1300, 8);
+// props: window [x,y] · picture [x,y] · plant x · lamp x
+function roomBG(ctx, wall = '#f4d9b0', floor = '#c98a4b', props = {}) {
+  const t = window.NOW_T || 0;
+  ctx.fillStyle = wall; ctx.fillRect(-60, -60, W + 120, H + 120);
+  ctx.fillStyle = 'rgba(0,0,0,.04)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, -60, 45, 1360);
+  const sh = ctx.createLinearGradient(0, 0, 0, 420); sh.addColorStop(0, 'rgba(40,20,40,.16)'); sh.addColorStop(1, 'rgba(40,20,40,0)'); ctx.fillStyle = sh; ctx.fillRect(-60, -60, W + 120, 480);
+  ctx.fillStyle = floor; ctx.fillRect(-60, 1300, W + 120, H);
+  for (let i = 1; i < 6; i++) line(ctx, -60, 1300 + i * i * 22, W + 60, 1300 + i * i * 22, 4, 'rgba(60,30,20,.16)');
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(-60, 1268, W + 120, 32); line(ctx, -60, 1268, W + 60, 1268, 5); line(ctx, -60, 1300, W + 60, 1300, 8);
+  if (props.window) { const [x, y] = props.window, w = 250, h = 300;
+    ctx.save(); rrect(ctx, x, y, w, h, 10); ctx.clip(); const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#66bdf2'); g.addColorStop(1, '#dff4fc'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); drawCloud(ctx, x + ((t * 14 + 60) % (w + 160)) - 60, y + 100, 46, 2); ctx.fillStyle = '#7cc25a'; ctx.fillRect(x, y + h - 46, w, 50); ctx.restore();
+    line(ctx, x + w / 2, y, x + w / 2, y + h, 10, '#fff'); line(ctx, x, y + h / 2, x + w, y + h / 2, 10, '#fff'); rrect(ctx, x, y, w, h, 10); fillStroke(ctx, null, 12); rrect(ctx, x - 20, y + h, w + 40, 24, 6); fillStroke(ctx, '#fff', 6);
+    const cw = 58 + Math.sin(t * 1.3) * 4; [[x - 26, 1], [x + w + 26, -1]].forEach(([cx, d]) => { ctx.beginPath(); ctx.moveTo(cx, y - 22); ctx.lineTo(cx + d * cw * 1.3, y - 22); ctx.quadraticCurveTo(cx + d * cw * .7, y + h * .5, cx + d * cw, y + h + 14); ctx.lineTo(cx, y + h + 14); ctx.closePath(); fillStroke(ctx, '#e88a6a', 6); }); line(ctx, x - 40, y - 24, x + w + 40, y - 24, 12, '#7a4a24'); }
+  if (props.picture) { const [x, y] = props.picture; rrect(ctx, x, y, 200, 240, 8); fillStroke(ctx, '#8a5531', 8); rrect(ctx, x + 22, y + 22, 156, 196, 4); fillStroke(ctx, '#fff6e2', 5); drawPiece(ctx, 'n', x + 100, y + 190, 135, false, { shadow: false }); }
+  if (props.plant != null) { const x = props.plant, sw = Math.sin(t * 1.2) * 5; [[-60, -150], [-26, -200], [22, -205], [62, -145], [0, -170]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.moveTo(x, 1330 - 70); ctx.quadraticCurveTo(x + dx * 1.3, 1330 + dy * .6, x + dx + sw, 1330 + dy); ctx.quadraticCurveTo(x + dx * .3, 1330 + dy * .7, x, 1330 - 70); fillStroke(ctx, '#4fae5c', 5); }); path(ctx, [[x - 52, 1262], [x + 52, 1262], [x + 38, 1350], [x - 38, 1350]]); fillStroke(ctx, '#d9774a', 7); }
+  if (props.lamp != null) { const x = props.lamp; line(ctx, x, -60, x, 120, 6); path(ctx, [[x - 34, 120], [x + 34, 120], [x + 74, 190], [x - 74, 190]]); fillStroke(ctx, '#f2b52a', 7); const g = ctx.createRadialGradient(x, 200, 10, x, 200, 330); g.addColorStop(0, 'rgba(255,240,170,.55)'); g.addColorStop(1, 'rgba(255,240,170,0)'); ctx.fillStyle = g; ctx.fillRect(x - 330, 190, 660, 340); }
 }
 function bun(ctx, x, y, s, flip = 1) { const [hx, hy, hr] = HEADP(x, y, s); circle(ctx, hx - .55 * hr * flip, hy - .78 * hr, .42 * hr); fillStroke(ctx, '#3b2a2a', 6); }
 function mithai(ctx, x, y, w) { rrect(ctx, x - w / 2, y - w * .45, w, w * .45, 8); fillStroke(ctx, '#f28c28', 6); ctx.fillStyle = '#e0392f'; ctx.fillRect(x - 6, y - w * .45, 12, w * .45); }
@@ -90,6 +129,12 @@ function auraRings(ctx, t, x, y, a) {
 const SCENES = {};
 
 // ---- board scenes ----
+const SLIDE = .42;                                             // seconds a piece takes to glide to its square
+const glide = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // smooth start, smooth stop
+function slidePiece(ctx, piece, A, B, p) {
+  const e = glide(p), x = lerp(A[0], B[0], e), y = lerp(A[1], B[1], e) + SQ * PIECE_DY;
+  drawPiece(ctx, piece.toLowerCase(), x, y, SQ * PIECE_S, piece === piece.toUpperCase(), { shadow: false });
+}
 // opening: pieces drop onto the board under a title.   params: title, ply (position, default 0)
 SCENES.board_intro = {
   draw(ctx, S) {
@@ -98,35 +143,32 @@ SCENES.board_intro = {
     Object.entries(posAfter(S.p.ply || 0)).forEach(([n, p]) => {
       const r = +n[1], c = 'abcdefgh'.indexOf(n[0]); const d = .05 + ((r <= 2 ? 2 - r : Math.max(0, r - 7)) * 8 + c) * .012;
       const q = clamp((S.lt - d) / .25); if (q <= 0) return; const [x, y] = at(n);
-      drawPiece(ctx, p.toLowerCase(), x, y + SQ * .38 - (1 - backOut(q)) * 160, SQ * .78, p === p.toUpperCase(), { shadow: false });
+      drawPiece(ctx, p.toLowerCase(), x, y + SQ * PIECE_DY - (1 - backOut(q)) * 160, SQ * PIECE_S, p === p.toUpperCase(), { shadow: false });
     });
     const gl = .5 + .5 * Math.sin(S.t * 5); ctx.save(); ctx.globalAlpha = .25 * gl; ctx.lineWidth = 30; ctx.strokeStyle = '#ffd23a'; rrect(ctx, BX - 40, BY - 40, BS + 80, BS + 80, 30); ctx.stroke(); ctx.restore();
   },
-  cues: S => Array.from({ length: 12 }, (_, k) => ['click', S.t0 + .1 + k * .09, .15]),
+  cues: S => Array.from({ length: 12 }, (_, k) => ['move', S.t0 + .1 + k * .09, .16]),
 };
 // one move on a full board.  params: ply (moves[ply] is played) | uci + base (a side-line from position `base`)
 //   title, land (word | fraction, when the piece lands; default .35), hl [[square, colour]], fx [...]
 //   fx kinds: scope {at} · laser {to, at} · line {from, to, at} · mate {king, at} · stamp {text, at, color}
 SCENES.board_move = {
-  times(S) { const land = S.at(S.p.land, .35); return { land, t0: Math.max(S.t0 + .15, land - .65) }; },
+  times(S) { const land = S.at(S.p.land, .35); return { land, t0: Math.max(S.t0 + .12, land - SLIDE) }; },
   uci(S) { return S.p.uci || EP.moves[S.p.ply]; },
   base(S) { let b = posAfter(S.p.uci ? (S.p.base || 0) : S.p.ply); (S.p.pre || []).forEach(u => { b = applyUci(b, u); }); return b; },
   draw(ctx, S) {
     const { land, t0 } = this.times(S), u = this.uci(S), a = u.slice(0, 2), b = u.slice(2, 4);
     boardBG(ctx); const sk = (S.p.shake && S.t > land && S.t < land + .3) ? shake(S.t * 3, 12, 2, 3) : [0, 0]; ctx.translate(sk[0], sk[1]);
     pushIn(ctx, S.lt, 540, 700, .015); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
-    const p = clamp((S.t - t0) / (land - t0)), e = ease(p), base = this.base(S), piece = base[a];
-    const pos = p >= 1 ? applyUci(base, u) : Object.assign({}, base); if (p < 1) { delete pos[a]; if (p > .85) delete pos[b]; }
-    const hl = (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]);
-    if (!S.p.hl) hl.push([b, col('green')]);
-    const at = drawBoard(ctx, BX, BY, BS, pos, { hl });
-    if (p < 1 && piece) { const A = at(a), B = at(b), hop = Math.sin(p * Math.PI);
-      drawPiece(ctx, piece.toLowerCase(), lerp(A[0], B[0], e), lerp(A[1], B[1], e) + SQ * .38 - hop * 70, SQ * .78 * (1 + hop * .3), piece === piece.toUpperCase(), { shadow: false }); }
-    if (p >= 1 && S.t - land < .3) { const B = at(b); ctx.save(); ctx.globalAlpha = 1 - (S.t - land) / .3; ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; circle(ctx, B[0], B[1], SQ * (.5 + (S.t - land) * 2)); ctx.stroke(); ctx.restore(); }
+    const p = clamp((S.t - t0) / (land - t0)), base = this.base(S), piece = base[a];
+    const pos = p >= 1 ? applyUci(base, u) : Object.assign({}, base); if (p < 1) { delete pos[a]; if (p > .8) delete pos[b]; }
+    const hl = moveHl(a, b, (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]), p >= 1);
+    const at = drawBoard(ctx, BX, BY, BS, pos, { hl, checkPos: p < 1 ? base : pos });
+    if (p < 1 && piece) slidePiece(ctx, piece, at(a), at(b), p);
     S.lastTo = b; this.fxDraw(ctx, S, at, land + .05);
   },
   cues(S) {
-    const { land } = this.times(S), out = [[S.p.shake ? 'thud' : 'click', land, S.p.shake ? .8 : .7]];
+    const { land } = this.times(S), u = this.uci(S), out = [[isCapture(this.base(S), u) ? 'capture' : 'move', land - .02, .9]]; if (S.p.shake) out.push(['thud', land, .5]);
     return out.concat(this.fxCues(S, land + .05));
   },
 };
@@ -147,7 +189,7 @@ SCENES.table_hook = {
 // aunties walk in with mithai boxes (rishta)
 SCENES.aunties = {
   draw(ctx, S) {
-    roomBG(ctx, '#bfe3f7', '#9bc96f');
+    roomBG(ctx, '#bfe3f7', '#c9a26d', { window: [330, 330], plant: 1035 });
     rrect(ctx, 700, 520, 300, 800, 10); fillStroke(ctx, '#8a5531', 10); rrect(ctx, 730, 560, 240, 740, 6); fillStroke(ctx, '#3a2418', 6);
     drawStick(ctx, C(HERO, { x: 850, y: 1320, s: 600, flip: -1, face: { eyes: 'wide', mouth: 'o', look: [-1, 0] } }));
     const cols = [['#c2185b', '#c2185b'], ['#f2b52a', '#f2b52a'], ['#7a4bc4', '#7a4bc4']];
@@ -165,7 +207,7 @@ SCENES.aunties = {
 // crush's mummy with a heart bubble, hero blushing.  params: bubbleAt
 SCENES.crush_mummy = {
   draw(ctx, S) {
-    roomBG(ctx, '#ffd9e4', '#d98aa6'); pushIn(ctx, S.lt, 540, 800, .03);
+    roomBG(ctx, '#ffd9e4', '#d98aa6', { window: [740, 330], lamp: 560, plant: 70 }); pushIn(ctx, S.lt, 540, 800, .03);
     bun(ctx, 330, 1350, 720, 1);
     drawStick(ctx, C(EXTRA, { x: 330, y: 1350, s: 720, face: { eyes: 'happy', mouth: 'grin', look: [.6, 0] }, arms: { L: [1.6, -2.4], R: [1.6, -2.4] } }));
     drawStick(ctx, C({ cols: PAL.yellow, hat: 'none', belt: false }, { x: 560, y: 1330, s: 420, face: { eyes: 'half', mouth: 'smile', look: [1, .3] } }));
@@ -208,7 +250,7 @@ SCENES.weak_point = {
 // nervous smile in front of papa, "RESULT KAL" calendar.  params: smileAt, calendar ['RESULT','KAL']
 SCENES.papa_result = {
   draw(ctx, S) {
-    roomBG(ctx, '#e6e0f5', '#8f7a63'); pushIn(ctx, S.lt, 380, 800, .025);
+    roomBG(ctx, '#e6e0f5', '#a98a66', { picture: [90, 420], lamp: 420, plant: 60 }); pushIn(ctx, S.lt, 380, 800, .025);
     const cal = S.p.calendar || ['RESULT', 'KAL'];
     rrect(ctx, 600, 260, 320, 330, 10); fillStroke(ctx, '#fff', 8); ctx.fillStyle = '#e0392f'; ctx.fillRect(604, 264, 312, 80);
     text(ctx, cal[0], 760, 306, 52, '#fff', INK, 0, 'Poppins', 700); text(ctx, cal[1], 760, 470, 110, INK, INK, 0, 'Poppins', 700);
@@ -316,7 +358,7 @@ SCENES.follow = {
     if (bp > 0) {
       ctx.save(); ctx.translate(540, 1110); ctx.scale(bp * (pressed ? .93 : 1), bp * (pressed ? .93 : 1));
       const label = S.p.button || 'FOLLOW FOR MORE'; ctx.font = '700 72px Poppins'; const w = ctx.measureText(label).width + 200;
-      rrect(ctx, -w / 2, -70, w, 140, 70); fillStroke(ctx, '#f2b52a', 10); drawPiece(ctx, 'k', -w / 2 + 75, 48, 105, true, { shadow: false });
+      rrect(ctx, -w / 2, -70, w, 140, 70); fillStroke(ctx, '#f2b52a', 10); drawPiece(ctx, 'k', -w / 2 + 74, 40, 72, true, { shadow: false });
       text(ctx, label, 40, 4, 72, INK, INK, 0, 'Poppins', 700); ctx.restore();
       if (S.t > tap) { const q = clamp((S.t - tap) / .5); ctx.save(); ctx.globalAlpha = 1 - q; ctx.lineWidth = 10; ctx.strokeStyle = '#fff'; circle(ctx, 700, 1120, 30 + q * 120); ctx.stroke(); ctx.restore(); }
     }
