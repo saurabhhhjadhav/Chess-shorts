@@ -151,6 +151,49 @@ def _trim(audio, words):
     return audio[a:b], [(s - a / SR_V, e - a / SR_V) for s, e in words]
 
 
+def phrases(tokens):
+    """Index ranges of the phrases in a line: split after . ? ! । , : ; …"""
+    out, a = [], 0
+    for i, t in enumerate(tokens):
+        if re.search(r'[.?!।,:;…]["\'”]*$', t) or i == len(tokens) - 1: out.append((a, i + 1)); a = i + 1
+    return out
+
+
+def heard(text, counts):
+    """The spoken text grouped back to one string per written word ("e4" -> "ई फ़ोर"), so its length is what is really said."""
+    p, out, i = text.split(), [], 0
+    for c in counts: out.append(' '.join(p[i:i + c])); i += c
+    return out
+
+
+def phrase_rate(tokens, words):
+    n = sum(1 for t in tokens for c in t if c.isalnum() or '\u0900' <= c <= '\u0963')
+    return n / max(.05, words[-1][1] - words[0][0])
+
+
+def _tempo(a, k):
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR_V), '-ac', '1', '-i', 'pipe:0', '-af', f'atempo={k:.4f}', '-f', 'f32le', 'pipe:1'],
+                       input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+def even_pace(audio, tokens, words, target, most=1.18):
+    """Speed up only the phrases (3+ words) that are clearly slower than the episode's usual pace, never past that pace."""
+    import numpy as np
+    if len(tokens) != len(words): return audio, words, []
+    ph = phrases(tokens); cuts = [0] + [int((words[b - 1][1] + words[b][0]) / 2 * SR_V) for _, b in ph[:-1]] + [len(audio)]
+    parts, new, t, done = [], [], 0.0, []
+    for (a, b), x, y in zip(ph, cuts, cuts[1:]):
+        k = min(most, target / phrase_rate(tokens[a:b], words[a:b])) if b - a >= 3 else 1
+        seg = audio[x:y]
+        if k > 1.1: seg = _tempo(seg, k); done.append((' '.join(tokens[a:b]), round(k, 2)))
+        else: k = 1
+        new += [(t + (s - x / SR_V) / k, t + (e - x / SR_V) / k) for s, e in words[a:b]]
+        parts.append(seg); t += len(seg) / SR_V
+    return np.concatenate(parts), new, done
+
+
 def voice_elevenlabs(ep):
     import numpy as np
     key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
@@ -158,15 +201,22 @@ def voice_elevenlabs(ep):
     model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
     vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True})
     texts = [re.sub(r'\s+', ' ', ln['tts'].replace('...', '…')).strip() for ln in ep['lines']]
-    said = [spoken(t) for t in texts]; texts = [t for t, _ in said]
-    parts, lines, t = [], [], 0.0
+    said = [spoken(t) for t in texts]; toks = [heard(*x) for x in said]; texts = [t for t, _ in said]
+    raw = []
     for i, tx in enumerate(texts):
         prev = ' '.join(texts[max(0, i - 2):i]); nxt = texts[i + 1] if i + 1 < len(texts) else ''
         a, w = _trim(*_tts_line(tx, prev, nxt, key, voice, model, vs))
         w = regroup(w, said[i][1])
-        a, f = squeeze(a); w = [(f(x), f(y)) for x, y in w]
+        a, f = squeeze(a); raw.append((a, [(f(x), f(y)) for x, y in w]))
+    rates = [phrase_rate(tk[a:b], w[a:b]) for tk, (_, w) in zip(toks, raw) if len(tk) == len(w) for a, b in phrases(tk) if b - a >= 3]
+    target = float(np.median(rates)) if rates else 0
+    parts, lines, t = [], [], 0.0
+    for i, (a, w) in enumerate(raw):
+        if target and not ep['lines'][i].get('keep_pace'):
+            a, w, done = even_pace(a, toks[i], w, target)
+            for ph, k in done: log(f'  slow phrase x{k}: {ph}')
         lines.append([(s + t, e + t) for s, e in w])
-        gap = (0.45 if re.search(r'[.?!।]$', tx) else 0.25) + float(ep['lines'][i].get('pause_after', 0))
+        gap = (0.45 if re.search(r'[.?!।]$', texts[i]) else 0.25) + float(ep['lines'][i].get('pause_after', 0))
         parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
         log(f'  line {i}: {len(a) / SR_V:.1f}s')
     return np.concatenate(parts), lines

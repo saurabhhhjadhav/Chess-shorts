@@ -81,3 +81,4 @@ Any scene: `"regret": true` (goes grey after its line), `"tr": "cut"` (hard cut 
 **Side:** `"pov": "black"` at the top of an episode when the viewer plays Black.
 
 Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin teeth o flat frown smirk`.
+- Phrases the voice reads slower than the rest of the episode are evened out automatically (max x1.18). To keep a line slow on purpose, add `"keep_pace": true` to it.
