@@ -1,0 +1,7 @@
+{
+  "_help": "How the voice should say a word. Left: as written in the script (any case). Right: what is sent to the voice. Chess squares (e4, Nf3...) are handled automatically.",
+  "Zomato": "ज़ोमैटो",
+  "ज़ोमाटो": "ज़ोमैटो",
+  "free": "फ्री",
+  "फ़्री": "फ्री"
+}

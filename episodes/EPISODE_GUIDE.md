@@ -20,6 +20,9 @@
 - About 60–75 s: 13–15 short lines. **Must stay under 90 s** (Instagram Reels limit); the pipeline warns when a video is longer.
 - Narrated move order must match the real game move for move (viewers check).
 
+## Pronunciation
+Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says a word wrong, add it to `pipeline/pronounce.json`: the word as written, then how it should sound in Devanagari.
+
 ## File format (`ep-XXX.json`)
 ```json
 {

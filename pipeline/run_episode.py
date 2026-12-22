@@ -11,7 +11,7 @@ Voice "auto" (the default) uses ElevenLabs when ELEVENLABS_API_KEY is set, other
 Env (GitHub secrets): ELEVENLABS_API_KEY · ELEVENLABS_VOICE_ID · ELEVENLABS_MODEL (default eleven_multilingual_v2)
                       GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET · GOOGLE_REFRESH_TOKEN (Drive upload, see README)
 """
-import argparse, base64, json, os, re, shutil, subprocess, sys, time
+import argparse, base64, json, os, re, shutil, subprocess, sys, time, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +55,32 @@ def validate(ep):
                     assert chess.Move.from_uci(sc['uci']) in bb.legal_moves, f'line {i}: side-line move {sc["uci"]} is not legal'
                 else:
                     assert 0 <= sc['ply'] < len(ep['moves']), f'line {i}: board_move ply {sc["ply"]} is outside the moves list'
+
+
+# ---------- pronunciation ----------
+_LET = dict(a='ए', b='बी', c='सी', d='डी', e='ई', f='एफ', g='जी', h='एच')
+_NUM = {'1': 'वन', '2': 'टू', '3': 'थ्री', '4': 'फोर', '5': 'फाइव', '6': 'सिक्स', '7': 'सेवन', '8': 'एट'}
+_nfc = lambda t: unicodedata.normalize('NFC', t)
+SAY = {_nfc(k).lower(): _nfc(v) for k, v in json.loads((ROOT / 'pipeline' / 'pronounce.json').read_text()).items() if not k.startswith('_')}
+
+
+def spoken(text):
+    """Script text -> what the voice reads: squares in Hindi letters (e4 -> ई फोर) and the words in pronounce.json.
+    Also returns how many spoken words each written word became, so the timing still matches the script."""
+    out, counts = [], []
+    for tok in _nfc(text).split():
+        m = re.match(r'^([^\w]*)(.*?)([^\w\u093c-\u094d\u0900-\u0903]*)$', tok, re.S); pre, core, post = m.groups()
+        if re.fullmatch(r'[a-hA-H][1-8]', core): core = _LET[core[0].lower()] + ' ' + _NUM[core[1]]
+        else: core = SAY.get(core.lower(), core)
+        new = pre + core + post; out.append(new); counts.append(len(new.split()))
+    return ' '.join(out), counts
+
+
+def regroup(words, counts):
+    if len(words) != sum(counts): return words
+    out, i = [], 0
+    for c in counts: out.append((words[i][0], words[i + c - 1][1])); i += c
+    return out
 
 
 # ---------- voices ----------
@@ -132,10 +158,12 @@ def voice_elevenlabs(ep):
     model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
     vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True})
     texts = [re.sub(r'\s+', ' ', ln['tts'].replace('...', '…')).strip() for ln in ep['lines']]
+    said = [spoken(t) for t in texts]; texts = [t for t, _ in said]
     parts, lines, t = [], [], 0.0
     for i, tx in enumerate(texts):
         prev = ' '.join(texts[max(0, i - 2):i]); nxt = texts[i + 1] if i + 1 < len(texts) else ''
         a, w = _trim(*_tts_line(tx, prev, nxt, key, voice, model, vs))
+        w = regroup(w, said[i][1])
         a, f = squeeze(a); w = [(f(x), f(y)) for x, y in w]
         lines.append([(s + t, e + t) for s, e in w])
         gap = (0.45 if re.search(r'[.?!।]$', tx) else 0.25) + float(ep['lines'][i].get('pause_after', 0))
@@ -158,6 +186,7 @@ def voice_free(ep):
     parts, lines, t = [], [], 0.0
     for i, ln in enumerate(ep['lines']):
         txt = re.sub(r'\s*(\.\.\.|…)\s*', ', ', ln.get('tts_free') or ln['tts']).strip(', ')
+        txt = spoken(txt)[0]
         s, sr = k.create(txt, voice=voice, speed=speed, lang='hi')
         s = np.asarray(s, np.float32)
         if sr != SR_V: s = np.interp(np.arange(int(len(s) * SR_V / sr)) * sr / SR_V, np.arange(len(s)), s).astype(np.float32)
