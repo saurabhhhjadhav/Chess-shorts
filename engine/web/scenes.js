@@ -138,13 +138,25 @@ function slidePiece(ctx, piece, A, B, p) {
 // opening: pieces drop onto the board under a title.   params: title, ply (position, default 0)
 SCENES.board_intro = {
   draw(ctx, S) {
-    boardBG(ctx); pushIn(ctx, S.lt, 540, 780, .03); titleText(ctx, S.p.title, S.lt, 200, 84);
+    // first shot of the video: frame 1 is the cover, so the board is full and the title sits big in its empty middle
+    // (Instagram's grid cuts off the top and bottom), then it leaves and the small title pops in above
+    const cover = S.t0 === 0 && S.p.title && !S.p.ply, HOLD = 1.0;
+    boardBG(ctx); pushIn(ctx, S.lt, 540, 780, .03); if (!cover) titleText(ctx, S.p.title, S.lt, 200, 84); else if (S.lt > HOLD) titleText(ctx, S.p.title, S.lt - HOLD, 200, 84);
     const at = drawBoard(ctx, BX, BY, BS, {}, {});
     Object.entries(posAfter(S.p.ply || 0)).forEach(([n, p]) => {
       const r = +n[1], c = 'abcdefgh'.indexOf(n[0]); const d = .05 + ((r <= 2 ? 2 - r : Math.max(0, r - 7)) * 8 + c) * .012;
-      const q = clamp((S.lt - d) / .25); if (q <= 0) return; const [x, y] = at(n);
+      const q = clamp((S.lt - d) / .25), [x, y] = at(n);
+      if (cover) { drawPiece(ctx, p.toLowerCase(), x, y + SQ * PIECE_DY - Math.sin(q * Math.PI) * 34, SQ * PIECE_S, p === p.toUpperCase(), { shadow: false }); return; }
+      if (q <= 0) return;
       drawPiece(ctx, p.toLowerCase(), x, y + SQ * PIECE_DY - (1 - backOut(q)) * 160, SQ * PIECE_S, p === p.toUpperCase(), { shadow: false });
     });
+    if (cover && S.lt < HOLD + .2) {
+      const o = clamp((S.lt - HOLD) / .2), words = S.p.title.split(' '), cut = Math.ceil(words.length / 2);
+      const lines = S.p.title.length > 9 && words.length > 1 ? [words.slice(0, cut).join(' '), words.slice(cut).join(' ')] : [S.p.title];
+      ctx.save(); ctx.globalAlpha = 1 - o; ctx.translate(540, BY + BS / 2); ctx.scale(1 + o * .15, 1 + o * .15);
+      ctx.font = '700 170px Poppins'; const w = Math.max(...lines.map(l => ctx.measureText(l).width)), z = Math.min(170, 170 * 800 / w), h = z * 1.12;
+      lines.forEach((l, k) => text(ctx, l, 0, (k - (lines.length - 1) / 2) * h, z, '#ffc531', INK, 34, 'Poppins', 700)); ctx.restore();
+    }
     const gl = .5 + .5 * Math.sin(S.t * 5); ctx.save(); ctx.globalAlpha = .25 * gl; ctx.lineWidth = 30; ctx.strokeStyle = '#ffd23a'; rrect(ctx, BX - 40, BY - 40, BS + 80, BS + 80, 30); ctx.stroke(); ctx.restore();
   },
   cues: S => Array.from({ length: 12 }, (_, k) => ['move', S.t0 + .1 + k * .09, .16]),
