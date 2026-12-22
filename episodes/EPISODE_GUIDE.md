@@ -1,5 +1,14 @@
 # Writing an episode
 
+## The standard: episode 4 (approved by the channel owner on 22 Dec 2026: "literally perfect")
+Every new episode matches `ep-004.json` as rendered by commit 732c6a9. Do not change these without being asked:
+- **Board:** flat classic pieces, thin dark border, no glow, no zoom; brown squares `#b2805b`, light `#edd6b0`.
+- **Editing:** board to board stays still; side swipe only to stick figures (or when a side-line ends). One comedy tangent, grey pause, hard cut back on "Khair...".
+- **Sound:** wooden tap for a move, double knock for a capture, final loudness -14.5 LUFS, 48 kHz.
+- **Voice:** same narrator, `speed` 1.1, slow phrases evened out. About 78 s, 14 lines.
+- **Cover:** first frame is the full board with a big title.
+Always show a free-voice preview (`--voice free --no-upload`) before spending ElevenLabs credits. Never re-voice single lines.
+
 ## Script style (what makes this channel)
 - **Tone:** teasing a friend, "hero in front of your friends". Desi situations (shaadi buffet, papa before results, mohalla aunties, rishtas).
 - **Gen Z words: 2–3 per script, maximum.** More than that feels like trying too hard. Use them where they hit hardest (e.g. "aura farming" in the hook, paid off at the end).
