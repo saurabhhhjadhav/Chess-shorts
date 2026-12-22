@@ -71,6 +71,7 @@ Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says
 | `tangent_delivery` | hero catches his girlfriend with a delivery guy | `turnAt` |
 | `tangent_emi` | EMI counter on a phone while the girlfriend walks away | `turnAt` |
 | `tangent_shaadi` | buffet → heart with a girl → wedding card | `cardAt` |
+| `tangent_hotel` | hotel desk, a different "cousin" every weekend, the receptionist's card | `punchAt`, `cardAt`, `card` [2 lines] |
 | `follow` | end card: hero points at you, FOLLOW button gets tapped | `button`, `sub`, `tapAt` |
 
 `fx` on any board scene: `scope` {sq, at} · `laser` {from, to, at} · `line` {from, to, at, color} · `arrow` {from, to, at, color} · `glow` {sq, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red} (stamps land on the title at the top).
@@ -82,3 +83,7 @@ Any scene: `"regret": true` (goes grey after its line), `"tr": "cut"` (hard cut 
 
 Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin teeth o flat frown smirk`.
 - Phrases the voice reads slower than the rest of the episode are evened out automatically (max x1.18). To keep a line slow on purpose, add `"keep_pace": true` to it.
+- **Character voices:** in `tts` (and `tts_free`) write `<watchman>"…"</>` around the words a character says. Names and voices are in `pipeline/voices.json` (reception, watchman, dost, girl). One or two short dialogues per video.
+- Vary how the big joke starts ("Ek banda…", "Raat ke do baje…"); use "yaad aaya" only sometimes. Jokes: a story with a twist, never repeated.
+- **Transitions:** automatic. Side swipe only from the board to stick figures, and when a side-line (`uci`) ends and the board jumps back to the game. Board to board stays still. Force one with `"tr": "whip"` or `"cut"`.
+- **Board look (locked by the channel owner):** flat classic pieces, solid black and white, thin dark border, no glow, no zoom on the board.

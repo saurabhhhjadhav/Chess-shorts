@@ -19,7 +19,7 @@ SCENES.board_seq = {
     return land.map((l, k) => ({ ply: a + k, land: l, t0: Math.max(S.t0 + .1, l - SLIDE, k ? land[k - 1] + .02 : 0) }));
   },
   draw(ctx, S) {
-    boardBG(ctx); pushIn(ctx, S.lt, 540, 700, .012); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
+    boardBG(ctx); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
     const steps = this.steps(S); let pos = posAfter(steps[0].ply), moving = null, last = null, from = null;
     for (const st of steps) {
       const u = EP.moves[st.ply];
@@ -39,7 +39,7 @@ SCENES.board_seq = {
 // a still position with marks.  params: ply, title, marks [{sq, mark: tick|cross}], hl, fx, arrows [[from,to,colour]]
 SCENES.board_static = {
   draw(ctx, S) {
-    boardBG(ctx); pushIn(ctx, S.lt, 540, 700, .012); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
+    boardBG(ctx); if (!stampDown(S)) titleText(ctx, S.p.title, S.lt, 200, 72);
     const hl = (S.p.hl || []).filter(h => !h[2] || S.t >= S.at(h[2], 0)).map(([q, c]) => [q, col(c)]);
     const at = drawBoard(ctx, BX, BY, BS, posAfter(S.p.ply ?? 0), { hl });
     (S.p.arrows || []).forEach(([a, b, c], k) => { const q = clamp((S.lt - .3 - k * .25) / .4); if (q > 0) moveArrow(ctx, at(a), at(b), c === 'green' ? '#3fa35b' : '#e0392f', 26, q); });
@@ -64,7 +64,7 @@ SCENES.board_move.fxDraw = function (ctx, S, at, deflt) {
     if (f.kind === 'mate') { const k = at(f.king), s = backOut(clamp((S.t - ft) / .3)); ctx.save(); ctx.translate(k[0] + SQ * .42, k[1] - SQ * .42); ctx.scale(s, s); circle(ctx, 0, 0, 33); fillStroke(ctx, '#e0392f', 5); text(ctx, '#', 0, 3, 46, '#fff', INK, 0, 'Poppins', 700); ctx.restore();
       if (S.t - ft < .12) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
     if (f.kind === 'stamp') stamp(ctx, 540, f.y || 215, f.text, clamp((S.t - ft) / .15), f.color === 'gold' ? '#f2b52a' : 'rgba(205,40,40,.95)', 96);
-    if (f.kind === 'glow') { const c = at(f.sq), g = .5 + .5 * Math.sin(S.t * 8); ctx.save(); ctx.globalAlpha = q * (.5 + .5 * g); ctx.lineWidth = 12; ctx.strokeStyle = '#ffd23a'; circle(ctx, c[0], c[1], SQ * .62); ctx.stroke(); ctx.restore(); }
+    if (f.kind === 'glow') { const c = at(f.sq); ctx.save(); ctx.globalAlpha = q; ctx.lineWidth = 9; ctx.strokeStyle = ARROW_RED; circle(ctx, c[0], c[1], SQ * .46); ctx.stroke(); ctx.restore(); }   // a plain ring
   }
 };
 SCENES.board_move.fxCues = function (S, deflt) {
@@ -184,4 +184,27 @@ SCENES.tangent_shaadi = {
       text(ctx, 'SHAADI', 0, -120, 96, '#c2185b', INK, 0, 'Lora', 700); heart(ctx, 0, 10, 50); text(ctx, 'YOU ARE INVITED', 0, 130, 44, INK, INK, 0, 'Poppins', 700); ctx.restore(); }
   },
   cues: S => [['pop', S.t0 + .5, .3], ['whoosh', S.at(S.p.cardAt, .62), .2]],
+};
+// a guy checks in with a different "cousin" every weekend; the receptionist offers a card.  params: punchAt, card [line 1, line 2], label
+const RECEPTION = { cols: ['#7a1f3d', '#7a1f3d'], hat: 'none', belt: false };
+SCENES.tangent_hotel = {
+  cols: ['#e86aa6', '#f2a92a', '#4a9ad6', '#8f5fd0', '#3fa35b'],
+  week(S) { const p = S.at(S.p.punchAt, .6); return Math.min(4, Math.floor((S.t - S.t0) / Math.max(.5, (p - S.t0) / 5))); },
+  draw(ctx, S) {
+    roomBG(ctx, '#f4dcae', '#8e4a2f'); pushIn(ctx, S.lt, 540, 800, .012);
+    const wk = this.week(S), punch = S.t - S.at(S.p.punchAt, .6);
+    rrect(ctx, 610, 330, 360, 120, 18); fillStroke(ctx, '#7a1f3d', 8); text(ctx, 'HOTEL', 790, 392, 76, '#ffc531', INK, 0, 'Poppins', 700);
+    rrect(ctx, 640, 500, 300, 190, 12); fillStroke(ctx, '#a8693a', 8);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const kx = 680 + c * 73, ky = 545 + r * 85; circle(ctx, kx, ky, 11); fillStroke(ctx, '#ffd23a', 4); line(ctx, kx, ky + 11, kx, ky + 38, 6, '#ffd23a'); }
+    rrect(ctx, 90, 340, 420, 110, 20); fillStroke(ctx, '#fff6e2', 8); text(ctx, `WEEKEND ${wk + 1}`, 300, 397, 58, INK, INK, 0, 'Poppins', 700);
+    drawStick(ctx, C(RECEPTION, { x: 800, y: 1440, s: 740, flip: -1, face: punch > 0 ? { eyes: 'smug', mouth: 'smirk', look: [-.8, 0] } : { eyes: 'half', mouth: 'flat', look: [-.7, 0] }, arms: { L: [.3, -.1], R: punch > 0 ? [1.9, -.7] : [.4, -.2] } }));
+    rrect(ctx, 600, 1120, 420, 330, 10); fillStroke(ctx, '#6d3a22', 10); rrect(ctx, 575, 1085, 470, 52, 12); fillStroke(ctx, '#b9743f', 8);
+    ctx.beginPath(); ctx.arc(700, 1083, 34, Math.PI, 0); ctx.closePath(); fillStroke(ctx, '#ffd23a', 6); circle(ctx, 700, 1046, 7); fillStroke(ctx, '#ffd23a', 4);
+    const hop = Math.abs(Math.sin(clamp((S.lt % .5) / .3) * Math.PI)) * .012;
+    girl(ctx, 455, 1430, 590, { cols: [this.cols[wk], this.cols[wk]], bob: punch > 0 ? 0 : -hop, face: punch > 0 ? { eyes: 'wide', mouth: 'o', look: [-1, 0] } : { eyes: 'happy', mouth: 'smile', look: [1, 0] } });
+    drawStick(ctx, C(DOST, { x: 210, y: 1430, s: 720, face: punch > .8 ? { eyes: 'wide', mouth: 'frown', look: [0, 0], browUp: 1.3 } : { eyes: 'smug', mouth: 'grin', look: [1, 0] }, arms: { L: [.3, -.1], R: [.5, -.2] } }));
+    const q = backOut(clamp((S.t - S.at(S.p.cardAt, .75)) / .3));
+    if (q > 0) { const L = S.p.card || ['FAMILY', 'DISCOUNT']; ctx.save(); ctx.translate(540, 610); ctx.rotate(-.06); ctx.scale(q, q); rrect(ctx, -300, -140, 600, 280, 26); fillStroke(ctx, '#ffc531', 12); rrect(ctx, -272, -112, 544, 224, 16); ctx.lineWidth = 6; ctx.strokeStyle = '#7a1f3d'; ctx.stroke(); text(ctx, L[0], 0, -45, 92, '#7a1f3d', INK, 0, 'Poppins', 700); text(ctx, L[1], 0, 52, 82, '#7a1f3d', INK, 0, 'Poppins', 700); ctx.restore(); }
+  },
+  cues(S) { const p = S.at(S.p.punchAt, .6), st = Math.max(.5, (p - S.t0) / 5); return [1, 2, 3, 4].map(k => ['pop', S.t0 + k * st, .25]).concat([['ding', p, .3], ['thud', S.at(S.p.cardAt, .75), .45]]); },
 };

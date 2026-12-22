@@ -1,0 +1,23 @@
+{
+  "_help": "Second voices for characters. In a line's \"tts\" write <watchman>\"...\"</> around the words that character says. id: ElevenLabs voice, free: voice for the free preview. If ElevenLabs refuses a voice, the main voice says the words instead.",
+  "reception": {
+    "id": "iWNf11sz1GrUE4ppxTOL",
+    "free": "hm_psi",
+    "name": "Viraj"
+  },
+  "watchman": {
+    "id": "KJoVndFL5L6d6P19lOUk",
+    "free": "hm_psi",
+    "name": "Bhola"
+  },
+  "dost": {
+    "id": "7b9mYhmnp0y2qSH1FnBL",
+    "free": "hm_psi",
+    "name": "Bunty"
+  },
+  "girl": {
+    "id": "o9WdMMaehkZamZBkQT06",
+    "free": "hf_alpha",
+    "name": "Tara"
+  }
+}

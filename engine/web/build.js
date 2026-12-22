@@ -18,6 +18,8 @@ function regretBeat(ctx, t, from) {
   const g = ctx.createRadialGradient(540, 860, 300, 540, 860, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,10,25,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
+// the side swipe is only for going from the board to the stick figures; board to board stays still, except when a side-line ends and the position jumps back to the game
+const PLAIN = t => /^board_/.test(t) || t === 'bigword', swipe = (a, b) => PLAIN(a.type) && (!PLAIN(b.type) || (!!a.uci && !b.uci));
 const SHOTS = []; window.CUES = []; window.BUILD_ERRORS = [];
 (function build() {
   const list = [];
@@ -38,9 +40,9 @@ const SHOTS = []; window.CUES = []; window.BUILD_ERRORS = [];
       if (typeof spec === 'number') return S.t0 + spec * S.d;
       const w = wordTime(it.i, spec); if (w == null) { BUILD_ERRORS.push(`line ${it.i}: word "${spec}" not found`); return S.t0 + (dflt ?? .5) * S.d; } return w;
     };
-    SHOTS.push({ start: it.start, end, tr: it.sc.tr || (n + 1 < list.length ? 'whip' : 'cut'), type: it.sc.type,
+    SHOTS.push({ start: it.start, end, tr: it.sc.tr || (n + 1 < list.length && swipe(it.sc, list[n + 1].sc) ? 'whip' : 'cut'), type: it.sc.type,
       draw(ctx, lt, t) { S.lt = lt; S.t = t; window.NOW_T = t; BOARD_FLIP = it.sc.flip ?? (EP.pov === 'black'); def.draw(ctx, S); if (it.sc.regret) regretBeat(ctx, t, LINES[it.i].end); } });
     try { (def.cues ? def.cues(S) : []).forEach(c => CUES.push(c)); } catch (e) { BUILD_ERRORS.push(`cues ${it.sc.type}: ${e.message}`); }
-    if (n > 0) CUES.push(['whoosh', it.start - .2, .22]);
+    if (n > 0 && SHOTS[n - 1].tr === 'whip') CUES.push(['whoosh', it.start - .2, .22]);
   });
 })();

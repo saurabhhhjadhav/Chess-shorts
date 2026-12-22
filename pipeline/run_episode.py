@@ -37,6 +37,8 @@ def validate(ep):
     for i, ln in enumerate(ep['lines']):
         for k in ('text', 'tts', 'scenes'):
             assert ln.get(k), f'line {i} is missing "{k}"'
+        for who in re.findall(r'<(\w+)>', ln['tts']): assert who in VOICES, f'line {i}: no voice called "{who}" in pipeline/voices.json'
+        assert '<' not in ''.join(t for _, t in parts_of(ln['tts'])), f'line {i}: a voice tag is not closed with </>'
     try:
         import chess
     except ImportError:
@@ -194,31 +196,55 @@ def even_pace(audio, tokens, words, target, most=1.18):
     return np.concatenate(parts), new, done
 
 
+VOICES = {k: v for k, v in json.loads((ROOT / 'pipeline' / 'voices.json').read_text()).items() if not k.startswith('_')}
+
+
+def parts_of(tts):
+    """'... <watchman>"..."</> ...' -> [(None, narrator text), ('watchman', his words), ...]"""
+    out, last = [], 0
+    for m in re.finditer(r'<(\w+)>(.*?)</>', tts): out += [(None, tts[last:m.start()]), (m[1], m[2])]; last = m.end()
+    return [(w, re.sub(r'\s+', ' ', t).strip()) for w, t in out + [(None, tts[last:])] if t.strip()]
+
+
+def match_level(a, ref):
+    import numpy as np
+    r = lambda x: float(np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))) if np.any(np.abs(x) > .01) else 0
+    return a * min(3.0, r(ref) / r(a)) if r(a) and r(ref) else a
+
+
 def voice_elevenlabs(ep):
     import numpy as np
     key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
     if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
     model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
     vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True})
-    texts = [re.sub(r'\s+', ' ', ln['tts'].replace('...', '…')).strip() for ln in ep['lines']]
-    said = [spoken(t) for t in texts]; toks = [heard(*x) for x in said]; texts = [t for t, _ in said]
+    segs = [(i, who, t) for i, ln in enumerate(ep['lines']) for who, t in parts_of(ln['tts'].replace('...', '…'))]
+    said = [spoken(t) for _, _, t in segs]; toks = [heard(*x) for x in said]; texts = [t for t, _ in said]
     raw = []
-    for i, tx in enumerate(texts):
-        prev = ' '.join(texts[max(0, i - 2):i]); nxt = texts[i + 1] if i + 1 < len(texts) else ''
-        a, w = _trim(*_tts_line(tx, prev, nxt, key, voice, model, vs))
-        w = regroup(w, said[i][1])
+    for n, (i, who, _) in enumerate(segs):
+        prev = ' '.join(texts[max(0, n - 2):n]); nxt = texts[n + 1] if n + 1 < len(segs) else ''
+        try: got = _tts_line(texts[n], '' if who else prev, '' if who else nxt, key, VOICES[who]['id'] if who else voice, model, vs)
+        except SystemExit as ex:
+            if not who: raise
+            log(f'  voice "{who}" not available, using the main voice: {ex}'); got = _tts_line(texts[n], prev, nxt, key, voice, model, vs)
+        a, w = _trim(*got)
+        w = regroup(w, said[n][1])
         a, f = squeeze(a); raw.append((a, [(f(x), f(y)) for x, y in w]))
-    rates = [phrase_rate(tk[a:b], w[a:b]) for tk, (_, w) in zip(toks, raw) if len(tk) == len(w) for a, b in phrases(tk) if b - a >= 3]
+    mine = [n for n, sg in enumerate(segs) if not sg[1]]
+    rates = [phrase_rate(toks[n][a:b], raw[n][1][a:b]) for n in mine if len(toks[n]) == len(raw[n][1]) for a, b in phrases(toks[n]) if b - a >= 3]
     target = float(np.median(rates)) if rates else 0
-    parts, lines, t = [], [], 0.0
-    for i, (a, w) in enumerate(raw):
-        if target and not ep['lines'][i].get('keep_pace'):
-            a, w, done = even_pace(a, toks[i], w, target)
+    ref = np.concatenate([raw[n][0] for n in mine])
+    parts, lines, t = [], [[] for _ in ep['lines']], 0.0
+    for n, (i, who, _) in enumerate(segs):
+        a, w = raw[n]; ln = ep['lines'][i]; ends = n + 1 == len(segs) or segs[n + 1][0] != i
+        if who: a = match_level(a, ref)
+        elif target and not ln.get('keep_pace'):
+            a, w, done = even_pace(a, toks[n], w, target)
             for ph, k in done: log(f'  slow phrase x{k}: {ph}')
-        lines.append([(s + t, e + t) for s, e in w])
-        gap = (0.45 if re.search(r'[.?!।]$', texts[i]) else 0.25) + float(ep['lines'][i].get('pause_after', 0))
+        lines[i] += [(s + t, e + t) for s, e in w]
+        gap = (0.45 if re.search(r'[.?!।]["”]*$', texts[n]) else 0.25) + float(ln.get('pause_after', 0)) if ends else 0.2
         parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
-        log(f'  line {i}: {len(a) / SR_V:.1f}s')
+        log(f'  line {i}{" (" + who + ")" if who else ""}: {len(a) / SR_V:.1f}s')
     return np.concatenate(parts), lines
 
 
@@ -235,10 +261,12 @@ def voice_free(ep):
     voice, speed = ep.get('free_voice', 'hm_omega'), float(ep.get('free_speed', 1.2))
     parts, lines, t = [], [], 0.0
     for i, ln in enumerate(ep['lines']):
-        txt = re.sub(r'\s*(\.\.\.|…)\s*', ', ', ln.get('tts_free') or ln['tts']).strip(', ')
-        txt = spoken(txt)[0]
-        s, sr = k.create(txt, voice=voice, speed=speed, lang='hi')
-        s = np.asarray(s, np.float32)
+        bits = []
+        for who, txt in parts_of(ln.get('tts_free') or ln['tts']):
+            txt = spoken(re.sub(r'\s*(\.\.\.|…)\s*', ', ', txt).strip(', '))[0]
+            s, sr = k.create(txt, voice=VOICES[who]['free'] if who else voice, speed=speed, lang='hi')
+            bits.append(np.asarray(s, np.float32))
+        s = np.concatenate(bits)
         if sr != SR_V: s = np.interp(np.arange(int(len(s) * SR_V / sr)) * sr / SR_V, np.arange(len(s)), s).astype(np.float32)
         idx = np.where(np.abs(s) > 0.01)[0]
         if len(idx): s = s[max(0, idx[0] - int(.02 * SR_V)):idx[-1] + int(.05 * SR_V)]

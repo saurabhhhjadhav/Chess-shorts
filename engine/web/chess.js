@@ -1,5 +1,5 @@
 // ---------- flat wooden-colour board, like on chess sites (pieces: pieces.js) ----------
-const LIGHT_SQ = '#edd6b0', DARK_SQ = '#ac7a55';
+const LIGHT_SQ = '#edd6b0', DARK_SQ = '#b2805b';
 const HL_MOVE = '#dbc34c';                   // last move: from + to square
 const HL_DANGER = 'rgba(232,64,44,.72)';     // king in check, a target
 const CHECK_SQ = '#e5533d';                   // a king in check
@@ -26,6 +26,7 @@ function checkedKings(pos) {
 let BOARD_FLIP = false;
 function drawBoard(ctx, x0, y0, size, pos = {}, o = {}) {
   const sq = size / 8, flip = o.flip ?? BOARD_FLIP;
+  if (size > 600) { const b = 10; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 14; rrect(ctx, x0 - b, y0 - b, size + 2 * b, size + 2 * b, 6); ctx.fillStyle = '#3d2916'; ctx.fill(); ctx.restore(); }   // thin dark border
   for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { ctx.fillStyle = (r + c) % 2 ? DARK_SQ : LIGHT_SQ; ctx.fillRect(x0 + c * sq, y0 + r * sq, sq + .5, sq + .5); }
   const at = n => { const f = 'abcdefgh'.indexOf(n[0]), r = +n[1];
     return flip ? [x0 + (7 - f + .5) * sq, y0 + (r - 1 + .5) * sq] : [x0 + (f + .5) * sq, y0 + (8 - r + .5) * sq]; };
