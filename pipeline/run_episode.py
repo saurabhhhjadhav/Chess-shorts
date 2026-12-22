@@ -288,7 +288,7 @@ def main():
     out = RENDERS / f'ep-{n:03d}.mp4'
     sh('ffmpeg', '-v', 'error', '-y', '-i', BUILD / 'silent.mp4', '-i', BUILD / 'mix.wav', '-map', '0:v', '-map', '1:a',
        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p',
-       '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-movflags', '+faststart', '-shortest', out)
+       '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-af', 'loudnorm=I=-14:TP=-1.5', '-movflags', '+faststart', '-shortest', out)
     thumb = RENDERS / f'ep-{n:03d}-thumbnail.jpg'
     sh('ffmpeg', '-v', 'error', '-y', '-ss', '1.6', '-i', out, '-frames:v', '1', '-q:v', '2', thumb)
     sh('ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', 'fps=1,scale=216:384,tile=10x9:padding=4', '-frames:v', '1', RENDERS / f'ep-{n:03d}-sheet.jpg')
