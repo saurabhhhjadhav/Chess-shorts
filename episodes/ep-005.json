@@ -1,0 +1,367 @@
+{
+  "id": 5,
+  "topic": "How to beat Scholar's Mate",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "दोस्त की 4 चाल वाली Trick का इलाज 😎 Beat Scholar's Mate",
+    "description": "Scholar's Mate ka ilaaj: pehle g6, phir ghoda (1.e4 e5 2.Bc4 Nc6 3.Qh5 g6! 4.Qf3 Nf6 5.Qb3 Nd4 6.Bxf7+ Ke7 7.Qc4 b5 8.Qd3 Kxf7). 3...Nf6?? khela toh 4.Qxf7#. #chess #chesstricks #shorts #scholarsmate #chessindia",
+    "tags": [
+      "chess",
+      "scholars mate defence",
+      "beat scholars mate",
+      "chess in hindi",
+      "chess tricks",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "f1c4",
+    "b8c6",
+    "d1h5",
+    "g7g6",
+    "h5f3",
+    "g8f6",
+    "f3b3",
+    "c6d4",
+    "c4f7",
+    "e8e7",
+    "b3c4",
+    "b7b5",
+    "c4d3",
+    "e7f7"
+  ],
+  "lines": [
+    {
+      "text": "Tera ek dost hai jo har game mein wahi chaar chaal wali trick lagata hai. Aaj uski aura minus karni hai.",
+      "tts": "तेरा एक दोस्त है जो हर गेम में वही चार चाल वाली ट्रिक लगाता है। आज उसकी ऑरा माइनस करनी है।",
+      "scenes": [
+        {
+          "type": "board_intro",
+          "title": "BEAT THIS TRICK"
+        },
+        {
+          "type": "flex",
+          "from": "wahi",
+          "who": "dost",
+          "label": "SAME TRICK"
+        }
+      ]
+    },
+    {
+      "text": "Pyaada e4, tu e5. Uska oont c4, tera ghoda c6. Aur phir rani seedha h5.",
+      "tts": "प्यादा e4, तू e5। उसका ऊँट c4, तेरा घोड़ा c6। और फिर रानी सीधा h5।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            4
+          ],
+          "title": "HIS TRICK",
+          "at": [
+            "e4",
+            "e5",
+            "c4",
+            "c6",
+            "h5"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab uski nazar f7 pe hai. Agli chaal mein checkmate.",
+      "tts": "अब उसकी नज़र f7 पे है। अगली चाल में चेकमेट।",
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 5,
+          "title": "HIS PLAN",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "h5",
+              "to": "f7",
+              "at": "f7"
+            },
+            {
+              "kind": "arrow",
+              "from": "c4",
+              "to": "f7",
+              "at": "agli"
+            },
+            {
+              "kind": "stamp",
+              "text": "DANGER",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Yahan sab ghabra ke ghoda f6 pe nikaalte hain... aur wahin game khatam.",
+      "tts": "यहाँ सब घबरा के घोड़ा f6 पे निकालते हैं... और वहीं गेम ख़त्म।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 5,
+          "uci": "g8f6",
+          "title": "THE MISTAKE",
+          "land": "f6"
+        },
+        {
+          "type": "board_move",
+          "from": "aur",
+          "base": 5,
+          "pre": [
+            "g8f6"
+          ],
+          "uci": "h5f7",
+          "title": "THE MISTAKE",
+          "land": "wahin",
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e8",
+              "at": "khatam"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "khatam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tu pehle pyaada g6 khel. Rani ko bol, \"Didi, side ho jao.\"",
+      "tts": "तू पहले प्यादा g6 खेल। रानी को बोल, \"दीदी, साइड हो जाओ।\"",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 5,
+          "title": "PLAY g6",
+          "land": "g6",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "g6",
+              "to": "h5",
+              "at": "rani"
+            },
+            {
+              "kind": "stamp",
+              "text": "SIDE HO JAO",
+              "at": "side",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dost dheeth hai. Rani f3 pe, phir se f7 pe nazar. Ab nikaal ghoda f6. Raasta band.",
+      "tts": "दोस्त ढीठ है। रानी f3 पे, फिर से f7 पे नज़र। अब निकाल घोड़ा f6। रास्ता बंद।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            6,
+            7
+          ],
+          "title": "NOW Nf6",
+          "at": [
+            "f3",
+            "f6"
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "BLOCKED",
+              "at": "band",
+              "color": "gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Phir bhi nahi maanega. Rani b3 pe, teesri baar wahi plan.",
+      "tts": "फिर भी नहीं मानेगा। रानी b3 पे, तीसरी बार वही प्लान।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 8,
+          "title": "3RD TRY",
+          "land": "b3",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "b3",
+              "to": "f7",
+              "at": "teesri"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ek banda har weekend hotel mein nayi \"cousin\" ke saath jaata tha. Is baar reception wala bola, \"Sir, family discount laga doon? Khaandaan bada hai aapka.\"",
+      "tts": "एक बंदा हर वीकेंड होटल में नई \"कज़िन\" के साथ जाता था। इस बार रिसेप्शन वाला बोला, <reception>\"सर, फ़ैमिली डिस्काउंट लगा दूँ? ख़ानदान बड़ा है आपका।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_hotel",
+          "punchAt": "sir",
+          "cardAt": "discount",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Khair... ek hi trick roz chalaoge, toh reception wala bhi pehchaan lega. Tu ghoda d4 pe rakh, seedha rani pe hamla.",
+      "tts": "ख़ैर... एक ही ट्रिक रोज़ चलाओगे, तो रिसेप्शन वाला भी पहचान लेगा। तू घोड़ा d4 पे रख, सीधा रानी पे हमला।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 9,
+          "title": "KNIGHT d4",
+          "land": "d4",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d4",
+              "to": "b3",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dost gusse mein oont se f7 maar ke check deta hai. Tu aaram se raja e7 pe le ja.",
+      "tts": "दोस्त गुस्से में ऊँट से f7 मार के चेक देता है। तू आराम से राजा e7 पे ले जा।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            10,
+            11
+          ],
+          "title": "STAY CALM",
+          "at": [
+            "f7",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani bhaag ke c4 pe, apne oont ko bachane. Tu pyaada b5 pe, phir se rani pe hamla.",
+      "tts": "रानी भाग के c4 पे, अपने ऊँट को बचाने। तू प्यादा b5 पे, फिर से रानी पे हमला।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            12,
+            13
+          ],
+          "title": "HIT IT AGAIN",
+          "at": [
+            "c4",
+            "b5"
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "b5",
+              "to": "c4",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani d3 pe bhaagi... aur oont akela reh gaya. Raja se kha ja.",
+      "tts": "रानी d3 पे भागी... और ऊँट अकेला रह गया। राजा से खा जा।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            14,
+            15
+          ],
+          "title": "FREE BISHOP",
+          "at": [
+            "d3",
+            "kha"
+          ],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "f7",
+              "at": "akela"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Usne ek pyaade ke liye poora oont de diya. Trick uski, aura teri.",
+      "tts": "उसने एक प्यादे के लिए पूरा ऊँट दे दिया। ट्रिक उसकी, ऑरा तेरी।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "AURA TERI",
+          "sub": "1 bishop for 1 pawn"
+        }
+      ]
+    },
+    {
+      "text": "Bas yaad rakh: pehle g6, phir ghoda. Ulta kiya toh tu cooked hai.",
+      "tts": "बस याद रख: पहले g6, फिर घोड़ा। उल्टा किया तो तू कुक्ड है।",
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 8,
+          "title": "REMEMBER",
+          "marks": [
+            {
+              "sq": "g6",
+              "mark": "tick",
+              "at": "g6"
+            },
+            {
+              "sq": "f6",
+              "mark": "tick",
+              "at": "ghoda"
+            }
+          ]
+        },
+        {
+          "type": "cooked",
+          "from": "ulta",
+          "who": "hero"
+        }
+      ]
+    },
+    {
+      "text": "Follow kar le... family discount milega.",
+      "tts": "फ़ॉलो कर ले... फ़ैमिली डिस्काउंट मिलेगा।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Family discount milega",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}
