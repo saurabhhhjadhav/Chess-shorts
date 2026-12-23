@@ -318,8 +318,57 @@ SCENES.table_hisaab = {
   draw(ctx, S) {
     const hh = handheld(S.t, 3); ctx.translate(hh[0], hh[1]); pushIn(ctx, S.lt, 540, 900, .03); parkBG(ctx, S.t);
     drawStick(ctx, C(HERO, { x: 270, y: 1400, s: 780, face: { eyes: 'smug', mouth: 'smirk', look: [.8, .2] }, arms: POSE.hips.arms }));
-    drawStick(ctx, C(DOST, { x: 790, y: 1400, s: 780, flip: -1, bob: Math.sin(S.t * 7) * .006, face: { eyes: 'happy', mouth: 'grin', look: [.4, .6] }, arms: { L: [.3, -.1], R: { ik: [.3, -.55] } } }));
-    tableBoard(ctx, posAfter(S.p.ply || 0)); thali(ctx, 790 - .3 * 780, 1400 - .58 * 780, 105);
+    drawStick(ctx, C(DOST, { x: 790, y: 1400, s: 780, flip: -1, bob: Math.sin(S.t * 7) * .006, face: { eyes: 'happy', mouth: 'grin', look: [.4, .6] }, arms: { L: [.3, -.1], R: S.p.plate === false ? [.3, -.1] : { ik: [.3, -.55] } } }));
+    tableBoard(ctx, posAfter(S.p.ply || 0)); if (S.p.plate !== false) thali(ctx, 790 - .3 * 780, 1400 - .58 * 780, 105);
   },
   cues: S => [['whoosh', S.t0, .2]],
+};
+
+// ---- the friend who reverses without looking ----
+function openCar(ctx, cx, t, face, shakeY = 0) {
+  const y = shakeY;
+  ctx.save(); ctx.beginPath(); ctx.rect(-200, -200, W + 400, 1390); ctx.clip();
+  drawStick(ctx, C(DOST, { x: cx - 40, y: 1416 + y, s: 760, shadow: false, face, arms: { L: { ik: [.2, -.5] }, R: { ik: [.24, -.5] } } })); ctx.restore();
+  ctx.save(); ctx.translate(cx, y);
+  path(ctx, [[-385, 1130], [-330, 1062], [140, 1062], [225, 1110], [385, 1140], [385, 1325], [-385, 1325]]); fillStroke(ctx, '#3b82d6', 11);
+  ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(-350, 1120, 520, 26); line(ctx, -120, 1072, -120, 1315, 6); line(ctx, 130, 1072, 130, 1315, 6); line(ctx, -80, 1150, -30, 1150, 12);
+  path(ctx, [[196, 1078], [140, 905], [158, 905], [220, 1090]]); fillStroke(ctx, 'rgba(190,230,250,.75)', 5);
+  ctx.save(); ctx.lineWidth = 15; ctx.strokeStyle = INK; ctx.beginPath(); ctx.ellipse(118, 1040, 22, 58, -.25, 0, TAU); ctx.stroke(); ctx.restore();
+  ellipse(ctx, 366, 1190, 22, 34); fillStroke(ctx, '#fff3a0', 6); rrect(ctx, -392, 1165, 34, 70, 8); fillStroke(ctx, '#ff3b30', 6); rrect(ctx, -400, 1285, 800, 42, 14); fillStroke(ctx, '#cfd5de', 8);
+  [-235, 240].forEach(wx => { circle(ctx, wx, 1335, 92); fillStroke(ctx, '#2c2f3a', 9); ctx.save(); ctx.translate(wx, 1335); ctx.rotate(cx / 92); circle(ctx, 0, 0, 46); fillStroke(ctx, '#d6d9de', 7); line(ctx, -40, 0, 40, 0, 7); line(ctx, 0, -40, 0, 40, 7); ctx.restore(); });
+  ctx.restore();
+}
+function brickWall(ctx, edge, broken) {
+  ctx.save(); ctx.beginPath(); ctx.rect(-80, 640, edge + 80, 790); ctx.clip(); ctx.fillStyle = '#b5532f'; ctx.fillRect(-80, 640, edge + 80, 790);
+  for (let r = 0; r < 13; r++) { line(ctx, -80, 640 + r * 62, edge, 640 + r * 62, 6, '#e8c9a8'); for (let c = -1; c < 3; c++) line(ctx, c * 110 + (r % 2) * 55, 640 + r * 62, c * 110 + (r % 2) * 55, 702 + r * 62, 6, '#e8c9a8'); } ctx.restore();
+  rrect(ctx, -80, 640, edge + 80, 790, 4); fillStroke(ctx, null, 11);
+  if (broken) { line(ctx, edge, 1210, edge - 50, 1120, 10); line(ctx, edge - 50, 1120, edge - 24, 1030, 10); line(ctx, edge - 24, 1030, edge - 85, 940, 10); line(ctx, edge, 1230, edge - 65, 1300, 10); }
+}
+function streetBG(ctx, t) {
+  drawSky(ctx, '#45aef0', '#d4f0fb', -200, 1100); drawCloud(ctx, 180 + t * 10, 230, 100, 1); drawCloud(ctx, 860 + t * 7, 560, 80, 2);
+  tree(ctx, 930, 1330, 520, t); ctx.fillStyle = '#8fd16a'; ctx.fillRect(-100, 1290, W + 200, 120); ctx.fillStyle = '#6d7280'; ctx.fillRect(-100, 1400, W + 200, 700); line(ctx, -100, 1400, W + 100, 1400, 9);
+  for (let i = 0; i < 5; i++) { rrect(ctx, 20 + i * 240, 1640, 130, 22, 6); ctx.fillStyle = '#fff'; ctx.fill(); }
+}
+// reversing towards the wall, eyes on the road ahead (can be the first shot = cover).  params: title [2 lines]
+SCENES.gaadi_reverse = {
+  draw(ctx, S) {
+    streetBG(ctx, S.t); const cx = lerp(690, 545, clamp(S.lt / Math.max(1, S.d)));
+    brickWall(ctx, 110); openCar(ctx, cx, S.t, { eyes: 'happy', mouth: 'grin', look: [1, 0] }, Math.sin(S.t * 24) * 2.5);
+    for (let i = 0; i < 3; i++) { const q = (S.lt * 1.2 + i / 3) % 1; line(ctx, cx + 440 + q * 70, 1130 + i * 70, cx + 500 + q * 110, 1130 + i * 70, 10, `rgba(255,255,255,${.9 - q * .8})`); }
+    (S.p.title || []).forEach((l, i) => text(ctx, l, 540, 345 + i * 122, 122, '#ffc531', INK, 26, 'Poppins', 700));
+  },
+  cues: S => Array.from({ length: Math.max(1, Math.floor(S.d / .7)) }, (_, k) => ['ding', S.t0 + .3 + k * .7, .12]),
+};
+// ...and he hits it.  params: hitAt (default .3), label
+SCENES.gaadi_crash = {
+  draw(ctx, S) {
+    const hit = S.at(S.p.hitAt, .3), q = clamp((S.t - S.t0) / Math.max(.05, hit - S.t0)), after = S.t - hit, cx = after > 0 ? 505 + 22 * easeOut(clamp(after / .2)) : lerp(660, 505, easeIn(q));
+    if (after > 0 && after < .35) { const k = shake(S.t * 3, 20 * (1 - after / .35), 2, 3); ctx.translate(k[0], k[1]); }
+    streetBG(ctx, S.t); brickWall(ctx, 110, after > 0);
+    if (after > 0) { const b = backOut(clamp(after / .2)); ctx.save(); ctx.translate(130, 1190); ctx.scale(b, b); burst(ctx, 0, 0, 230, 12, '#ffe14d', 9, .6); ctx.restore(); }
+    openCar(ctx, cx, S.t, after > 0 ? { eyes: 'wide', mouth: 'o', look: [-1, 0], browUp: 1.4 } : { eyes: 'happy', mouth: 'grin', look: [1, 0] });
+    if (after > 0) { for (let i = 0; i < 6; i++) { const a = after * 1.6, x = 130 + (60 + i * 34) * a, y = 1080 - (260 + (i % 3) * 110) * a + 520 * a * a; ctx.save(); ctx.translate(x, y); ctx.rotate(a * (3 + i)); rrect(ctx, -30, -17, 60, 34, 5); fillStroke(ctx, '#b5532f', 6); ctx.restore(); }
+      titleText(ctx, S.p.label || 'THUK GAYI', after, 400, 150); }
+  },
+  cues: S => [['thud', S.at(S.p.hitAt, .3), .9], ['boom', S.at(S.p.hitAt, .3), .4]],
 };

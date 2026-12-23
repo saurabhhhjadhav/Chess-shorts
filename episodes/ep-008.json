@@ -4,8 +4,8 @@
   "pov": "black",
   "speed": 1.1,
   "post": {
-    "title": "d4 खेलने वाले का इलाज: 8 चाल में Checkmate 💀 Englund Trap",
-    "description": "d4 wale dost ke liye: Englund Gambit trap (1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3?? Bb4! 7.Qd2 Bxc3 8.Qxc3 Qc1#). Samajhdaar dost 6.Nc3 khelega, tab ye trap nahi chalega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "title": "बिना पीछे देखे रिवर्स? आज गाड़ी ठुकेगी 🚗 Englund Gambit",
+    "description": "Us dost ke liye jo peeche nahi dekhta: Englund Gambit trap (1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3?? Bb4! 7.Qd2 Bxc3 8.Qxc3 Qc1#). Samajhdaar dost 6.Nc3 khelega, tab ye trap nahi chalega. #chess #chesstrap #shorts #chessindia #chesstricks",
     "tags": [
       "chess",
       "englund gambit",
@@ -35,24 +35,27 @@
   ],
   "lines": [
     {
-      "text": "Jo dost d4 khel ke sigma ban raha hai, aath chaal mein uski LinkedIn pe \"Open to work\" lagwa de.",
-      "tts": "जो दोस्त d4 खेल के सिग्मा बन रहा है, आठ चाल में उसकी लिंक्डइन पे \"ओपन टू वर्क\" लगवा दे।",
+      "text": "Jo dost bina peeche dekhe gaadi reverse karta hai... aaj uski gaadi thukegi.",
+      "tts": "जो दोस्त बिना पीछे देखे गाड़ी रिवर्स करता है... आज उसकी गाड़ी ठुकेगी।",
       "scenes": [
         {
-          "type": "board_intro",
-          "title": "8 MOVE CHECKMATE"
+          "type": "gaadi_reverse",
+          "title": [
+            "PEECHE",
+            "DEKH BHAI"
+          ]
         },
         {
-          "type": "flex",
-          "from": "uski",
-          "who": "dost",
-          "label": "OPEN TO WORK"
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
         }
       ]
     },
     {
-      "text": "Wo pyaada d4 khelta hai. Tu e5. Haan, free mein de de. Wo kha leta hai.",
-      "tts": "वो प्यादा d4 खेलता है। तू e5। हाँ, फ्री में दे दे। वो खा लेता है।",
+      "text": "Wo rani wala pyaada badhata hai. Tu e5 pe apna pyaada free mein de de. Isko kehte hain Englund Gambit. Usne bina dekhe kha liya.",
+      "tts": "वो रानी वाला प्यादा बढ़ाता है। तू e5 पे अपना प्यादा फ्री में दे दे। इसको कहते हैं इंग्लंड गैम्बिट। उसने बिना देखे खा लिया।",
       "scenes": [
         {
           "type": "board_seq",
@@ -60,105 +63,74 @@
             0,
             2
           ],
-          "title": "GIVE THE PAWN",
           "at": [
-            "d4",
+            "badhata",
             "e5",
             "kha"
-          ]
+          ],
+          "title": "ENGLUND GAMBIT"
         }
       ]
     },
     {
-      "text": "Tu ghoda c6 pe, wo ghoda f3 pe. Ab teri rani e7 pe.",
-      "tts": "तू घोड़ा c6 पे, वो घोड़ा f3 पे। अब तेरी रानी e7 पे।",
+      "text": "Dono ke ghode nikle, teri rani bhi. Wo pyaada bachane ke liye oont aage laata hai. Full speed.",
+      "tts": "दोनों के घोड़े निकले, तेरी रानी भी। वो प्यादा बचाने के लिए ऊँट आगे लाता है। फ़ुल स्पीड।",
       "scenes": [
         {
           "type": "board_seq",
           "plies": [
             3,
-            5
+            6
           ],
-          "title": "ATTACK e5",
           "at": [
-            "c6",
-            "f3",
-            "e7"
-          ]
+            "ghode",
+            "nikle",
+            "rani",
+            "laata"
+          ],
+          "title": "FULL SPEED"
         }
       ]
     },
     {
-      "text": "Pyaada bachane ke liye wo oont f4 pe laata hai. Kahaani yahin se shuru.",
-      "tts": "प्यादा बचाने के लिए वो ऊँट f4 पे लाता है। कहानी यहीं से शुरू।",
-      "scenes": [
-        {
-          "type": "board_move",
-          "ply": 6,
-          "title": "HE DEFENDS",
-          "land": "f4"
-        }
-      ]
-    },
-    {
-      "text": "Teri rani b4 pe, check. Saath mein oont aur b2, dono pe nazar.",
-      "tts": "तेरी रानी b4 पे, चेक। साथ में ऊँट और b2, दोनों पे नज़र।",
-      "scenes": [
-        {
-          "type": "board_move",
-          "ply": 7,
-          "title": "CHECK!",
-          "land": "b4",
-          "fx": [
-            {
-              "kind": "arrow",
-              "from": "b4",
-              "to": "f4",
-              "at": "oont"
-            },
-            {
-              "kind": "arrow",
-              "from": "b4",
-              "to": "b2",
-              "at": "b2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Wo oont d2 pe laake check rokta hai. Tu b2 ka pyaada kha ja.",
-      "tts": "वो ऊँट d2 पे लाके चेक रोकता है। तू b2 का प्यादा खा जा।",
+      "text": "Teri rani b4 pe, check. Wo oont se rokta hai. Tu uska ek aur pyaada kha ja.",
+      "tts": "तेरी रानी b4 पे, चेक। वो ऊँट से रोकता है। तू उसका एक और प्यादा खा जा।",
       "scenes": [
         {
           "type": "board_seq",
           "plies": [
-            8,
+            7,
             9
           ],
-          "title": "TAKE b2",
           "at": [
-            "d2",
+            "b4",
+            "rokta",
             "kha"
-          ]
+          ],
+          "title": "CHECK!"
         }
       ]
     },
     {
-      "text": "Ab dost hoshiyaar banta hai. Oont c3 pe, teri rani pe hamla.",
-      "tts": "अब दोस्त होशियार बनता है। ऊँट c3 पे, तेरी रानी पे हमला।",
+      "text": "Ab wo hoshiyaar banta hai. Wo oont se teri rani pe hamla karta hai. Gaadi reverse mein daal di... peeche dekha hi nahi.",
+      "tts": "अब वो होशियार बनता है। वो ऊँट से तेरी रानी पे हमला करता है। गाड़ी रिवर्स में डाल दी... पीछे देखा ही नहीं।",
       "scenes": [
         {
           "type": "board_move",
           "ply": 10,
+          "land": "oont",
           "title": "HE FEELS SMART",
-          "land": "c3",
           "fx": [
             {
               "kind": "arrow",
               "from": "c3",
               "to": "b2",
               "at": "hamla"
+            },
+            {
+              "kind": "stamp",
+              "text": "REVERSE GEAR",
+              "at": "reverse"
             }
           ]
         }
@@ -179,52 +151,41 @@
       ]
     },
     {
-      "text": "Peeche dekhna zaroori hai. Safed raja ne nahi dekha. Tu oont b4 pe rakh.",
-      "tts": "पीछे देखना ज़रूरी है। सफ़ेद राजा ने नहीं देखा। तू ऊँट b4 पे रख।",
+      "text": "Peeche dekhna zaroori hai. Tu oont b4 pe rakh. Uska oont phas gaya, peeche raja khada hai.",
+      "tts": "पीछे देखना ज़रूरी है। तू ऊँट b4 पे रख। उसका ऊँट फँस गया, पीछे राजा खड़ा है।",
       "scenes": [
         {
           "type": "board_move",
           "ply": 11,
+          "land": "b4",
           "title": "THE TRAP",
-          "land": "b4"
-        }
-      ]
-    },
-    {
-      "text": "Uska oont hil nahi sakta, peeche raja hai. Toh wo rani d2 pe laata hai.",
-      "tts": "उसका ऊँट हिल नहीं सकता, पीछे राजा है। तो वो रानी d2 पे लाता है।",
-      "scenes": [
-        {
-          "type": "board_move",
-          "ply": 12,
-          "title": "PINNED",
-          "land": "d2",
           "fx": [
             {
               "kind": "arrow",
               "from": "b4",
               "to": "e1",
-              "at": "raja"
+              "at": "phas"
             }
           ]
         }
       ]
     },
     {
-      "text": "Tu oont se oont maar. Wo rani se maarta hai.",
-      "tts": "तू ऊँट से ऊँट मार। वो रानी से मारता है।",
+      "text": "Wo rani beech mein laata hai. Oont kata, uski rani ne wapas maara.",
+      "tts": "वो रानी बीच में लाता है। ऊँट कटा, उसकी रानी ने वापस मारा।",
       "scenes": [
         {
           "type": "board_seq",
           "plies": [
-            13,
+            12,
             14
           ],
-          "title": "TRADE",
           "at": [
-            "maar",
-            "maarta"
-          ]
+            "beech",
+            "kata",
+            "maara"
+          ],
+          "title": "NOBODY AT THE BACK"
         }
       ]
     },
@@ -253,32 +214,32 @@
       ]
     },
     {
-      "text": "Aath chaal. Uski saari taiyaari pe paani.",
-      "tts": "आठ चाल। उसकी सारी तैयारी पे पानी।",
+      "text": "Gaadi thuk gayi.",
+      "tts": "गाड़ी ठुक गई।",
       "scenes": [
         {
-          "type": "bigword",
-          "text": "8 CHAAL",
-          "sub": "Taiyaari pe paani"
+          "type": "gaadi_crash",
+          "hitAt": "thuk"
         }
-      ]
+      ],
+      "pause_after": 0.8
     },
     {
-      "text": "Agar wo c3 pe oont ki jagah ghoda rakhe, toh ye trap nahi chalega.",
-      "tts": "अगर वो c3 पे ऊँट की जगह घोड़ा रखे, तो ये ट्रैप नहीं चलेगा।",
+      "text": "Samajhdaar dost oont ki jagah ghoda c3 pe laata. Par isne toh mirror bhi nahi dekha.",
+      "tts": "समझदार दोस्त ऊँट की जगह घोड़ा c3 पे लाता। पर इसने तो मिरर भी नहीं देखा।",
       "scenes": [
         {
           "type": "board_move",
           "base": 10,
           "uci": "b1c3",
           "title": "THE SMART REPLY",
-          "land": "rakhe"
+          "land": "c3"
         }
       ]
     },
     {
-      "text": "Isliye ye video d4 wale dost ko bhej de... par haarne ke baad. Aur follow kar le, peeche dekhte rehna.",
-      "tts": "इसलिए ये वीडियो d4 वाले दोस्त को भेज दे... पर हारने के बाद। और फ़ॉलो कर ले, पीछे देखते रहना।",
+      "text": "Ye video us dost ko bhej de. Aur follow kar le, peeche dekhte rehna.",
+      "tts": "ये वीडियो उस दोस्त को भेज दे। और फ़ॉलो कर ले, पीछे देखते रहना।",
       "scenes": [
         {
           "type": "follow",
@@ -288,5 +249,23 @@
         }
       ]
     }
+  ],
+  "notation": [
+    "1. d4",
+    "1... e5",
+    "2. dxe5",
+    "2... Nc6",
+    "3. Nf3",
+    "3... Qe7",
+    "4. Bf4",
+    "4... Qb4+",
+    "5. Bd2",
+    "5... Qxb2",
+    "6. Bc3",
+    "6... Bb4",
+    "7. Qd2",
+    "7... Bxc3",
+    "8. Qxc3",
+    "8... Qc1#"
   ]
 }

@@ -85,7 +85,9 @@ Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says
 | `tangent_note` | wife asleep, he sneaks out; later an empty bed and a note | `outAt`, `emptyAt`, `noteAt`, `restAt`, `note` [[left, right] x2] |
 | `tangent_medical` | medical store, uncle behind the counter, his ex behind him | `exAt`, `sizeAt`, `card` [2 lines] |
 | `teen_plate` | wedding, the greedy friend with three plates and an empty envelope (can be the first shot = cover) | `title` [2 lines], `envAt` |
-| `table_hisaab` | hero and the greedy friend sit down at the board | `ply` |
+| `table_hisaab` | hero and the greedy friend sit down at the board | `ply`, `plate` (false = no plate) |
+| `gaadi_reverse` | the friend reverses towards a wall without looking (can be the cover) | `title` [2 lines] |
+| `gaadi_crash` | ...and hits it | `hitAt`, `label` |
 | `follow` | end card: hero points at you, FOLLOW button gets tapped | `button`, `sub`, `tapAt` |
 
 `fx` on any board scene: `scope` {sq, at} · `laser` {from, to, at} · `line` {from, to, at, color} · `arrow` {from, to, at, color} · `glow` {sq, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red} (stamps land on the title at the top).
@@ -103,3 +105,4 @@ Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin te
 - **Board look (locked by the channel owner):** flat classic pieces, solid black and white, thin dark border, no glow, no zoom on the board.
 
 - **Test style (ep 7, "half" style):** hook about a person, not chess, with stick figures on the first frame; the voice names only the moves that matter (about 6 squares) and tells one story from start to end; `"notation": [...]` (one entry per move) writes every move small above the board; short ending with the share line.
+- **Voice in this style (channel owner, Dec 23):** say which piece does what ("Wo oont se teri rani pe hamla karta hai"), not the square; name a square only for the 3-4 key moves.
