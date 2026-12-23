@@ -293,3 +293,33 @@ SCENES.tangent_medical = {
   },
   cues(S) { return [['ding', S.at(S.p.exAt, .6), .25], ['thud', S.at(S.p.sizeAt, .75), .5]]; },
 };
+
+// ---- the greedy friend at a wedding: three plates, an empty envelope (first shot = the cover) ----
+function weddingBG(ctx) { roomBG(ctx, '#fbe3a6', '#b0603a'); for (let g = 0; g < 2; g++) for (let i = 0; i < 18; i++) { circle(ctx, i * 62, 60 + g * 60 + Math.sin(i / 17 * Math.PI) * 80, 22); fillStroke(ctx, g ? '#f2b52a' : '#f28c28', 4); } }
+function thali(ctx, x, y, r) { [['#f2b52a', -.45], ['#e0392f', 0], ['#3fa35b', .45], ['#fff6e2', -.22], ['#f28c28', .22]].forEach(([c, dx], i) => { circle(ctx, x + dx * r * 1.25, y - (i > 2 ? r * .5 : r * .2), r * .3); fillStroke(ctx, c, 5); }); ellipse(ctx, x, y, r, r * .27); fillStroke(ctx, '#fff', 7); }
+// params: title [line 1, line 2] (big cover words), envAt (word: the envelope opens, nothing inside)
+SCENES.teen_plate = {
+  draw(ctx, S) {
+    weddingBG(ctx); pushIn(ctx, S.lt, 540, 800, .02);
+    const bob = Math.sin(S.t * 7) * .006, x = 540, y = 1590, s = 980, [hx, hy, hr] = HEADP(x, y, s);
+    drawStick(ctx, C(DOST, { x, y, s, bob, face: { eyes: 'happy', mouth: 'grin', look: [0, .2] }, arms: { L: { ik: [-.33, -.52] }, R: { ik: [.33, -.52] } } }));
+    const b = bob * s, w = Math.sin(S.t * 5) * 5;
+    thali(ctx, x - .33 * s, y - .55 * s + b, 130); thali(ctx, x + .33 * s, y - .55 * s + b, 130); thali(ctx, hx + w, hy - hr * 1.02 + b, 140);
+    const o = clamp((S.t - S.at(S.p.envAt, .3)) / .3), k = backOut(o);
+    if (k > 0) { ctx.save(); ctx.translate(540, 1200); ctx.scale(k, k); ctx.rotate(-.06);
+      rrect(ctx, -170, -95, 340, 190, 12); fillStroke(ctx, '#fff3e0', 8); path(ctx, [[-170, -90], [0, -190], [170, -90]]); fillStroke(ctx, '#c2185b', 8);
+      text(ctx, '\u20b90', 0, 4, 120, '#e0392f', INK, 0, 'Poppins', 700); ctx.restore(); }
+    (S.p.title || []).forEach((l, i) => text(ctx, l, 540, 345 + i * 116, 114, '#ffc531', INK, 26, 'Poppins', 700));
+  },
+  cues: S => [['pop', S.at(S.p.envAt, .3), .5]],
+};
+// hero and the greedy friend sit down at the board.  params: ply
+SCENES.table_hisaab = {
+  draw(ctx, S) {
+    const hh = handheld(S.t, 3); ctx.translate(hh[0], hh[1]); pushIn(ctx, S.lt, 540, 900, .03); parkBG(ctx, S.t);
+    drawStick(ctx, C(HERO, { x: 270, y: 1400, s: 780, face: { eyes: 'smug', mouth: 'smirk', look: [.8, .2] }, arms: POSE.hips.arms }));
+    drawStick(ctx, C(DOST, { x: 790, y: 1400, s: 780, flip: -1, bob: Math.sin(S.t * 7) * .006, face: { eyes: 'happy', mouth: 'grin', look: [.4, .6] }, arms: { L: [.3, -.1], R: { ik: [.3, -.55] } } }));
+    tableBoard(ctx, posAfter(S.p.ply || 0)); thali(ctx, 790 - .3 * 780, 1400 - .58 * 780, 105);
+  },
+  cues: S => [['whoosh', S.t0, .2]],
+};

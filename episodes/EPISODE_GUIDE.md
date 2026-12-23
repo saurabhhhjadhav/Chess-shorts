@@ -84,6 +84,8 @@ Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says
 | `tangent_watchman` | 2 AM message on screen, then the watchman at the locked building | `msgAt`, `arriveAt`, `punchAt`, `numAt`, `msg` [2 lines], `num` |
 | `tangent_note` | wife asleep, he sneaks out; later an empty bed and a note | `outAt`, `emptyAt`, `noteAt`, `restAt`, `note` [[left, right] x2] |
 | `tangent_medical` | medical store, uncle behind the counter, his ex behind him | `exAt`, `sizeAt`, `card` [2 lines] |
+| `teen_plate` | wedding, the greedy friend with three plates and an empty envelope (can be the first shot = cover) | `title` [2 lines], `envAt` |
+| `table_hisaab` | hero and the greedy friend sit down at the board | `ply` |
 | `follow` | end card: hero points at you, FOLLOW button gets tapped | `button`, `sub`, `tapAt` |
 
 `fx` on any board scene: `scope` {sq, at} · `laser` {from, to, at} · `line` {from, to, at, color} · `arrow` {from, to, at, color} · `glow` {sq, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red} (stamps land on the title at the top).
@@ -99,3 +101,5 @@ Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin te
 - Vary how the big joke starts ("Ek banda…", "Raat ke do baje…"); use "yaad aaya" only sometimes. Jokes: a story with a twist, never repeated.
 - **Transitions:** automatic. Side swipe only from the board to stick figures, and when a side-line (`uci`) ends and the board jumps back to the game. Board to board stays still. Force one with `"tr": "whip"` or `"cut"`.
 - **Board look (locked by the channel owner):** flat classic pieces, solid black and white, thin dark border, no glow, no zoom on the board.
+
+- **Test style (ep 7, "half" style):** hook about a person, not chess, with stick figures on the first frame; the voice names only the moves that matter (about 6 squares) and tells one story from start to end; `"notation": [...]` (one entry per move) writes every move small above the board; short ending with the share line.

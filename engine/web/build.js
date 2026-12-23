@@ -20,6 +20,13 @@ function regretBeat(ctx, t, from) {
 }
 // the side swipe is only for going from the board to the stick figures; board to board stays still, except when a side-line ends and the position jumps back to the game
 const PLAIN = t => /^board_/.test(t) || t === 'bigword', swipe = (a, b) => PLAIN(a.type) && (!PLAIN(b.type) || (!!a.uci && !b.uci));
+// "notation": [...] in an episode (one entry per move) -> the move just played is written small between the title and the board
+function notationChip(ctx, S, type) {
+  if (!EP.notation || S.p.uci || stampDown(S) || !/^board_(seq|move)$/.test(type)) return;
+  const st = type === 'board_seq' ? SCENES.board_seq.steps(S) : [{ ply: S.p.ply, land: SCENES.board_move.times(S).land }];
+  const last = st.filter(q => S.t >= q.land).pop(), n = last ? last.ply : st[0].ply - 1;
+  if (EP.notation[n]) text(ctx, EP.notation[n], 540, 288, 46, '#fff', INK, 8, 'Poppins', 700);
+}
 const SHOTS = []; window.CUES = []; window.BUILD_ERRORS = [];
 (function build() {
   const list = [];
@@ -41,7 +48,7 @@ const SHOTS = []; window.CUES = []; window.BUILD_ERRORS = [];
       const w = wordTime(it.i, spec); if (w == null) { BUILD_ERRORS.push(`line ${it.i}: word "${spec}" not found`); return S.t0 + (dflt ?? .5) * S.d; } return w;
     };
     SHOTS.push({ start: it.start, end, tr: it.sc.tr || (n + 1 < list.length && swipe(it.sc, list[n + 1].sc) ? 'whip' : 'cut'), type: it.sc.type,
-      draw(ctx, lt, t) { S.lt = lt; S.t = t; window.NOW_T = t; BOARD_FLIP = it.sc.flip ?? (EP.pov === 'black'); def.draw(ctx, S); if (it.sc.regret) regretBeat(ctx, t, LINES[it.i].end); } });
+      draw(ctx, lt, t) { S.lt = lt; S.t = t; window.NOW_T = t; BOARD_FLIP = it.sc.flip ?? (EP.pov === 'black'); def.draw(ctx, S); notationChip(ctx, S, it.sc.type); if (it.sc.regret) regretBeat(ctx, t, LINES[it.i].end); } });
     try { (def.cues ? def.cues(S) : []).forEach(c => CUES.push(c)); } catch (e) { BUILD_ERRORS.push(`cues ${it.sc.type}: ${e.message}`); }
     if (n > 0 && SHOTS[n - 1].tr === 'whip') CUES.push(['whoosh', it.start - .2, .22]);
   });
