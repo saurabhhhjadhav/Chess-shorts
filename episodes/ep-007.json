@@ -275,8 +275,8 @@
       ]
     },
     {
-      "text": "Follow kar le, baaki chhe din bhi video aate hain.",
-      "tts": "फ़ॉलो कर ले, बाक़ी छह दिन भी वीडियो आते हैं।",
+      "text": "Par tera dost samajhdaar kahan hai? Ye video usko bhej de. Aur follow kar le, baaki chhe din bhi video aate hain.",
+      "tts": "पर तेरा दोस्त समझदार कहाँ है? ये वीडियो उसको भेज दे। और फ़ॉलो कर ले, बाक़ी छह दिन भी वीडियो आते हैं।",
       "scenes": [
         {
           "type": "follow",

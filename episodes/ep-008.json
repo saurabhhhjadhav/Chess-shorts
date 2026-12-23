@@ -277,8 +277,8 @@
       ]
     },
     {
-      "text": "Follow kar le, aur peeche dekhte rehna.",
-      "tts": "फ़ॉलो कर ले, और पीछे देखते रहना।",
+      "text": "Isliye ye video d4 wale dost ko bhej de... par haarne ke baad. Aur follow kar le, peeche dekhte rehna.",
+      "tts": "इसलिए ये वीडियो d4 वाले दोस्त को भेज दे... पर हारने के बाद। और फ़ॉलो कर ले, पीछे देखते रहना।",
       "scenes": [
         {
           "type": "follow",
