@@ -1,5 +1,5 @@
 {
- "next_ep": 6,
+ "next_ep": 7,
  "log": [
   {
    "ep": 1,
@@ -63,6 +63,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-23 03:01 UTC",
    "drive": "https://drive.google.com/file/d/1IIPWPiome9ZMUHDs6HlnA6T6TV8b91vB/view?usp=drivesdk"
+  },
+  {
+   "ep": 6,
+   "topic": "Stafford Gambit trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-23 11:56 UTC",
+   "drive": "https://drive.google.com/file/d/1kvAY5qQK2PH79sc4adYjDIyvwGxYjAm0/view?usp=drivesdk"
   }
  ]
 }
