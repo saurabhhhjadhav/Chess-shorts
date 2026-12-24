@@ -1,5 +1,5 @@
 {
- "next_ep": 8,
+ "next_ep": 9,
  "log": [
   {
    "ep": 1,
@@ -77,6 +77,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-24 03:01 UTC",
    "drive": "https://drive.google.com/file/d/1pcnY347EyPE55FuA4NP0RB7et1FCQKm8/view?usp=drivesdk"
+  },
+  {
+   "ep": 8,
+   "topic": "Englund Gambit trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-24 12:17 UTC",
+   "drive": "https://drive.google.com/file/d/1N-j0fAX4wbl9c5zo0aBgBdM2fSTSOpXk/view?usp=drivesdk"
   }
  ]
 }
