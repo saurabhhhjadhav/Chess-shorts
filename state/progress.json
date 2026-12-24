@@ -1,5 +1,5 @@
 {
- "next_ep": 7,
+ "next_ep": 8,
  "log": [
   {
    "ep": 1,
@@ -70,6 +70,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-23 11:56 UTC",
    "drive": "https://drive.google.com/file/d/1kvAY5qQK2PH79sc4adYjDIyvwGxYjAm0/view?usp=drivesdk"
+  },
+  {
+   "ep": 7,
+   "topic": "Elephant Trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-24 03:01 UTC",
+   "drive": "https://drive.google.com/file/d/1pcnY347EyPE55FuA4NP0RB7et1FCQKm8/view?usp=drivesdk"
   }
  ]
 }
