@@ -1,5 +1,5 @@
 {
- "next_ep": 9,
+ "next_ep": 10,
  "log": [
   {
    "ep": 1,
@@ -84,6 +84,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-24 12:17 UTC",
    "drive": "https://drive.google.com/file/d/1N-j0fAX4wbl9c5zo0aBgBdM2fSTSOpXk/view?usp=drivesdk"
+  },
+  {
+   "ep": 9,
+   "topic": "Noah's Ark Trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-25 11:53 UTC",
+   "drive": "https://drive.google.com/file/d/1SLGFV_fT7F_oIXgMFP8oOCgPhoofgur6/view?usp=drivesdk"
   }
  ]
 }
