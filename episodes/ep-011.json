@@ -1,0 +1,264 @@
+{
+  "id": 11,
+  "topic": "Caro-Kann smothered mate in 6",
+  "speed": 1.1,
+  "post": {
+    "title": "हर जगह पूरी फैमिली? आज वही फंसाएगी 👨‍👩‍👧‍👦 6 चाल में Checkmate",
+    "description": "Us family wale dost ke liye: Caro-Kann mein chhe chaal ka checkmate (1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6?? 6.Nd6#). Samajhdaar dost 5...e6 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "caro kann",
+      "smothered mate",
+      "checkmate in 6",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "c7c6",
+    "d2d4",
+    "d7d5",
+    "b1c3",
+    "d5e4",
+    "c3e4",
+    "b8d7",
+    "d1e2",
+    "g8f6",
+    "e4d6"
+  ],
+  "notation": [
+    "1. e4",
+    "1... c6",
+    "2. d4",
+    "2... d5",
+    "3. Nc3",
+    "3... dxe4",
+    "4. Nxe4",
+    "4... Nd7",
+    "5. Qe2",
+    "5... Ngf6",
+    "6. Nd6#"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost har jagah poori family le ke aata hai... aaj wahi family uska raasta rokegi.",
+      "tts": "जो दोस्त हर जगह पूरी फैमिली ले के आता है... आज वही फैमिली उसका रास्ता रोकेगी।",
+      "scenes": [
+        {
+          "type": "hook_family",
+          "title": [
+            "POORI FAMILY",
+            "SAATH"
+          ]
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Tu beech mein pyaade rakh. Wo Caro-Kann khelta hai. Bolta hai, sabse safe opening.",
+      "tts": "तू बीच में प्यादे रख। वो कारो-कान खेलता है। बोलता है, सबसे सेफ ओपनिंग।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            3
+          ],
+          "at": [
+            0.08,
+            0.2,
+            0.3,
+            0.45
+          ],
+          "title": "CARO-KANN"
+        }
+      ]
+    },
+    {
+      "text": "Tera ghoda nikla, pyaade kate, aur ghoda e4 pe baith gaya.",
+      "tts": "तेरा घोड़ा निकला, प्यादे कटे, और घोड़ा e4 पे बैठ गया।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            4,
+            6
+          ],
+          "at": [
+            "ghoda",
+            "kate",
+            "e4"
+          ],
+          "title": "BEST SEAT"
+        }
+      ]
+    },
+    {
+      "text": "Usne apna ghoda raja ke saamne rakh diya. Ek taraf rani, ek taraf oont. Poori family saath.",
+      "tts": "उसने अपना घोड़ा राजा के सामने रख दिया। एक तरफ़ रानी, एक तरफ़ ऊँट। पूरी फैमिली साथ।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 7,
+          "land": "ghoda",
+          "title": "FULL FAMILY",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d8",
+              "at": "rani"
+            },
+            {
+              "kind": "glow",
+              "sq": "f8",
+              "at": "oont"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab tu rani e2 pe rakh. Dekhne mein bilkul beginner jaisi chaal. Yahi jaal hai.",
+      "tts": "अब तू रानी e2 पे रख। देखने में बिल्कुल बिगिनर जैसी चाल। यही जाल है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 8,
+          "land": "e2",
+          "title": "LOOKS LIKE A BEGINNER",
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "JAAL",
+              "at": "jaal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo doosra ghoda bhi nikaalta hai. Ab raja ke paas hilne ki bhi jagah nahi.",
+      "tts": "वो दूसरा घोड़ा भी निकालता है। अब राजा के पास हिलने की भी जगह नहीं।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 9,
+          "land": "ghoda",
+          "title": "NO SPACE LEFT",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "e8",
+              "at": "raja"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Honeymoon pe bhai ne do ghante room sajaya. Candle, phool, dheemi light. Darwaza khula... poori family. \"Surprise! Humne bhi booking kar li.\" Mummy boli, \"Beech mein main soungi.\"",
+      "tts": "हनीमून पे भाई ने दो घंटे रूम सजाया। कैंडल, फूल, धीमी लाइट। दरवाज़ा खुला... पूरी फैमिली। \"सरप्राइज़! हमने भी बुकिंग कर ली।\" मम्मी बोली, <girl>\"बीच में मैं सोऊँगी।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_honeymoon",
+          "openAt": "poori",
+          "mummyAt": "mummy",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Raja ka bhi yahi haal hai. Tera ghoda d6 pe. Checkmate.",
+      "tts": "राजा का भी यही हाल है। तेरा घोड़ा d6 पे। चेकमेट।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 10,
+          "land": "d6",
+          "title": "FAMILY SURPRISE",
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e8",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Pyaada ghode ko kha sakta tha. Par teri rani ne usko pakad ke rakha hai.",
+      "tts": "प्यादा घोड़े को खा सकता था। पर तेरी रानी ने उसको पकड़ के रखा है।",
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 11,
+          "title": "WHY NOT?",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "e7",
+              "at": "kha"
+            },
+            {
+              "kind": "arrow",
+              "from": "e2",
+              "to": "e8",
+              "at": "rani"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Chaaron taraf apne hi log, aur bhaagne ki jagah zero. Isko kehte hain Smothered Mate.",
+      "tts": "चारों तरफ़ अपने ही लोग, और भागने की जगह ज़ीरो। इसको कहते हैं स्मदर्ड मेट।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "6 CHAAL",
+          "sub": "Smothered Mate"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost pehle pyaada e6 khelta. Par isko toh sabko saath laana tha.",
+      "tts": "समझदार दोस्त पहले प्यादा e6 खेलता। पर इसको तो सबको साथ लाना था।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 9,
+          "uci": "e7e6",
+          "land": "e6",
+          "title": "THE SMART REPLY"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us family wale dost ko bhej de. Aur follow kar le, par akele aana.",
+      "tts": "ये वीडियो उस फैमिली वाले दोस्त को भेज दे। और फ़ॉलो कर ले, पर अकेले आना।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Par akele aana",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "id": 12,
+  "topic": "Fried Liver Attack",
+  "speed": 1.1,
+  "post": {
+    "title": "\"बस 5 मिनट में आया\" 😴 आज राजा को घर से निकालते हैं",
+    "description": "Us 'paanch minute' wale dost ke liye: Fried Liver Attack (1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5? 6.Nxf7 Kxf7 7.Qf3+ Ke6). Samajhdaar dost 5...Na5 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "fried liver attack",
+      "italian game",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4",
+    "g8f6",
+    "f3g5",
+    "d7d5",
+    "e4d5",
+    "f6d5",
+    "g5f7",
+    "e8f7",
+    "d1f3",
+    "f7e6"
+  ],
+  "notation": [
+    "1. e4",
+    "1... e5",
+    "2. Nf3",
+    "2... Nc6",
+    "3. Bc4",
+    "3... Nf6",
+    "4. Ng5",
+    "4... d5",
+    "5. exd5",
+    "5... Nxd5",
+    "6. Nxf7",
+    "6... Kxf7",
+    "7. Qf3+",
+    "7... Ke6"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost bolta hai \"bas paanch minute mein nikal raha hoon\"... aaj uske raja ko ghar se nikaalte hain.",
+      "tts": "जो दोस्त बोलता है \"बस पाँच मिनट में निकल रहा हूँ\"... आज उसके राजा को घर से निकालते हैं।",
+      "scenes": [
+        {
+          "type": "hook_5min",
+          "title": [
+            "BAS 5 MINUTE"
+          ]
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Ghode nikle, aur tera oont bahar. Uski nazar seedhi f7 pe, raja ke darwaze pe.",
+      "tts": "घोड़े निकले, और तेरा ऊँट बाहर। उसकी नज़र सीधी f7 पे, राजा के दरवाज़े पे।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            4
+          ],
+          "at": [
+            0.05,
+            0.13,
+            0.21,
+            0.29,
+            "bahar"
+          ],
+          "title": "KNOCK KNOCK",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c4",
+              "to": "f7",
+              "at": "f7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo ghoda nikaalta hai. Tu apna ghoda g5 pe kooda de. Ab do log darwaze pe khade hain.",
+      "tts": "वो घोड़ा निकालता है। तू अपना घोड़ा g5 पे कूदा दे। अब दो लोग दरवाज़े पे खड़े हैं।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            5,
+            6
+          ],
+          "at": [
+            "ghoda",
+            "g5"
+          ],
+          "title": "TWO AT THE DOOR",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c4",
+              "to": "f7",
+              "at": "do"
+            },
+            {
+              "kind": "arrow",
+              "from": "g5",
+              "to": "f7",
+              "at": "do"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo pyaade se rokta hai. Tune khaya, usne ghode se wapas khaya. Usko laga, kaam khatam.",
+      "tts": "वो प्यादे से रोकता है। तूने खाया, उसने घोड़े से वापस खाया। उसको लगा, काम ख़तम।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            7,
+            9
+          ],
+          "at": [
+            "pyaade",
+            "khaya",
+            "wapas"
+          ],
+          "title": "HE FEELS SAFE"
+        }
+      ]
+    },
+    {
+      "text": "Bhai ne neend mein kisi aur ka naam le liya. Biwi ne ghar se nikaal diya. Bahar padosi bhi khada tha. Bola, \"Maine bhi naam le liya tha... teri biwi ka.\"",
+      "tts": "भाई ने नींद में किसी और का नाम ले लिया। बीवी ने घर से निकाल दिया। बाहर पड़ोसी भी खड़ा था। बोला, <dost>\"मैंने भी नाम ले लिया था... तेरी बीवी का।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_padosi",
+          "outAt": "nikaal",
+          "manAt": "padosi",
+          "endAt": "teri",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Do log ghar se bahar. Ab teesra nikaalte hain, uska raja. Ghoda f7 pe maar. Haan, ghoda de de.",
+      "tts": "दो लोग घर से बाहर। अब तीसरा निकालते हैं, उसका राजा। घोड़ा f7 पे मार। हाँ, घोड़ा दे दे।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 10,
+          "land": "f7",
+          "title": "YES, GIVE IT"
+        }
+      ]
+    },
+    {
+      "text": "Raja ko khud kha ke bahar aana pada.",
+      "tts": "राजा को ख़ुद खा के बाहर आना पड़ा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 11,
+          "land": "kha",
+          "title": "OUT OF THE HOUSE"
+        }
+      ]
+    },
+    {
+      "text": "Ab rani f3 pe, check. Raja aur ghoda, dono pe nazar.",
+      "tts": "अब रानी f3 पे, चेक। राजा और घोड़ा, दोनों पे नज़र।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 12,
+          "land": "f3",
+          "title": "DOUBLE TROUBLE",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "f3",
+              "to": "f7",
+              "at": "raja"
+            },
+            {
+              "kind": "arrow",
+              "from": "f3",
+              "to": "d5",
+              "at": "ghoda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ghoda bachana hai, toh raja ko beech maidan mein jaana padega. Ab toh cab bhi nahi milegi.",
+      "tts": "घोड़ा बचाना है, तो राजा को बीच मैदान में जाना पड़ेगा। अब तो कैब भी नहीं मिलेगी।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 13,
+          "land": "beech",
+          "title": "NO CAB AVAILABLE",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "e6",
+              "at": "maidan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ek ghoda diya, aur poora hamla tera. Isko kehte hain Fried Liver Attack.",
+      "tts": "एक घोड़ा दिया, और पूरा हमला तेरा। इसको कहते हैं फ्राइड लिवर अटैक।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "GHAR SE BAHAR",
+          "sub": "Fried Liver Attack"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost ghoda a5 pe le jaata, tere oont pe hamla. Par isko toh der ho rahi thi.",
+      "tts": "समझदार दोस्त घोड़ा a5 पे ले जाता, तेरे ऊँट पे हमला। पर इसको तो देर हो रही थी।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 9,
+          "uci": "c6a5",
+          "land": "a5",
+          "title": "THE SMART REPLY",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "a5",
+              "to": "c4",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us paanch minute wale dost ko bhej de. Aur follow kar le, hum time pe aate hain.",
+      "tts": "ये वीडियो उस पाँच मिनट वाले दोस्त को भेज दे। और फ़ॉलो कर ले, हम टाइम पे आते हैं।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Hum time pe aate hain",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

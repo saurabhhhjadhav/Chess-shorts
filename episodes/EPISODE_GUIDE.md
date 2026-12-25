@@ -88,6 +88,12 @@ Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says
 | `table_hisaab` | hero and the greedy friend sit down at the board | `ply`, `plate` (false = no plate) |
 | `gaadi_reverse` | the friend reverses towards a wall without looking (can be the cover) | `title` [2 lines] |
 | `gaadi_crash` | ...and hits it | `hitAt`, `label` |
+| `hook_mehmaan` / `hook_order` / `hook_family` / `hook_5min` / `hook_link` | covers in scenes3.js: friend with a suitcase / big photo, tiny burger / whole family / "nikal gaya" from bed / lottery link | `title` [lines]; `hook_link`: `tapAt` |
+| `tangent_almaari` | hiding in a wardrobe that is taken | `papaAt`, `hideAt`, `manAt`, `dayAt`, `bedAt` |
+| `tangent_parlour` | Pappu pehelwan | `dimAt`, `enterAt` |
+| `tangent_honeymoon` | the family in the honeymoon room | `openAt`, `mummyAt` |
+| `tangent_padosi` | thrown out at night with the neighbour | `outAt`, `manAt`, `endAt` |
+| `tangent_yoga` | husband on the yoga mat | `inAt`, `endAt` |
 | `follow` | end card: hero points at you, FOLLOW button gets tapped | `button`, `sub`, `tapAt` |
 
 `fx` on any board scene: `scope` {sq, at} · `laser` {from, to, at} · `line` {from, to, at, color} · `arrow` {from, to, at, color} · `glow` {sq, at} · `mate` {king, at} · `stamp` {text, at, color: gold|red} (stamps land on the title at the top).

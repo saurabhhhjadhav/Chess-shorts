@@ -1,0 +1,323 @@
+{
+  "id": 9,
+  "topic": "Noah's Ark Trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "बिना बुलाए घर में घुसा? अब बाहर से ताला 🔒 Noah's Ark Trap",
+    "description": "Us bina bulaye dost ke liye: Noah's Ark Trap (1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6 5.d4 b5 6.Bb3 Nxd4 7.Nxd4 exd4 8.Qxd4?? c5 9.Qd5 Be6 10.Qc6+ Bd7 11.Qd5 c4). Uska oont lock. Samajhdaar dost 8.Bd5 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "noahs ark trap",
+      "ruy lopez",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1b5",
+    "a7a6",
+    "b5a4",
+    "d7d6",
+    "d2d4",
+    "b7b5",
+    "a4b3",
+    "c6d4",
+    "f3d4",
+    "e5d4",
+    "d1d4",
+    "c7c5",
+    "d4d5",
+    "c8e6",
+    "d5c6",
+    "e6d7",
+    "c6d5",
+    "c5c4"
+  ],
+  "notation": [
+    "1. e4",
+    "1... e5",
+    "2. Nf3",
+    "2... Nc6",
+    "3. Bb5",
+    "3... a6",
+    "4. Ba4",
+    "4... d6",
+    "5. d4",
+    "5... b5",
+    "6. Bb3",
+    "6... Nxd4",
+    "7. Nxd4",
+    "7... exd4",
+    "8. Qxd4",
+    "8... c5",
+    "9. Qd5",
+    "9... Be6",
+    "10. Qc6+",
+    "10... Bd7",
+    "11. Qd5",
+    "11... c4"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost bina bulaye ghar mein ghus jaata hai... aaj uspe bahar se taala lagega.",
+      "tts": "जो दोस्त बिना बुलाए घर में घुस जाता है... आज उसपे बाहर से ताला लगेगा।",
+      "scenes": [
+        {
+          "type": "hook_mehmaan",
+          "title": [
+            "BINA BULAYE",
+            "MEHMAAN"
+          ]
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Uska oont seedha tere ghar mein ghusa, tere ghode ko ghoorne. Isko kehte hain Ruy Lopez.",
+      "tts": "उसका ऊँट सीधा तेरे घर में घुसा, तेरे घोड़े को घूरने। इसको कहते हैं रुई लोपेज़।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            4
+          ],
+          "at": [
+            0.08,
+            0.17,
+            0.27,
+            0.37,
+            "ghusa"
+          ],
+          "title": "RUY LOPEZ"
+        }
+      ]
+    },
+    {
+      "text": "Tu chhota pyaada badha. Oont ek kadam peeche hata, par ghar se nikla nahi.",
+      "tts": "तू छोटा प्यादा बढ़ा। ऊँट एक कदम पीछे हटा, पर घर से निकला नहीं।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            5,
+            6
+          ],
+          "at": [
+            "badha",
+            "hata"
+          ],
+          "title": "STILL INSIDE"
+        }
+      ]
+    },
+    {
+      "text": "Tu aaram se khel. Wo beech ka pyaada badha ke hero ban raha hai.",
+      "tts": "तू आराम से खेल। वो बीच का प्यादा बढ़ा के हीरो बन रहा है।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            7,
+            8
+          ],
+          "at": [
+            "aaram",
+            "badha"
+          ],
+          "title": "HE FEELS LIKE A HERO"
+        }
+      ]
+    },
+    {
+      "text": "Ab pyaada b5 pe. Oont aur peeche gaya, seedha kone mein.",
+      "tts": "अब प्यादा b5 पे। ऊँट और पीछे गया, सीधा कोने में।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            9,
+            10
+          ],
+          "at": [
+            "b5",
+            "peeche"
+          ],
+          "title": "INTO THE CORNER",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "b3",
+              "at": "kone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Beech mein ghode kate, aur uski rani pyaada kha ke maidan mein aa gayi.",
+      "tts": "बीच में घोड़े कटे, और उसकी रानी प्यादा खा के मैदान में आ गई।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            11,
+            14
+          ],
+          "at": [
+            0.12,
+            0.22,
+            0.34,
+            "kha"
+          ],
+          "title": "FREE PAWN?"
+        }
+      ]
+    },
+    {
+      "text": "Ladka girlfriend ke ghar tha, papa aa gaye. Bhaag ke almaari mein chhupa. Andar ek banda pehle se tha. Bola, \"Side ho ja, main Tuesday wala hoon. Thursday wala palang ke neeche hai.\"",
+      "tts": "लड़का गर्लफ्रेंड के घर था, पापा आ गए। भाग के अलमारी में छुपा। अंदर एक बंदा पहले से था। बोला, <watchman>\"साइड हो जा, मैं ट्यूसडे वाला हूँ। थर्सडे वाला पलंग के नीचे है।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_almaari",
+          "papaAt": "papa",
+          "hideAt": "chhupa",
+          "manAt": "andar",
+          "dayAt": "tuesday",
+          "bedAt": "thursday",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Ab uska oont bhi usi almaari mein hai. Tu c5 khel, rani pe hamla.",
+      "tts": "अब उसका ऊँट भी उसी अलमारी में है। तू c5 खेल, रानी पे हमला।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 15,
+          "land": "c5",
+          "title": "ALMAARI OPEN",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c5",
+              "to": "d4",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani wahan se do jagah dhamki deti hai. Tera oont beech mein aa gaya.",
+      "tts": "रानी वहाँ से दो जगह धमकी देती है। तेरा ऊँट बीच में आ गया।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            16,
+            17
+          ],
+          "at": [
+            "wahan",
+            "oont"
+          ],
+          "title": "STAY CALM"
+        }
+      ]
+    },
+    {
+      "text": "Wo check deti hai, tu phir oont rakh de. Rani wapas.",
+      "tts": "वो चेक देती है, तू फिर ऊँट रख दे। रानी वापस।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            18,
+            20
+          ],
+          "at": [
+            "check",
+            "oont",
+            "wapas"
+          ],
+          "title": "SHE IS LOST"
+        }
+      ]
+    },
+    {
+      "text": "Ab pyaada c4 pe. Taala lag gaya. Oont ke paas nikalne ka raasta hi nahi.",
+      "tts": "अब प्यादा c4 पे। ताला लग गया। ऊँट के पास निकलने का रास्ता ही नहीं।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 21,
+          "land": "c4",
+          "title": "LOCK HIM IN",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "b3",
+              "at": "oont"
+            },
+            {
+              "kind": "stamp",
+              "text": "TAALA LAG GAYA",
+              "at": "taala"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Teen pyaade, aur poora oont gaya. Isko kehte hain Noah's Ark Trap.",
+      "tts": "तीन प्यादे, और पूरा ऊँट गया। इसको कहते हैं नोआज़ आर्क ट्रैप।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "OONT GAYA",
+          "sub": "Noah's Ark Trap"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost pyaada nahi khaata, pehle oont d5 pe nikaalta. Par isko toh ghar pasand aa gaya tha.",
+      "tts": "समझदार दोस्त प्यादा नहीं खाता, पहले ऊँट d5 पे निकालता। पर इसको तो घर पसंद आ गया था।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 14,
+          "uci": "b3d5",
+          "land": "d5",
+          "title": "THE SMART REPLY"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us bina bulaye dost ko bhej de. Aur follow kar le, main Tuesday ko bhi aata hoon.",
+      "tts": "ये वीडियो उस बिना बुलाए दोस्त को भेज दे। और फ़ॉलो कर ले, मैं ट्यूसडे को भी आता हूँ।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Main Tuesday ko bhi aata hoon",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

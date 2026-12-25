@@ -22,31 +22,31 @@ Moves were checked with python-chess and Stockfish.
 - **Back to the board:** Peeche dekhna zaroori hai. Safed raja ne nahi dekha.
 - **Moves:** 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3 Bb4 7.Qd2 Bxc3 8.Qxc3 Qc1#
 
-## Dec 25, 6 PM: Noah's Ark Trap (black) (idea 8)
+## Dec 25, 6 PM: Noah's Ark Trap (black) (idea 8, BUILT as ep 9, new hook)
 - **Hook:** Teen pyaadon se dost ka oont lock kar de. Itna pakka toh uski ex ne bhi block nahi kiya tha.
 - **Joke:** Ladka girlfriend ke ghar tha, papa aa gaye. Bhaag ke almaari mein chhupa. Andar ek banda pehle se tha. Bola, "Side ho ja, main Tuesday wala hoon. Thursday wala palang ke neeche hai."
 - **Back to the board:** Ab uska oont bhi usi almaari mein ghusne wala hai.
 - **Moves:** 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6 5.d4 b5 6.Bb3 Nxd4 7.Nxd4 exd4 8.Qxd4 c5 9.Qd5 Be6 10.Qc6+ Bd7 11.Qd5 c4
 
-## Dec 26, 6 PM: Lasker Trap, Albin (black) (idea 11)
+## Dec 26, 6 PM: Lasker Trap, Albin (black) (idea 11, BUILT as ep 10, new hook)
 - **Hook:** Pyaade ko rani banana basic hai. Tu ghoda bana, aur dost ka dimaag buffering pe daal de.
 - **Joke:** Bhai ne parlour mein aankh maar ke "special massage" maanga. Double paisa diya. Light dheemi hui, darwaza khula... andar aaya Pappu pehelwan. Bola, "Ulta let ja."
 - **Back to the board:** Maanga kya tha, aaya kya. Ab dekh, pyaada rani nahi... ghoda banega.
 - **Moves:** 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e3 Bb4+ 5.Bd2 dxe3 6.Bxb4 exf2+ 7.Ke2 fxg1=N+
 
-## Dec 27, 6 PM: Caro-Kann smothered mate in 6 (white) (idea 10)
+## Dec 27, 6 PM: Caro-Kann smothered mate in 6 (white) (idea 10, BUILT as ep 11, new hook)
 - **Hook:** Chhe chaal mein checkmate. Itni jaldi toh uski crush ka "hmm" bhi nahi aata.
 - **Joke:** Honeymoon pe bhai ne do ghante room sajaya. Candle, phool, dheemi light. Darwaza khula... poori family. "Surprise! Humne bhi booking kar li." Mummy boli, "Beech mein main soungi."
 - **Back to the board:** (2 seconds of silence) ...Raja ka bhi yahi haal hai.
 - **Moves:** 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6 6.Nd6#
 
-## Dec 28, 6 PM: Fried Liver Attack (white) (idea 14)
+## Dec 28, 6 PM: Fried Liver Attack (white) (idea 14, BUILT as ep 12, new hook)
 - **Hook:** Dost ke raja ko itna bahar ghuma ki wo khud bole, "Bhai, touch grass ho gaya. Ab ghar jaane de."
 - **Joke:** Bhai ne neend mein kisi aur ka naam le liya. Biwi ne ghar se nikaal diya. Bahar padosi bhi khada tha. Bola, "Maine bhi naam le liya tha... teri biwi ka."
 - **Back to the board:** Do log ghar se bahar. Ab teesra nikaalte hain... uska raja.
 - **Moves:** 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+
 
-## Dec 29, 6 PM: Fishing Pole Trap (black) (idea 9)
+## Dec 29, 6 PM: Fishing Pole Trap (black) (idea 9, BUILT as ep 13, new hook)
 - **Hook:** Dost castle karke bolega, "Main safe hoon." Bhai, tujhe toh apni situationship bhi safe lagti thi.
 - **Joke:** Gym wali ladki boli, "Ghar aake thoda stretch kara doge?" Bhai body spray maar ke pahuncha. Andar uska pati yoga mat pe leta tha. Boli, "Inki kamar pakad lo."
 - **Back to the board:** Khair... chaara jitna sundar, kaanta utna bada.

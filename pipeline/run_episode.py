@@ -74,6 +74,7 @@ def spoken(text):
         m = re.match(r'^([^\w]*)(.*?)([^\w\u093c-\u094d\u0900-\u0903]*)$', tok, re.S); pre, core, post = m.groups()
         if re.fullmatch(r'[a-hA-H][1-8]', core): core = _LET[core[0].lower()] + ' ' + _NUM[core[1]]
         else: core = SAY.get(core.lower(), core)
+        if not core.startswith('फ\u093cॉलो'): core = core.replace('फ\u093c', 'फ')   # the voice misreads फ़ (फ़्री, फ़ुल -> "fal"); फ़ॉलो is fine
         new = pre + core + post; out.append(new); counts.append(len(new.split()))
     return ' '.join(out), counts
 

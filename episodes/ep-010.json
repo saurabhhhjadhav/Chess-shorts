@@ -1,0 +1,291 @@
+{
+  "id": 10,
+  "topic": "Lasker Trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "ऑर्डर कुछ, आया कुछ 🍔 Lasker Trap",
+    "description": "Online order wale dost ke liye: Lasker Trap (1.d4 d5 2.c4 e5 3.dxe5 d4 4.e3? Bb4+ 5.Bd2 dxe3 6.Bxb4?? exf2+ 7.Ke2 fxg1=N+! 8.Rxg1 Bg4+). Samajhdaar dost 4.Nf3 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "lasker trap",
+      "albin counter gambit",
+      "queens gambit",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "d2d4",
+    "d7d5",
+    "c2c4",
+    "e7e5",
+    "d4e5",
+    "d5d4",
+    "e2e3",
+    "f8b4",
+    "c1d2",
+    "d4e3",
+    "d2b4",
+    "e3f2",
+    "e1e2",
+    "f2g1n"
+  ],
+  "notation": [
+    "1. d4",
+    "1... d5",
+    "2. c4",
+    "2... e5",
+    "3. dxe5",
+    "3... d4",
+    "4. e3",
+    "4... Bb4+",
+    "5. Bd2",
+    "5... dxe3",
+    "6. Bxb4",
+    "6... exf2+",
+    "7. Ke2",
+    "7... fxg1=N+"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost photo dekh ke order karta hai... aaj usko kuch aur hi milega.",
+      "tts": "जो दोस्त फोटो देख के ऑर्डर करता है... आज उसको कुछ और ही मिलेगा।",
+      "scenes": [
+        {
+          "type": "hook_order",
+          "title": [
+            "ORDER KUCH",
+            "AAYA KUCH"
+          ]
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Wo Queen's Gambit khelta hai. Tu e5 pe pyaada free mein de de. Usne turant order kar diya.",
+      "tts": "वो क्वीन्स गैम्बिट खेलता है। तू e5 पे प्यादा फ्री में दे दे। उसने तुरंत ऑर्डर कर दिया।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            4
+          ],
+          "at": [
+            0.08,
+            0.16,
+            0.24,
+            "e5",
+            "order"
+          ],
+          "title": "QUEEN'S GAMBIT"
+        }
+      ]
+    },
+    {
+      "text": "Tera doosra pyaada ek kadam aage aaya. Isko yaad rakhna, yahi surprise hai.",
+      "tts": "तेरा दूसरा प्यादा एक कदम आगे आया। इसको याद रखना, यही सरप्राइज़ है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 5,
+          "land": "aage",
+          "title": "THE SURPRISE",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d4",
+              "at": "surprise"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo usko hataane aata hai. Tera oont b4 pe, check. Wo apne oont se rokta hai.",
+      "tts": "वो उसको हटाने आता है। तेरा ऊँट b4 पे, चेक। वो अपने ऊँट से रोकता है।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            6,
+            8
+          ],
+          "at": [
+            "hataane",
+            "b4",
+            "rokta"
+          ],
+          "title": "CHECK!"
+        }
+      ]
+    },
+    {
+      "text": "Tera pyaada ek aur kha gaya. Aur dost tera oont kha ke party de raha hai.",
+      "tts": "तेरा प्यादा एक और खा गया। और दोस्त तेरा ऊँट खा के पार्टी दे रहा है।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            9,
+            10
+          ],
+          "at": [
+            "kha",
+            "oont"
+          ],
+          "title": "PARTY TIME"
+        }
+      ]
+    },
+    {
+      "text": "Bhai ne parlour mein aankh maar ke \"special massage\" maanga. Double paisa diya. Light dheemi hui, darwaza khula... andar aaya Pappu pehelwan. Bola, \"Ulta let ja.\"",
+      "tts": "भाई ने पार्लर में आँख मार के \"स्पेशल मसाज\" माँगा। डबल पैसा दिया। लाइट धीमी हुई, दरवाज़ा खुला... अंदर आया पप्पू पहलवान। बोला, <watchman>\"उल्टा लेट जा।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_parlour",
+          "dimAt": "dheemi",
+          "enterAt": "andar",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Maanga kya tha, aaya kya. Ab tera wahi pyaada f2 pe, check.",
+      "tts": "माँगा क्या था, आया क्या। अब तेरा वही प्यादा f2 पे, चेक।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 11,
+          "land": "f2",
+          "title": "DELIVERY AA GAYI"
+        }
+      ]
+    },
+    {
+      "text": "Raja usko kha nahi sakta, warna rani gayi. Toh wo aage bhaagta hai.",
+      "tts": "राजा उसको खा नहीं सकता, वरना रानी गई। तो वो आगे भागता है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 12,
+          "land": "aage",
+          "title": "RUN"
+        }
+      ]
+    },
+    {
+      "text": "Tera pyaada aakhri line pe. Sabko lagta hai rani banegi. Nahi. Ghoda banega. Check.",
+      "tts": "तेरा प्यादा आख़री लाइन पे। सबको लगता है रानी बनेगी। नहीं। घोड़ा बनेगा। चेक।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 13,
+          "land": "ghoda",
+          "title": "NOT A QUEEN",
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "GHODA!",
+              "at": "banega"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani banti, toh wo pehle teri rani kha jaata. Ghode ne check diya, toh uske paas time hi nahi.",
+      "tts": "रानी बनती, तो वो पहले तेरी रानी खा जाता। घोड़े ने चेक दिया, तो उसके पास टाइम ही नहीं।",
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 14,
+          "title": "WHY A KNIGHT?",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d1",
+              "to": "d8",
+              "at": "kha"
+            },
+            {
+              "kind": "arrow",
+              "from": "g1",
+              "to": "e2",
+              "at": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Haathi se ghoda khaaye, toh tera oont g4 pe, check. Raja hata, rani gayi.",
+      "tts": "हाथी से घोड़ा खाए, तो तेरा ऊँट g4 पे, चेक। राजा हटा, रानी गई।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 14,
+          "uci": "c8g4",
+          "land": "g4",
+          "title": "IF HE TAKES IT",
+          "pre": [
+            "h1g1"
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "g4",
+              "to": "d1",
+              "at": "hata"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Pyaada order kiya tha, ghoda aaya. Isko kehte hain Lasker Trap.",
+      "tts": "प्यादा ऑर्डर किया था, घोड़ा आया। इसको कहते हैं लास्कर ट्रैप।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "GHODA AAYA",
+          "sub": "Lasker Trap"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost pehle ghoda f3 pe nikaalta. Par isne toh review bhi nahi padha.",
+      "tts": "समझदार दोस्त पहले घोड़ा f3 पे निकालता। पर इसने तो रिव्यू भी नहीं पढ़ा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 6,
+          "uci": "g1f3",
+          "land": "f3",
+          "title": "THE SMART REPLY"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us online order wale dost ko bhej de. Aur follow kar le, yahan jo dikhta hai wahi milta hai.",
+      "tts": "ये वीडियो उस ऑनलाइन ऑर्डर वाले दोस्त को भेज दे। और फ़ॉलो कर ले, यहाँ जो दिखता है वही मिलता है।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Jo dikhta hai wahi milta hai",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

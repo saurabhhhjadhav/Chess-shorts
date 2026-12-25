@@ -1,0 +1,302 @@
+{
+  "id": 13,
+  "topic": "Fishing Pole Trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "हर अंजान लिंक पे क्लिक? आज राजा फँसेगा 🎣 Fishing Pole Trap",
+    "description": "Us link wale dost ke liye: Fishing Pole Trap (1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Ng4 5.h3 h5 6.hxg4?? hxg4 7.Ne1 Qh4 8.f3 g3 9.d4 Qh1#). Samajhdaar dost 6.d3 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "fishing pole trap",
+      "ruy lopez",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1b5",
+    "g8f6",
+    "e1g1",
+    "f6g4",
+    "h2h3",
+    "h7h5",
+    "h3g4",
+    "h5g4",
+    "f3e1",
+    "d8h4",
+    "f2f3",
+    "g4g3",
+    "d2d4",
+    "h4h1"
+  ],
+  "notation": [
+    "1. e4",
+    "1... e5",
+    "2. Nf3",
+    "2... Nc6",
+    "3. Bb5",
+    "3... Nf6",
+    "4. O-O",
+    "4... Ng4",
+    "5. h3",
+    "5... h5",
+    "6. hxg4",
+    "6... hxg4",
+    "7. Ne1",
+    "7... Qh4",
+    "8. f3",
+    "8... g3",
+    "9. d4",
+    "9... Qh1#"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost har anjaan link pe click karta hai... aaj uska raja phasega.",
+      "tts": "जो दोस्त हर अंजान लिंक पे क्लिक करता है... आज उसका राजा फँसेगा।",
+      "scenes": [
+        {
+          "type": "hook_link",
+          "title": [
+            "LINK",
+            "MAT KHOL"
+          ],
+          "tapAt": "click"
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Ghode nikle, uska oont nikla. Phir wo castle karke bola, main toh safe hoon.",
+      "tts": "घोड़े निकले, उसका ऊँट निकला। फिर वो कैसल करके बोला, मैं तो सेफ हूँ।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            6
+          ],
+          "at": [
+            0.05,
+            0.12,
+            0.19,
+            0.26,
+            "oont",
+            0.42,
+            "castle"
+          ],
+          "title": "HE FEELS SAFE"
+        }
+      ]
+    },
+    {
+      "text": "Tu ghoda g4 pe chhod de. Akela, bilkul anjaan link jaisa.",
+      "tts": "तू घोड़ा g4 पे छोड़ दे। अकेला, बिल्कुल अंजान लिंक जैसा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 7,
+          "land": "g4",
+          "title": "THE LINK",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "g4",
+              "at": "link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo pyaade se ghoda bhagaata hai. Tu bhaag mat. Pyaada h5 pe rakh.",
+      "tts": "वो प्यादे से घोड़ा भगाता है। तू भाग मत। प्यादा h5 पे रख।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            8,
+            9
+          ],
+          "at": [
+            "pyaade",
+            "h5"
+          ],
+          "title": "DON'T RUN"
+        }
+      ]
+    },
+    {
+      "text": "Ab ghoda free dikh raha hai. Aur usne click kar diya.",
+      "tts": "अब घोड़ा फ्री दिख रहा है। और उसने क्लिक कर दिया।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 10,
+          "land": "click",
+          "title": "FREE KNIGHT?",
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "CLICK!",
+              "at": "diya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Gym wali ladki boli, \"Ghar aake thoda stretch kara doge?\" Bhai body spray maar ke pahuncha. Andar uska pati yoga mat pe leta tha. Boli, \"Inki kamar pakad lo.\"",
+      "tts": "जिम वाली लड़की बोली, <girl>\"घर आके थोड़ा स्ट्रेच करा दोगे?\"</> भाई बॉडी स्प्रे मार के पहुँचा। अंदर उसका पति योगा मैट पे लेटा था। बोली, <girl>\"इनकी कमर पकड़ लो।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_yoga",
+          "inAt": "andar",
+          "endAt": "kamar",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Chaara jitna sundar, kaanta utna bada. Tu pyaade se wapas maar. Haathi ka raasta khul gaya.",
+      "tts": "चारा जितना सुंदर, काँटा उतना बड़ा। तू प्यादे से वापस मार। हाथी का रास्ता खुल गया।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 11,
+          "land": "wapas",
+          "title": "THE HOOK",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "h8",
+              "to": "h1",
+              "at": "raasta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Uska ghoda bhaaga. Teri rani h4 pe aa gayi.",
+      "tts": "उसका घोड़ा भागा। तेरी रानी h4 पे आ गई।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            12,
+            13
+          ],
+          "at": [
+            "bhaaga",
+            "h4"
+          ],
+          "title": "THE QUEEN IS HERE"
+        }
+      ]
+    },
+    {
+      "text": "Wo raaste ke liye pyaada badhata hai. Tu apna pyaada g3 pe. Darwaza band.",
+      "tts": "वो रास्ते के लिए प्यादा बढ़ाता है। तू अपना प्यादा g3 पे। दरवाज़ा बंद।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            14,
+            15
+          ],
+          "at": [
+            "badhata",
+            "g3"
+          ],
+          "title": "DOOR CLOSED",
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "DARWAZA BAND",
+              "at": "darwaza"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab wo kuch bhi khele, rani h1 pe. Checkmate.",
+      "tts": "अब वो कुछ भी खेले, रानी h1 पे। चेकमेट।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            16,
+            17
+          ],
+          "at": [
+            "khele",
+            "h1"
+          ],
+          "title": "ANY MOVE LOSES",
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "g1",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ek click, aur account khaali. Isko kehte hain Fishing Pole Trap.",
+      "tts": "एक क्लिक, और अकाउंट ख़ाली। इसको कहते हैं फिशिंग पोल ट्रैप।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "ACCOUNT KHAALI",
+          "sub": "Fishing Pole Trap"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost ghoda nahi khaata, pyaada d3 khelta. Par isne toh OTP bhi de diya.",
+      "tts": "समझदार दोस्त घोड़ा नहीं खाता, प्यादा d3 खेलता। पर इसने तो ओटीपी भी दे दिया।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 10,
+          "uci": "d2d3",
+          "land": "d3",
+          "title": "THE SMART REPLY"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us link wale dost ko bhej de. Aur follow kar le, ye button asli hai.",
+      "tts": "ये वीडियो उस लिंक वाले दोस्त को भेज दे। और फ़ॉलो कर ले, ये बटन असली है।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Ye button asli hai",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}
