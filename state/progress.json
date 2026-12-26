@@ -1,5 +1,5 @@
 {
- "next_ep": 11,
+ "next_ep": 12,
  "log": [
   {
    "ep": 1,
@@ -98,6 +98,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-26 02:57 UTC",
    "drive": "https://drive.google.com/file/d/1NMXyZGMzhXCkmD9ttBQl_l9WW97ndxca/view?usp=drivesdk"
+  },
+  {
+   "ep": 11,
+   "topic": "Caro-Kann smothered mate in 6",
+   "voice": "elevenlabs",
+   "at": "2026-12-26 11:46 UTC",
+   "drive": "https://drive.google.com/file/d/1CvHkkz0-J61xFmZp0eKqGB5FdOYa3St2/view?usp=drivesdk"
   }
  ]
 }
