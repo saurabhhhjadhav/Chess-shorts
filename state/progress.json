@@ -1,5 +1,5 @@
 {
- "next_ep": 10,
+ "next_ep": 11,
  "log": [
   {
    "ep": 1,
@@ -91,6 +91,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-25 11:53 UTC",
    "drive": "https://drive.google.com/file/d/1SLGFV_fT7F_oIXgMFP8oOCgPhoofgur6/view?usp=drivesdk"
+  },
+  {
+   "ep": 10,
+   "topic": "Lasker Trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-26 02:57 UTC",
+   "drive": "https://drive.google.com/file/d/1NMXyZGMzhXCkmD9ttBQl_l9WW97ndxca/view?usp=drivesdk"
   }
  ]
 }
