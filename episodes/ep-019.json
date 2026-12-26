@@ -1,0 +1,238 @@
+{
+  "id": 19,
+  "topic": "Copycat Trap",
+  "speed": 1.1,
+  "post": {
+    "title": "एग्ज़ाम में कॉपी करने वाला दोस्त, आज रिज़ल्ट आएगा 📝 Copycat Trap",
+    "description": "Us copy master dost ke liye: Copycat Trap, Petrov Defence (1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4? 4.Qe2 Nf6?? 5.Nc6+). Uski rani gayi. Samajhdaar dost 3...d6 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "copycat trap",
+      "petrov defence",
+      "discovered check",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "g8f6",
+    "f3e5",
+    "f6e4",
+    "d1e2",
+    "e4f6",
+    "e5c6"
+  ],
+  "notation": [
+    "1. e4",
+    "1... e5",
+    "2. Nf3",
+    "2... Nf6",
+    "3. Nxe5",
+    "3... Nxe4",
+    "4. Qe2",
+    "4... Nf6",
+    "5. Nc6+"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost exam mein bhi copy karta tha... aaj uska result aayega.",
+      "tts": "जो दोस्त एग्ज़ाम में भी कॉपी करता था... आज उसका रिज़ल्ट आएगा।",
+      "scenes": [
+        {
+          "type": "hook_copy",
+          "title": [
+            "COPY MASTER"
+          ]
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Tune pyaada badhaya, usne bhi badhaya. Tera ghoda nikla, uska bhi nikla. Same to same.",
+      "tts": "तूने प्यादा बढ़ाया, उसने भी बढ़ाया। तेरा घोड़ा निकला, उसका भी निकला। सेम टू सेम।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            3
+          ],
+          "at": [
+            "pyaada",
+            "usne",
+            "ghoda",
+            "uska"
+          ],
+          "title": "SAME TO SAME"
+        }
+      ]
+    },
+    {
+      "text": "Tune uska pyaada khaya, usne tera. Abhi tak poore marks.",
+      "tts": "तूने उसका प्यादा खाया, उसने तेरा। अभी तक पूरे मार्क्स।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            4,
+            5
+          ],
+          "at": [
+            "khaya",
+            "tera"
+          ],
+          "title": "STILL COPYING"
+        }
+      ]
+    },
+    {
+      "text": "Ab tu rani e2 pe rakh, uske ghode pe hamla. Ye copy karke dikha.",
+      "tts": "अब तू रानी e2 पे रख, उसके घोड़े पे हमला। ये कॉपी करके दिखा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 6,
+          "land": "e2",
+          "title": "COPY THIS",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "e2",
+              "to": "e4",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ek banda dost se romantic lines copy karke girlfriend ko bhejta tha. Ek din reply aaya, \"Ye wali toh kal raat sun chuki hoon... live.\"",
+      "tts": "एक बंदा दोस्त से रोमांटिक लाइन्स कॉपी करके गर्लफ्रेंड को भेजता था। एक दिन रिप्लाई आया, <girl>\"ये वाली तो कल रात सुन चुकी हूँ... लाइव।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_copy",
+          "sendAt": "bhejta",
+          "replyAt": "reply",
+          "liveAt": "live",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Copy karne ka yahi nateeja hai. Tera dost ghabra ke ghoda peeche le gaya.",
+      "tts": "कॉपी करने का यही नतीजा है। तेरा दोस्त घबरा के घोड़ा पीछे ले गया।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 7,
+          "land": "peeche",
+          "title": "PANIC"
+        }
+      ]
+    },
+    {
+      "text": "Ab tera ghoda c6 pe. Peeche se rani ka check, aur ghode ki nazar uski rani pe.",
+      "tts": "अब तेरा घोड़ा c6 पे। पीछे से रानी का चेक, और घोड़े की नज़र उसकी रानी पे।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 8,
+          "land": "c6",
+          "title": "SURPRISE TEST",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "e2",
+              "to": "e8",
+              "at": "check"
+            },
+            {
+              "kind": "arrow",
+              "from": "c6",
+              "to": "d8",
+              "at": "nazar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Raja bachaye ya rani? Dono ek saath nahi ho sakta. Rani gayi.",
+      "tts": "राजा बचाए या रानी? दोनों एक साथ नहीं हो सकता। रानी गई।",
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 9,
+          "title": "RESULT AA GAYA",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d8",
+              "at": "rani"
+            },
+            {
+              "kind": "stamp",
+              "text": "RANI GAYI",
+              "at": "gayi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Copy master fail. Isko kehte hain Copycat Trap.",
+      "tts": "कॉपी मास्टर फेल। इसको कहते हैं कॉपीकैट ट्रैप।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "FAIL",
+          "sub": "Copycat Trap"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost pehle pyaada d6 khelta, tera ghoda bhagaata. Par isne syllabus dekha hi nahi.",
+      "tts": "समझदार दोस्त पहले प्यादा d6 खेलता, तेरा घोड़ा भगाता। पर इसने सिलेबस देखा ही नहीं।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 5,
+          "uci": "d7d6",
+          "land": "d6",
+          "title": "THE SMART REPLY",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d6",
+              "to": "e5",
+              "at": "bhagaata"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us copy master ko bhej de. Aur follow kar le, copy mat karna.",
+      "tts": "ये वीडियो उस कॉपी मास्टर को भेज दे। और फ़ॉलो कर ले, कॉपी मत करना।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Copy mat karna",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

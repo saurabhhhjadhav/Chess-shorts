@@ -89,6 +89,9 @@ Squares (e4, f7…) are spoken as Hindi letters automatically. If the voice says
 | `gaadi_reverse` | the friend reverses towards a wall without looking (can be the cover) | `title` [2 lines] |
 | `gaadi_crash` | ...and hits it | `hitAt`, `label` |
 | `hook_mehmaan` / `hook_order` / `hook_family` / `hook_5min` / `hook_link` | covers in scenes3.js: friend with a suitcase / big photo, tiny burger / whole family / "nikal gaya" from bed / lottery link | `title` [lines]; `hook_link`: `tapAt` |
+| `board_pos` | any position, not from the game (for the short lesson videos; the episode's `moves` can be `[]`) | `fen`, `moves` [uci], `at` [word per move], `title`, `hl`, `fx` |
+| `hook_jhooth` / `hook_checks` / `hook_wanted` / `hook_hat` / `hook_message` / `hook_copy` | covers in scenes4.js: growing nose / check messages to the ex / WANTED knight / shooing friends off a bench / half-read message / copying in the exam | `title` [lines]; `hook_checks`: `exAt`; `hook_message`: `replyAt` |
+| `tangent_khidki` / `tangent_olx` / `tangent_copy` | window + papa / bed for sale / copied love lines | `jumpAt`, `papaAt`, `endAt` / `runAt`, `doorAt`, `finalAt` / `sendAt`, `replyAt`, `liveAt` |
 | `tangent_almaari` | hiding in a wardrobe that is taken | `papaAt`, `hideAt`, `manAt`, `dayAt`, `bedAt` |
 | `tangent_parlour` | Pappu pehelwan | `dimAt`, `enterAt` |
 | `tangent_honeymoon` | the family in the honeymoon room | `openAt`, `mummyAt` |

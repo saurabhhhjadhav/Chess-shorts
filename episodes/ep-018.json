@@ -1,0 +1,162 @@
+{
+  "id": 18,
+  "topic": "The knight's colour secret",
+  "speed": 1.1,
+  "post": {
+    "title": "घोड़ा सबसे बड़ा धोखेबाज़ 🐴 उसका एक राज़ है",
+    "description": "Ghode ka raaz: har chaal mein uska khaana rang badalta hai. Tera raja, rani aur uska ghoda ek hi rang pe hon, toh agli chaal mein fork ho sakta hai. Rang alag hain toh nahi. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "knight fork",
+      "fork trick",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Ghoda chess ka sabse bada dhokebaaz hai. Aur uska ek raaz hai.",
+      "tts": "घोड़ा चेस का सबसे बड़ा धोखेबाज़ है। और उसका एक राज़ है।",
+      "scenes": [
+        {
+          "type": "hook_wanted",
+          "title": [
+            "SABSE BADA",
+            "DHOKEBAAZ"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Har chaal mein apna rang badalta hai. Safed se kaala, kaale se safed. Girgit bhi sharma jaaye.",
+      "tts": "हर चाल में अपना रंग बदलता है। सफ़ेद से काला, काले से सफ़ेद। गिरगिट भी शर्मा जाए।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "k7/8/8/8/8/8/8/1N5K w - - 0 1",
+          "title": "RANG BADALTA HAI",
+          "moves": [
+            "b1c3",
+            "c3d5"
+          ],
+          "at": [
+            "kaala",
+            0.62
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isliye jab tera raja, rani aur uska ghoda, teeno ek hi rang pe hon... ruk ja. Khatra hai.",
+      "tts": "इसलिए जब तेरा राजा, रानी और उसका घोड़ा, तीनों एक ही रंग पे हों... रुक जा। ख़तरा है।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/5ppp/8/4Q3/6Pn/8/5P1P/6K1 b - - 0 1",
+          "title": "TEENO EK RANG PE",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "g1",
+              "at": "raja"
+            },
+            {
+              "kind": "glow",
+              "sq": "e5",
+              "at": "rani"
+            },
+            {
+              "kind": "glow",
+              "sq": "h4",
+              "at": "ghoda"
+            },
+            {
+              "kind": "stamp",
+              "text": "KHATRA",
+              "at": "khatra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dekh. Ghoda kooda, raja ko check, aur rani gayi. Ek ghoda, do shikaar.",
+      "tts": "देख। घोड़ा कूदा, राजा को चेक, और रानी गई। एक घोड़ा, दो शिकार।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/5ppp/8/4Q3/6Pn/8/5P1P/6K1 b - - 0 1",
+          "title": "EK GHODA, DO SHIKAAR",
+          "moves": [
+            "h4f3",
+            "g1g2",
+            "f3e5"
+          ],
+          "at": [
+            "kooda",
+            "aur",
+            "gayi"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rang alag hain? Toh agli chaal mein fork ho hi nahi sakta. Chai pee.",
+      "tts": "रंग अलग हैं? तो अगली चाल में फोर्क हो ही नहीं सकता। चाय पी।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/5ppp/8/8/4Q1Pn/8/5P1P/6K1 b - - 0 1",
+          "title": "RANG ALAG = SAFE",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "e4",
+              "at": "alag"
+            },
+            {
+              "kind": "glow",
+              "sq": "g1",
+              "at": "alag"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHAI PEE",
+              "at": "chai",
+              "color": "rgba(40,150,80,.95)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Chaal se pehle bas rang dekh le. Chhoti aadat, bada farak.",
+      "tts": "चाल से पहले बस रंग देख ले। छोटी आदत, बड़ा फ़र्क।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "RANG DEKH",
+          "sub": "Chaal se pehle"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej de, jiski rani har game mein ghoda kha jaata hai. Aur follow kar le.",
+      "tts": "ये वीडियो उस दोस्त को भेज दे, जिसकी रानी हर गेम में घोड़ा खा जाता है। और फ़ॉलो कर ले।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Rani bacha ke rakh",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

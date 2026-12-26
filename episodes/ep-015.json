@@ -1,0 +1,334 @@
+{
+  "id": 15,
+  "topic": "Siberian Trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "\"हट यहाँ से\" बोलने वाला दोस्त, आज ख़ुद हटेगा 😤 Siberian Trap",
+    "description": "Us 'hat yahan se' wale dost ke liye: Siberian Trap (1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 Nc6 5.Nf3 e6 6.Bc4 Qc7 7.O-O Nf6 8.Qe2 Ng4 9.h3?? Nd4! 10.Nxd4 Qh2#). Samajhdaar dost 9.Nb5 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "siberian trap",
+      "smith morra gambit",
+      "sicilian",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "e2e4",
+    "c7c5",
+    "d2d4",
+    "c5d4",
+    "c2c3",
+    "d4c3",
+    "b1c3",
+    "b8c6",
+    "g1f3",
+    "e7e6",
+    "f1c4",
+    "d8c7",
+    "e1g1",
+    "g8f6",
+    "d1e2",
+    "f6g4",
+    "h2h3",
+    "c6d4",
+    "f3d4",
+    "c7h2"
+  ],
+  "notation": [
+    "1. e4",
+    "1... c5",
+    "2. d4",
+    "2... cxd4",
+    "3. c3",
+    "3... dxc3",
+    "4. Nxc3",
+    "4... Nc6",
+    "5. Nf3",
+    "5... e6",
+    "6. Bc4",
+    "6... Qc7",
+    "7. O-O",
+    "7... Nf6",
+    "8. Qe2",
+    "8... Ng4",
+    "9. h3",
+    "9... Nd4",
+    "10. Nxd4",
+    "10... Qh2#"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost sabko bolta hai \"hat yahan se\"... aaj uske raja ko hatne ki jagah nahi milegi.",
+      "tts": "जो दोस्त सबको बोलता है \"हट यहाँ से\"... आज उसके राजा को हटने की जगह नहीं मिलेगी।",
+      "scenes": [
+        {
+          "type": "hook_hat",
+          "title": [
+            "HAT",
+            "YAHAN SE"
+          ]
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Wo Smith-Morra Gambit khelta hai. Pyaada free mein deta hai, tu aaram se kha le.",
+      "tts": "वो स्मिथ-मोरा गैम्बिट खेलता है। प्यादा फ्री में देता है, तू आराम से खा ले।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            5
+          ],
+          "at": [
+            0.06,
+            0.17,
+            0.28,
+            0.4,
+            0.55,
+            "kha"
+          ],
+          "title": "SMITH-MORRA"
+        }
+      ]
+    },
+    {
+      "text": "Dono apne mohre nikaalte hain. Abhi tak sab shareef hain.",
+      "tts": "दोनों अपने मोहरे निकालते हैं। अभी तक सब शरीफ़ हैं।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            6,
+            10
+          ],
+          "at": [
+            0.1,
+            0.27,
+            0.44,
+            0.61,
+            0.78
+          ],
+          "title": "SO FAR, SO GOOD"
+        }
+      ]
+    },
+    {
+      "text": "Tu rani c7 pe rakh. Nazar seedhi h2 pe. Aur wo castle karke theek wahin baith gaya.",
+      "tts": "तू रानी c7 पे रख। नज़र सीधी h2 पे। और वो कैसल करके ठीक वहीं बैठ गया।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            11,
+            12
+          ],
+          "at": [
+            "c7",
+            "castle"
+          ],
+          "title": "EYES ON H2",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c7",
+              "to": "h2",
+              "at": "h2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tera ghoda nikla, uski rani nikli. Ab wahi ghoda g4 pe. h2 pe ab do log hain.",
+      "tts": "तेरा घोड़ा निकला, उसकी रानी निकली। अब वही घोड़ा g4 पे। h2 पे अब दो लोग हैं।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            13,
+            15
+          ],
+          "at": [
+            "ghoda",
+            "rani",
+            "g4"
+          ],
+          "title": "TWO GUESTS",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c7",
+              "to": "h2",
+              "at": "do"
+            },
+            {
+              "kind": "arrow",
+              "from": "g4",
+              "to": "h2",
+              "at": "do"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wo pyaada badha ke ghode ko bolta hai, hat yahan se.",
+      "tts": "वो प्यादा बढ़ा के घोड़े को बोलता है, हट यहाँ से।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 16,
+          "land": "badha",
+          "title": "ANGRY FRIEND",
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "HAT YAHAN SE",
+              "at": "hat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Girlfriend boli, \"Papa uth gaye, bhaag!\" Bhai aadhe kapdon mein khidki se kooda. Neeche papa mile... wo bhi aadhe kapdon mein, padosan ki khidki se utarte hue. Dono bole, \"Tune kuch nahi dekha.\"",
+      "tts": "गर्लफ्रेंड बोली, <girl>\"पापा उठ गए, भाग!\"</> भाई आधे कपड़ों में खिड़की से कूदा। नीचे पापा मिले... वो भी आधे कपड़ों में, पड़ोसन की खिड़की से उतरते हुए। दोनों बोले, <watchman>\"तूने कुछ नहीं देखा।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_khidki",
+          "jumpAt": "kooda",
+          "papaAt": "neeche",
+          "endAt": "dono",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Tere dost ne bhi kuch nahi dekha. Tu ghode ko hataata hi nahi. Doosra ghoda d4 pe.",
+      "tts": "तेरे दोस्त ने भी कुछ नहीं देखा। तू घोड़े को हटाता ही नहीं। दूसरा घोड़ा d4 पे।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 17,
+          "land": "d4",
+          "title": "HE SAW NOTHING",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d4",
+              "to": "e2",
+              "at": "d4"
+            },
+            {
+              "kind": "arrow",
+              "from": "d4",
+              "to": "f3",
+              "at": "d4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani pe hamla dekh ke wo khush ho ke ghoda kha gaya. Par wahi ghoda h2 ka chowkidaar tha.",
+      "tts": "रानी पे हमला देख के वो ख़ुश हो के घोड़ा खा गया। पर वही घोड़ा h2 का चौकीदार था।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 18,
+          "land": "kha",
+          "title": "GUARD LEFT",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "h2",
+              "at": "chowkidaar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani h2 pe. Checkmate.",
+      "tts": "रानी h2 पे। चेकमेट।",
+      "pause_after": 0.3,
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 19,
+          "land": "h2",
+          "title": "CHECKMATE",
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "g1",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Sabko hataane wale ka raja hi hat gaya. Isko kehte hain Siberian Trap.",
+      "tts": "सबको हटाने वाले का राजा ही हट गया। इसको कहते हैं साइबेरियन ट्रैप।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "RAJA HAT GAYA",
+          "sub": "Siberian Trap"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost ghoda b5 pe laata, teri rani pe hamla. Par isko toh sirf hataana aata hai.",
+      "tts": "समझदार दोस्त घोड़ा b5 पे लाता, तेरी रानी पे हमला। पर इसको तो सिर्फ़ हटाना आता है।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 16,
+          "uci": "c3b5",
+          "land": "b5",
+          "title": "THE SMART REPLY",
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "b5",
+              "to": "c7",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video usi dost ko bhej de. Aur follow kar le, yahan se mat hatna.",
+      "tts": "ये वीडियो उसी दोस्त को भेज दे। और फ़ॉलो कर ले, यहाँ से मत हटना।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Yahan se mat hatna",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

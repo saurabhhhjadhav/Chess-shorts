@@ -1,0 +1,285 @@
+{
+  "id": 17,
+  "topic": "Budapest (Kieninger) Trap",
+  "pov": "black",
+  "speed": 1.1,
+  "post": {
+    "title": "आधा मैसेज पढ़ के रिप्लाई? 📱 8 चाल में Checkmate",
+    "description": "Us aadha message padhne wale dost ke liye: Kieninger Trap, Budapest Gambit (1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7 7.a3 Ngxe5 8.axb4?? Nd3#). Samajhdaar dost 8.Nxe5 khelega. #chess #chesstrap #shorts #chessindia #chesstricks",
+    "tags": [
+      "chess",
+      "budapest gambit",
+      "kieninger trap",
+      "smothered mate",
+      "chess trap",
+      "chess in hindi",
+      "shorts"
+    ]
+  },
+  "moves": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "e7e5",
+    "d4e5",
+    "f6g4",
+    "c1f4",
+    "b8c6",
+    "g1f3",
+    "f8b4",
+    "b1d2",
+    "d8e7",
+    "a2a3",
+    "g4e5",
+    "a3b4",
+    "e5d3"
+  ],
+  "notation": [
+    "1. d4",
+    "1... Nf6",
+    "2. c4",
+    "2... e5",
+    "3. dxe5",
+    "3... Ng4",
+    "4. Bf4",
+    "4... Nc6",
+    "5. Nf3",
+    "5... Bb4+",
+    "6. Nbd2",
+    "6... Qe7",
+    "7. a3",
+    "7... Ngxe5",
+    "8. axb4",
+    "8... Nd3#"
+  ],
+  "lines": [
+    {
+      "text": "Jo dost aadha message padh ke reply karta hai... aaj usko poori baat samajh aayegi.",
+      "tts": "जो दोस्त आधा मैसेज पढ़ के रिप्लाई करता है... आज उसको पूरी बात समझ आएगी।",
+      "scenes": [
+        {
+          "type": "hook_message",
+          "title": [
+            "AADHA",
+            "MESSAGE"
+          ],
+          "replyAt": "reply"
+        },
+        {
+          "type": "table_hisaab",
+          "from": "aaj",
+          "plate": false,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Tu shuru mein hi ek pyaada free mein de de. Usne turant kha liya. Isko kehte hain Budapest Gambit.",
+      "tts": "तू शुरू में ही एक प्यादा फ्री में दे दे। उसने तुरंत खा लिया। इसको कहते हैं बुडापेस्ट गैम्बिट।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            0,
+            4
+          ],
+          "at": [
+            0.04,
+            0.1,
+            0.16,
+            "free",
+            "kha"
+          ],
+          "title": "BUDAPEST GAMBIT"
+        }
+      ]
+    },
+    {
+      "text": "Tera ghoda g4 pe. Wo pyaada bachane mein lag gaya. Oont bhi laaya, ghoda bhi.",
+      "tts": "तेरा घोड़ा g4 पे। वो प्यादा बचाने में लग गया। ऊँट भी लाया, घोड़ा भी।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            5,
+            8
+          ],
+          "at": [
+            "g4",
+            "oont",
+            0.66,
+            0.8
+          ],
+          "title": "HE IS BUSY"
+        }
+      ]
+    },
+    {
+      "text": "Tera oont b4 pe, check. Usne ghode se rok diya.",
+      "tts": "तेरा ऊँट b4 पे, चेक। उसने घोड़े से रोक दिया।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            9,
+            10
+          ],
+          "at": [
+            "b4",
+            "rok"
+          ],
+          "title": "CHECK!"
+        }
+      ]
+    },
+    {
+      "text": "Tu rani e7 pe rakh, bilkul chup chaap. Wo pyaade se tera oont bhagaata hai.",
+      "tts": "तू रानी e7 पे रख, बिल्कुल चुप चाप। वो प्यादे से तेरा ऊँट भगाता है।",
+      "scenes": [
+        {
+          "type": "board_seq",
+          "plies": [
+            11,
+            12
+          ],
+          "at": [
+            "e7",
+            "pyaade"
+          ],
+          "title": "STAY QUIET"
+        }
+      ]
+    },
+    {
+      "text": "Tu bhaag mat. Ghode se beech ka pyaada kha ja.",
+      "tts": "तू भाग मत। घोड़े से बीच का प्यादा खा जा।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 13,
+          "land": "kha",
+          "title": "LEAVE THE BISHOP",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "b4",
+              "at": "kha"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab tera oont free dikh raha hai. Usne aadha board padha, aur kha gaya.",
+      "tts": "अब तेरा ऊँट फ्री दिख रहा है। उसने आधा बोर्ड पढ़ा, और खा गया।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 14,
+          "land": "kha",
+          "title": "FREE BISHOP?"
+        }
+      ]
+    },
+    {
+      "text": "Raat ko ladki ka message, \"Bed khaali hai, mazboot bhi hai. Aaoge?\" Bhai bhaag ke pahuncha. Darwaza pati ne khola. \"OLX se aaye ho? Saat hazaar, final.\"",
+      "tts": "रात को लड़की का मैसेज, <girl>\"बेड ख़ाली है, मज़बूत भी है। आओगे?\"</> भाई भाग के पहुँचा। दरवाज़ा पति ने खोला। <watchman>\"ओएलएक्स से आए हो? सात हज़ार, फाइनल।\"</>",
+      "pause_after": 0.9,
+      "scenes": [
+        {
+          "type": "tangent_olx",
+          "runAt": "bhai",
+          "doorAt": "pati",
+          "finalAt": "saat",
+          "regret": true,
+          "tr": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Poori baat padhni thi, bhai. Tera ghoda d3 pe. Checkmate.",
+      "tts": "पूरी बात पढ़नी थी, भाई। तेरा घोड़ा d3 पे। चेकमेट।",
+      "pause_after": 0.3,
+      "scenes": [
+        {
+          "type": "board_move",
+          "ply": 15,
+          "land": "d3",
+          "title": "READ TILL THE END",
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e1",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Pyaada ghoda kha nahi sakta. Wo hila, toh peeche se teri rani raja ko pakad legi.",
+      "tts": "प्यादा घोड़ा खा नहीं सकता। वो हिला, तो पीछे से तेरी रानी राजा को पकड़ लेगी।",
+      "scenes": [
+        {
+          "type": "board_static",
+          "ply": 16,
+          "title": "WHY NOT?",
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "e2",
+              "at": "pyaada"
+            },
+            {
+              "kind": "arrow",
+              "from": "e7",
+              "to": "e1",
+              "at": "rani"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aadha message, poora checkmate. Isko kehte hain Kieninger Trap.",
+      "tts": "आधा मैसेज, पूरा चेकमेट। इसको कहते हैं कीनिंगर ट्रैप।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "POORI BAAT",
+          "sub": "Kieninger Trap"
+        }
+      ]
+    },
+    {
+      "text": "Samajhdaar dost pehle ghode se ghoda badalta. Par isne toh aakhri line padhi hi nahi.",
+      "tts": "समझदार दोस्त पहले घोड़े से घोड़ा बदलता। पर इसने तो आख़री लाइन पढ़ी ही नहीं।",
+      "scenes": [
+        {
+          "type": "board_move",
+          "base": 14,
+          "uci": "f3e5",
+          "land": "badalta",
+          "title": "THE SMART REPLY"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej de. Aur bol, poora dekhna. Phir follow kar le.",
+      "tts": "ये वीडियो उस दोस्त को भेज दे। और बोल, पूरा देखना। फिर फ़ॉलो कर ले।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Poora padh ke",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

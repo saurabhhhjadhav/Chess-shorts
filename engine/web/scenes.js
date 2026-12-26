@@ -164,7 +164,7 @@ SCENES.board_intro = {
 //   title, land (word | fraction, when the piece lands; default .35), hl [[square, colour]], fx [...]
 //   fx kinds: scope {at} · laser {to, at} · line {from, to, at} · mate {king, at} · stamp {text, at, color}
 SCENES.board_move = {
-  times(S) { const land = S.at(S.p.land, .35); return { land, t0: Math.max(S.t0 + .12, land - SLIDE) }; },
+  times(S) { const land = Math.max(S.at(S.p.land, .35), S.t0 + .4); return { land, t0: Math.max(S.t0 + .12, land - SLIDE) }; },
   uci(S) { return S.p.uci || EP.moves[S.p.ply]; },
   base(S) { let b = posAfter(S.p.uci ? (S.p.base || 0) : S.p.ply); (S.p.pre || []).forEach(u => { b = applyUci(b, u); }); return b; },
   draw(ctx, S) {

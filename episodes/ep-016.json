@@ -1,0 +1,201 @@
+{
+  "id": 16,
+  "topic": "Two-rook checkmate (ladder)",
+  "speed": 1.1,
+  "post": {
+    "title": "दो हाथी हैं, फिर भी checkmate नहीं? 🪜 सीढ़ी वाली ट्रिक",
+    "description": "Do haathi se checkmate: ek haathi row band kare, doosra check de, phir seedhi ki tarah chadhte jao. Raja paas aaye toh haathi ko usi row mein doosre kone bhej do. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "two rook checkmate",
+      "ladder mate",
+      "endgame",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Do haathi hone ke baad bhi tera dost check pe check deta rehta hai... jaise ex ko message. Ruk ja bhai.",
+      "tts": "दो हाथी होने के बाद भी तेरा दोस्त चेक पे चेक देता रहता है... जैसे एक्स को मैसेज। रुक जा भाई।",
+      "scenes": [
+        {
+          "type": "hook_checks",
+          "title": [
+            "CHECK",
+            "PE CHECK"
+          ],
+          "exAt": "ex"
+        }
+      ]
+    },
+    {
+      "text": "Ek haathi se row band kar. Raja ab neeche nahi aa sakta.",
+      "tts": "एक हाथी से रो बंद कर। राजा अब नीचे नहीं आ सकता।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/4k3/8/8/8/RR4K1 w - - 0 1",
+          "title": "ROW BAND KAR",
+          "moves": [
+            "a1a4",
+            "e5d5"
+          ],
+          "at": [
+            "band",
+            "aa"
+          ],
+          "hl": [
+            [
+              "b4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ],
+            [
+              "c4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ],
+            [
+              "d4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ],
+            [
+              "e4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ],
+            [
+              "f4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ],
+            [
+              "g4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ],
+            [
+              "h4",
+              "rgba(224,57,47,.35)",
+              "band"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Doosre haathi se agli row pe check. Raja ek kadam peeche.",
+      "tts": "दूसरे हाथी से अगली रो पे चेक। राजा एक कदम पीछे।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/3k4/R7/8/8/1R4K1 w - - 0 1",
+          "title": "CHECK",
+          "moves": [
+            "b1b5",
+            "d5d6"
+          ],
+          "at": [
+            "check",
+            "peeche"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab pehla haathi uske upar wali row pe. Phir check. Seedhi chadh raha hai tu.",
+      "tts": "अब पहला हाथी उसके ऊपर वाली रो पे। फिर चेक। सीढ़ी चढ़ रहा है तू।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/3k4/1R6/R7/8/8/6K1 w - - 0 1",
+          "title": "SEEDHI",
+          "moves": [
+            "a4a6",
+            "d6c7"
+          ],
+          "at": [
+            "upar",
+            "seedhi"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Raja haathi ke paas aa gaya? Darr mat, haathi ko usi row mein doosre kone bhej de.",
+      "tts": "राजा हाथी के पास आ गया? डर मत, हाथी को उसी रो में दूसरे कोने भेज दे।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/2k5/R7/1R6/8/8/8/6K1 w - - 0 1",
+          "title": "DOOSRE KONE",
+          "moves": [
+            "b5h5",
+            "c7d7"
+          ],
+          "at": [
+            "doosre",
+            "bhej"
+          ],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "b5",
+              "at": "paas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aakhri row, aakhri check. Checkmate. Do haathi, zero tension.",
+      "tts": "आख़री रो, आख़री चेक। चेकमेट। दो हाथी, ज़ीरो टेंशन।",
+      "pause_after": 0.3,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/3k4/R7/7R/8/8/8/6K1 w - - 0 1",
+          "title": "AAKHRI SEEDHI",
+          "moves": [
+            "h5h7",
+            "d7e8",
+            "a6a8"
+          ],
+          "at": [
+            0.05,
+            0.2,
+            "checkmate"
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e8",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej de, jo jeeti hui game bhi draw karta hai. Aur follow kar le.",
+      "tts": "ये वीडियो उस दोस्त को भेज दे, जो जीती हुई गेम भी ड्रॉ करता है। और फ़ॉलो कर ले।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Do haathi, zero tension",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

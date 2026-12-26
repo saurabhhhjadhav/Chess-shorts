@@ -1,0 +1,202 @@
+{
+  "id": 14,
+  "topic": "Two castling myths",
+  "speed": 1.1,
+  "post": {
+    "title": "कैसलिंग के दो झूठ 🤥 तेरे दोस्त ने भी बोले होंगे?",
+    "description": "Castling ke do jhooth: haathi pe hamla ho toh bhi castle ho sakta hai, aur check lagne ke baad bhi, agar raja aur haathi hile nahi. Mana sirf tab hai jab raja check mein ho, check se guzre ya check mein pahunche. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "castling",
+      "castling rules",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Castling ke baare mein tere dost ne do jhooth bole hain.",
+      "tts": "कैसलिंग के बारे में तेरे दोस्त ने दो झूठ बोले हैं।",
+      "scenes": [
+        {
+          "type": "hook_jhooth",
+          "title": [
+            "CASTLING KE",
+            "DO JHOOTH"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Pehla. \"Haathi pe hamla hai, castle nahi kar sakta.\"",
+      "tts": "पहला। <dost>\"हाथी पे हमला है, कैसल नहीं कर सकता।\"</>",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "5rk1/pb3ppp/1p2p3/8/8/2P1P3/PP1N1P1P/R3K2R w K - 0 1",
+          "title": "JHOOTH NO. 1",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "b7",
+              "to": "h1",
+              "at": "hamla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Galat. Kar sakta hai. Haathi ki tension raja nahi leta.",
+      "tts": "गलत। कर सकता है। हाथी की टेंशन राजा नहीं लेता।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "5rk1/pb3ppp/1p2p3/8/8/2P1P3/PP1N1P1P/R3K2R w K - 0 1",
+          "title": "KAR SAKTA HAI",
+          "moves": [
+            "e1g1"
+          ],
+          "at": [
+            "sakta"
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "GALAT",
+              "at": "galat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Doosra. \"Ek baar check laga, ab kabhi castle nahi.\"",
+      "tts": "दूसरा। <dost>\"एक बार चेक लगा, अब कभी कैसल नहीं।\"</>",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r3k2r/ppp2ppp/8/8/1b6/5N2/PPP2PPP/R2BK2R w KQkq - 0 1",
+          "title": "JHOOTH NO. 2",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "b4",
+              "to": "e1",
+              "at": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye bhi galat. Raja hila nahi, toh baad mein kar sakta hai.",
+      "tts": "ये भी गलत। राजा हिला नहीं, तो बाद में कर सकता है।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r3k2r/ppp2ppp/8/8/1b6/5N2/PPP2PPP/R2BK2R w KQkq - 0 1",
+          "title": "BAAD MEIN",
+          "moves": [
+            "c2c3",
+            "b4a5",
+            "e1g1"
+          ],
+          "at": [
+            "bhi",
+            "hila",
+            "sakta"
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "GALAT",
+              "at": "galat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Bas teen jagah mana hai. Raja check mein ho, check se guzre, ya check mein pahunche.",
+      "tts": "बस तीन जगह मना है। राजा चेक में हो, चेक से गुज़रे, या चेक में पहुँचे।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4r1k1/pp3ppp/8/8/8/2N5/PP3PPP/R3K2R w KQ - 0 1",
+          "title": "1. CHECK MEIN HO",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "e8",
+              "to": "e1",
+              "at": "raja"
+            }
+          ]
+        },
+        {
+          "type": "board_pos",
+          "fen": "5rk1/pp4pp/8/8/8/2N5/PP4PP/R3K2R w KQ - 0 1",
+          "title": "2. CHECK SE GUZRE",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "f8",
+              "to": "f1",
+              "at": "guzre"
+            },
+            {
+              "kind": "glow",
+              "sq": "f1",
+              "at": "guzre"
+            }
+          ],
+          "from": "se"
+        },
+        {
+          "type": "board_pos",
+          "fen": "r5k1/pp3ppp/8/2b5/8/2N5/PP4PP/R3K2R w KQ - 0 1",
+          "title": "3. CHECK MEIN PAHUNCHE",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "c5",
+              "to": "g1",
+              "at": "pahunche"
+            },
+            {
+              "kind": "glow",
+              "sq": "g1",
+              "at": "pahunche"
+            }
+          ],
+          "from": "ya"
+        }
+      ]
+    },
+    {
+      "text": "Agli baar dost bahas kare, ye video bhej de. Aur follow kar le.",
+      "tts": "अगली बार दोस्त बहस करे, ये वीडियो भेज दे। और फ़ॉलो कर ले।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Bahas khatam",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

@@ -52,19 +52,19 @@ Moves were checked with python-chess and Stockfish.
 - **Back to the board:** Khair... chaara jitna sundar, kaanta utna bada.
 - **Moves:** 1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Ng4 5.h3 h5 6.hxg4 hxg4 7.Ne1 Qh4 8.f3 g3
 
-## Dec 30, 6 PM: Siberian Trap, Smith-Morra (black) (idea 12)
+## Dec 30, 6 PM: Siberian Trap, Smith-Morra (black) (idea 12, BUILT as ep 15, new hook)
 - **Hook:** Dost tere ghode ko bolega, "Hat yahan se." Do chaal baad khud hat jaayega. Karma itna fast toh Blinkit bhi nahi.
 - **Joke:** Girlfriend boli, "Papa uth gaye, bhaag!" Bhai aadhe kapdon mein khidki se kooda. Neeche papa mile... wo bhi aadhe kapdon mein, padosan ki khidki se utarte hue. Dono bole, "Tune kuch nahi dekha."
 - **Back to the board:** Tune bhi kuch nahi dekha. Chal, h3.
 - **Moves:** 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 Nc6 5.Nf3 e6 6.Bc4 Qc7 7.O-O Nf6 8.Qe2 Ng4 9.h3 Nd4 10.Nxd4 Qh2#
 
-## Dec 31, 6 PM: Budapest (Kieninger) Trap (black) (idea 15)
+## Dec 31, 6 PM: Budapest (Kieninger) Trap (black) (idea 15, BUILT as ep 17, new hook)
 - **Hook:** Dost ko free ka oont de. Itna khush hoga jaise crush ne story like ki ho... phir ghode se checkmate.
 - **Joke:** Raat ko ladki ka message, "Bed khaali hai, mazboot bhi hai. Aaoge?" Bhai bhaag ke pahuncha. Darwaza pati ne khola. "OLX se aaye ho? Saat hazaar, final."
 - **Back to the board:** Khair... free ka oont dikhe, toh pehle poori baat padh.
 - **Moves:** 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7 7.a3 Ngxe5 8.axb4 Nd3#
 
-## Jan 1, 6 PM: Copycat Trap, Petrov (white) (idea 16)
+## Jan 1, 6 PM: Copycat Trap, Petrov (white) (idea 16, BUILT as ep 19, new hook)
 - **Hook:** Jo dost copy paste karke main character ban raha hai, paanch chaal mein uski rani uda de. Uske paas backup bhi nahi hai.
 - **Joke:** Ek banda dost se romantic lines copy karke girlfriend ko bhejta tha. Ek din reply aaya, "Ye wali toh kal raat sun chuki hoon... live."
 - **Back to the board:** Copy karne ka yahi nateeja hai. Dost ne abhi teri chaal copy ki.

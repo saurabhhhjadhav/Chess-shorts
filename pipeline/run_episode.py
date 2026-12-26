@@ -50,6 +50,13 @@ def validate(ep):
         b.push(m)
     for i, ln in enumerate(ep['lines']):
         for sc in ln['scenes']:
+            if sc['type'] == 'board_pos':
+                bb = chess.Board(sc['fen'])
+                for u in sc.get('moves', []):
+                    m = chess.Move.from_uci(u); pc = bb.piece_at(m.from_square); assert pc, f'line {i}: no piece on {u[:2]}'
+                    if bb.turn != pc.color: bb.turn = pc.color; bb.ep_square = None
+                    assert m in bb.legal_moves, f'line {i}: {u} is not legal in {bb.fen()}'
+                    bb.push(m)
             if sc['type'] == 'board_move':
                 if 'uci' in sc:
                     bb = chess.Board()
