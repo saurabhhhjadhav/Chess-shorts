@@ -1,5 +1,5 @@
 {
- "next_ep": 12,
+ "next_ep": 13,
  "log": [
   {
    "ep": 1,
@@ -105,6 +105,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-26 11:46 UTC",
    "drive": "https://drive.google.com/file/d/1CvHkkz0-J61xFmZp0eKqGB5FdOYa3St2/view?usp=drivesdk"
+  },
+  {
+   "ep": 12,
+   "topic": "Fried Liver Attack",
+   "voice": "elevenlabs",
+   "at": "2026-12-27 03:00 UTC",
+   "drive": "https://drive.google.com/file/d/1ijvfoWE_BnrpWHMZ_jgPglVAvUdJcUV6/view?usp=drivesdk"
   }
  ]
 }
