@@ -1,5 +1,5 @@
 {
- "next_ep": 13,
+ "next_ep": 14,
  "log": [
   {
    "ep": 1,
@@ -112,6 +112,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-27 03:00 UTC",
    "drive": "https://drive.google.com/file/d/1ijvfoWE_BnrpWHMZ_jgPglVAvUdJcUV6/view?usp=drivesdk"
+  },
+  {
+   "ep": 13,
+   "topic": "Fishing Pole Trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-27 11:50 UTC",
+   "drive": "https://drive.google.com/file/d/1aC2NshC-41wtnzQ1Cy5LnXQB3k-BmUSh/view?usp=drivesdk"
   }
  ]
 }
