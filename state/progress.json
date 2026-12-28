@@ -1,5 +1,5 @@
 {
- "next_ep": 14,
+ "next_ep": 15,
  "log": [
   {
    "ep": 1,
@@ -119,6 +119,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-27 11:50 UTC",
    "drive": "https://drive.google.com/file/d/1aC2NshC-41wtnzQ1Cy5LnXQB3k-BmUSh/view?usp=drivesdk"
+  },
+  {
+   "ep": 14,
+   "topic": "Two castling myths",
+   "voice": "elevenlabs",
+   "at": "2026-12-28 02:59 UTC",
+   "drive": "https://drive.google.com/file/d/14jz_4MC9wthEo96KJ3kHghLDMxSpeyPu/view?usp=drivesdk"
   }
  ]
 }
