@@ -1,5 +1,5 @@
 {
- "next_ep": 15,
+ "next_ep": 16,
  "log": [
   {
    "ep": 1,
@@ -126,6 +126,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-28 02:59 UTC",
    "drive": "https://drive.google.com/file/d/14jz_4MC9wthEo96KJ3kHghLDMxSpeyPu/view?usp=drivesdk"
+  },
+  {
+   "ep": 15,
+   "topic": "Siberian Trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-28 12:00 UTC",
+   "drive": "https://drive.google.com/file/d/1nhaedT_zRgMSsrORozV9QVDpC0rQCHSq/view?usp=drivesdk"
   }
  ]
 }
