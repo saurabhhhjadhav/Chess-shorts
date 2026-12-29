@@ -1,5 +1,5 @@
 {
- "next_ep": 16,
+ "next_ep": 17,
  "log": [
   {
    "ep": 1,
@@ -133,6 +133,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-28 12:00 UTC",
    "drive": "https://drive.google.com/file/d/1nhaedT_zRgMSsrORozV9QVDpC0rQCHSq/view?usp=drivesdk"
+  },
+  {
+   "ep": 16,
+   "topic": "Two-rook checkmate (ladder)",
+   "voice": "elevenlabs",
+   "at": "2026-12-29 04:08 UTC",
+   "drive": "https://drive.google.com/file/d/1DAsxHFmOwUcqZheacp8MOBDPnU1D47Y5/view?usp=drivesdk"
   }
  ]
 }
