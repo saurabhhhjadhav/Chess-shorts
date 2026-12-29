@@ -1,5 +1,5 @@
 {
- "next_ep": 17,
+ "next_ep": 18,
  "log": [
   {
    "ep": 1,
@@ -140,6 +140,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-29 04:08 UTC",
    "drive": "https://drive.google.com/file/d/1DAsxHFmOwUcqZheacp8MOBDPnU1D47Y5/view?usp=drivesdk"
+  },
+  {
+   "ep": 17,
+   "topic": "Budapest (Kieninger) Trap",
+   "voice": "elevenlabs",
+   "at": "2026-12-29 11:58 UTC",
+   "drive": "https://drive.google.com/file/d/1qm_H2HUCJ3YszwUJBvm23533UGTke4oH/view?usp=drivesdk"
   }
  ]
 }
