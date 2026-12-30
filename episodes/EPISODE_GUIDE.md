@@ -122,3 +122,5 @@ Ep 18 "Ghode ka raaz" got 1,200+ likes; the 16 videos with a life-story joke ave
 - **No separate joke scene.** The fun is one-liners about the chess itself ("Bechare ka GPS hi kho gaya").
 - Cover: chess pieces as characters or a poster (`hook_wanted`, `hook_chhupo`, `hook_race`), `title` [2 lines]. Board: `board_pos`; `hl` items are [square, colour, from word, until word].
 - 60 s opening videos in the same tone are a later test.
+- **Hook pattern (from ep 18):** the first word is a chess piece and the line makes a big claim: "Ghoda chess ka sabse bada dhokebaaz hai. Aur uska ek raaz hai." Talk about chess from the first second.
+- **No stick figures.** Covers are posters / news screens with chess pieces, a new idea every time (`poster_laapata`, `poster_news`, `hook_wanted`; next: mugshot, boxing poster). End card: `follow_poster` (`sub`, `tapAt`, `piece`).

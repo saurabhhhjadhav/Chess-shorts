@@ -32,3 +32,44 @@ SCENES.hook_race = {
   },
   cues: S => [['whoosh', S.t0 + .2, .25]],
 };
+
+// ---------- poster covers: no stick figures (channel owner, Dec 30) ----------
+function woodWall(ctx) { ctx.fillStyle = '#7a4a2a'; ctx.fillRect(-50, -50, W + 100, H + 100); for (let i = 0; i < 9; i++) line(ctx, -50, i * 250, W + 50, i * 250, 7, '#5c351c'); }
+function paper(ctx, x, y, w, h, rot, c = '#f0dcae') { ctx.translate(x, y); ctx.rotate(rot); rrect(ctx, -w / 2 + 12, -h / 2 + 16, w, h, 8); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill(); rrect(ctx, -w / 2, -h / 2, w, h, 8); fillStroke(ctx, c, 10); [[-1, -1], [1, -1]].forEach(([a, b]) => { circle(ctx, a * (w / 2 - 38), b * (h / 2 - 38), 13); fillStroke(ctx, '#e0392f', 5); }); }
+const T = (ctx, s, x, y, z, c = INK) => text(ctx, s, x, y, z, c, INK, 0, 'Poppins', 700);
+// MISSING poster of the king; the knight looks in from the side.  params: title [lines]
+SCENES.poster_laapata = {
+  draw(ctx, S) {
+    woodWall(ctx); pushIn(ctx, S.lt, 540, 960, .015);
+    ctx.save(); paper(ctx, 540, 960, 680, 800, .025); T(ctx, 'LAAPATA', 0, -285, 122, '#b3261e'); rrect(ctx, -185, -205, 370, 350, 6); fillStroke(ctx, '#cfe3f5', 9); drawPiece(ctx, 'k', 0, 130, 285, true, { shadow: false }); pieceEyes(ctx, 0, 5, 21, Math.sin(S.t * 5), .1);
+    T(ctx, 'Aakhri baar dekha gaya:', 0, 205, 44); T(ctx, 'GHODE KE PAAS', 0, 268, 62, '#b3261e'); ctx.restore();
+    const p = easeOut(clamp((S.lt - .9) / .5)), b = Math.sin(S.t * 3) * 8; if (p > 0) { leggyPiece(ctx, 'n', lerp(1330, 930, p), 1640, 350, false, S.t, p < 1 ? 1 : 0); text(ctx, '?', lerp(1250, 1000, p), 1090 + b, 120, '#fff', INK, 22, 'Poppins', 700); }
+    coverTitle(ctx, S, 300);
+  },
+  cues: S => [['whoosh', S.t0 + .9, .3], ['pop', S.t0 + 1.3, .3]],
+};
+// breaking-news screen: the pawn is on the run, the king behind it.  params: title [lines]
+SCENES.poster_news = {
+  draw(ctx, S) {
+    ctx.fillStyle = '#141b3a'; ctx.fillRect(0, 0, W, H); pushIn(ctx, S.lt, 540, 900, .012);
+    rrect(ctx, 50, 570, 980, 720, 18); fillStroke(ctx, '#2b3a78', 12); ctx.save(); rrect(ctx, 56, 576, 968, 708, 14); ctx.clip();
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { const x = ((i * 160 - S.t * 260) % 1440 + 1440) % 1440 - 160; ctx.fillStyle = (i + j) % 2 ? '#34468c' : '#2b3a78'; ctx.fillRect(x, 576 + j * 110, 161, 111); }
+    ctx.fillStyle = '#1a2450'; ctx.fillRect(50, 1130, 980, 170); const b = Math.abs(Math.sin(S.t * 11)) * 16, b2 = Math.abs(Math.sin(S.t * 13 + 1)) * 20;
+    drawPiece(ctx, 'k', 330, 1160 - b, 330, false, { rot: .1, shadow: false }); drawPiece(ctx, 'p', 775 + Math.sin(S.t * 3) * 14, 1160 - b2, 310, true, { rot: .13, shadow: false });
+    for (let i = 0; i < 3; i++) { const q = (S.lt * 2 + i / 3) % 1; line(ctx, 610 - q * 40, 930 + i * 70, 550 - q * 90, 930 + i * 70, 10, `rgba(255,255,255,${.9 - q * .8})`); }
+    ctx.restore(); rrect(ctx, 80, 600, 190, 66, 10); fillStroke(ctx, '#e0392f', 6); if (S.t % 1 < .65) { circle(ctx, 112, 633, 12); ctx.fillStyle = '#fff'; ctx.fill(); } T(ctx, 'LIVE', 188, 636, 46, '#fff');
+    rrect(ctx, 50, 1180, 980, 110, 8); fillStroke(ctx, '#ffc531', 9); T(ctx, 'PYAADA FARAAR, RAJA PEECHE', 540, 1238, 56);
+    coverTitle(ctx, S, 330);
+  },
+  cues: S => [['ding', S.t0 + .1, .35], ['whoosh', S.t0 + .9, .2]],
+};
+// end card in the poster style.  params: sub, tapAt, piece
+SCENES.follow_poster = {
+  draw(ctx, S) {
+    woodWall(ctx); pushIn(ctx, S.lt, 540, 960, .015); const s = backOut(clamp(S.lt / .3)), tp = S.t - S.at(S.p.tapAt, .6), k = tp > 0 && tp < .16 ? .93 : 1;
+    ctx.save(); ctx.translate(540, 820); ctx.scale(lerp(.9, 1, s), lerp(.9, 1, s)); ctx.translate(-540, -820); paper(ctx, 540, 820, 660, 780, -.03); T(ctx, 'ROZ EK RAAZ', 0, -275, 92); rrect(ctx, -180, -200, 360, 340, 6); const w = Math.floor(S.lt / .7) % 2 === 1; fillStroke(ctx, w ? DARK_SQ : LIGHT_SQ, 9); drawPiece(ctx, S.p.piece || 'n', 0, 122, 310, w, { shadow: false });
+    ctx.save(); ctx.translate(0, 255); ctx.scale(k, k); rrect(ctx, -250, -62, 500, 124, 24); fillStroke(ctx, tp > 0 ? '#3fa35b' : '#e0392f', 9); T(ctx, tp > 0 ? 'FOLLOWED' : 'FOLLOW', 0, 5, 74, '#fff'); ctx.restore(); ctx.restore();
+    if (S.p.sub) text(ctx, S.p.sub, 540, 1470, 50, '#fff', INK, 12, 'Poppins', 600);
+  },
+  cues: S => [['whoosh', S.t0, .2], ['click', S.at(S.p.tapAt, .6), .6]],
+};

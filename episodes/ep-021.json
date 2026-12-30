@@ -3,7 +3,7 @@
   "topic": "The square of the pawn",
   "speed": 1.1,
   "post": {
-    "title": "प्यादे का जादुई डब्बा 📦 राजा पकड़ पाएगा या नहीं?",
+    "title": "प्यादा सबसे बड़ा भगोड़ा 🏃 राजा पकड़ पाएगा या नहीं?",
     "description": "Pyaade ka jaadui dabba: pyaade se aakhri row tak ek chaukor bana. Raja apni chaal mein andar aa gaya, toh pyaada pakda gaya. Dhyaan: raaste mein koi mohra na ho, aur pyaada apni pehli jagah pe ho toh dabba ek khaana aage se bana, kyunki wo do khaane kood sakta hai. #chess #chesstricks #shorts #chessindia #learnchess",
     "tags": [
       "chess",
@@ -18,14 +18,14 @@
   "moves": [],
   "lines": [
     {
-      "text": "Tera pyaada rani banne bhaaga, aur uska raja peeche, jaise chhooti hui train. Pakad payega ya nahi?",
-      "tts": "तेरा प्यादा रानी बनने भागा, और उसका राजा पीछे, जैसे छूटी हुई ट्रेन। पकड़ पाएगा या नहीं?",
+      "text": "Pyaada chess ka sabse bada bhagoda hai. Raja usko pakad payega ya nahi, iska ek raaz hai.",
+      "tts": "प्यादा चेस का सबसे बड़ा भगोड़ा है। राजा उसको पकड़ पाएगा या नहीं, इसका एक राज़ है।",
       "scenes": [
         {
-          "type": "hook_race",
+          "type": "poster_news",
           "title": [
-            "PAKAD",
-            "PAYEGA?"
+            "SABSE BADA",
+            "BHAGODA"
           ]
         }
       ]
@@ -358,8 +358,8 @@
       ]
     },
     {
-      "text": "Andar nahi aa paya? Toh aaram se rani bana, aur raja ko platform se tata kar.",
-      "tts": "अंदर नहीं आ पाया? तो आराम से रानी बना, और राजा को प्लेटफ़ॉर्म से टाटा कर।",
+      "text": "Andar nahi aa paya? Toh aaram se rani bana, aur raja ko door se tata kar.",
+      "tts": "अंदर नहीं आ पाया? तो आराम से रानी बना, और राजा को दूर से टाटा कर।",
       "scenes": [
         {
           "type": "board_pos",
@@ -564,10 +564,10 @@
       "tts": "ये वीडियो उस दोस्त को भेज दे, जो उँगलियों पे गिनता है। और फ़ॉलो कर ले।",
       "scenes": [
         {
-          "type": "follow",
-          "button": "FOLLOW FOR MORE",
+          "type": "follow_poster",
           "sub": "Agla raaz jaldi",
-          "tapAt": "follow"
+          "tapAt": "follow",
+          "piece": "p"
         }
       ]
     }

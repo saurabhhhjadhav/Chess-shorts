@@ -3,7 +3,7 @@
   "topic": "Hide from the knight",
   "speed": 1.1,
   "post": {
-    "title": "घोड़े से छुपने का राज़ 🐴🙈 बस एक ख़ास जगह",
+    "title": "घोड़ा सबसे बड़ा स्टॉकर 🐴🔍 छुपने की एक ही जगह है",
     "description": "Ghode se chhupne ka raaz: raja ko ghode se tirchha, do khaane door rakh. Wahan check dene ke liye ghode ko kam se kam teen chaal lagti hain. Save kar le, time kam ho tab kaam aayega. #chess #chesstricks #shorts #chessindia #learnchess",
     "tags": [
       "chess",
@@ -18,14 +18,14 @@
   "moves": [],
   "lines": [
     {
-      "text": "Ghoda tere raja ke peeche aise pada hai, jaise EMI wale. Par chhupne ki ek secret jagah hai.",
-      "tts": "घोड़ा तेरे राजा के पीछे ऐसे पड़ा है, जैसे ईएमआई वाले। पर छुपने की एक सीक्रेट जगह है।",
+      "text": "Ghoda chess ka sabse bada stalker hai. Par usse chhupne ki ek secret jagah hai.",
+      "tts": "घोड़ा चेस का सबसे बड़ा स्टॉकर है। पर उससे छुपने की एक सीक्रेट जगह है।",
       "scenes": [
         {
-          "type": "hook_chhupo",
+          "type": "poster_laapata",
           "title": [
-            "GHODE SE",
-            "CHHUPO"
+            "SABSE BADA",
+            "STALKER"
           ]
         }
       ]
@@ -139,10 +139,10 @@
       "tts": "ये वीडियो उस दोस्त को भेज दे, जो घोड़े से डरता है। और फ़ॉलो कर ले।",
       "scenes": [
         {
-          "type": "follow",
-          "button": "FOLLOW FOR MORE",
+          "type": "follow_poster",
           "sub": "Agla raaz jaldi",
-          "tapAt": "follow"
+          "tapAt": "follow",
+          "piece": "n"
         }
       ]
     }
