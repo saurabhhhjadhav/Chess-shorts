@@ -1,5 +1,5 @@
 {
- "next_ep": 18,
+ "next_ep": 19,
  "log": [
   {
    "ep": 1,
@@ -147,6 +147,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-29 11:58 UTC",
    "drive": "https://drive.google.com/file/d/1qm_H2HUCJ3YszwUJBvm23533UGTke4oH/view?usp=drivesdk"
+  },
+  {
+   "ep": 18,
+   "topic": "The knight's colour secret",
+   "voice": "elevenlabs",
+   "at": "2026-12-30 02:59 UTC",
+   "drive": "https://drive.google.com/file/d/1msB-Ysj4fiN0b4kFOy5btXcr7Xn44v1f/view?usp=drivesdk"
   }
  ]
 }
