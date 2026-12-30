@@ -1,0 +1,228 @@
+{
+  "id": 32,
+  "slot": "evening",
+  "calm": true,
+  "topic": "The Evergreen Game",
+  "speed": 1.1,
+  "post": {
+    "title": "एक चाल की देरी... और गेम गया 🚆 Evergreen Game",
+    "description": "Evergreen Game: Anderssen vs Dufresne, Berlin, 1852. 21.Qxd7+!! Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24.Bxe7#. Kaale ko bas ek chaal chahiye thi: Qxg2#. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "evergreen game",
+      "anderssen",
+      "double check",
+      "famous chess games",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Kaala agli chaal mein checkmate karne wala hai. Bas ek dikkat hai, chaal safed ki hai.",
+      "tts": "काला अगली चाल में चेकमेट करने वाला है। बस एक दिक्कत है, चाल सफ़ेद की है।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+          "title": "BAS EK CHAAL DOOR",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "f3",
+              "rgba(224,57,47,.4)"
+            ]
+          ],
+          "msgs": [
+            {
+              "p": "q",
+              "name": "Kaali Rani",
+              "text": "Bas ek chaal, please!",
+              "at": "chaal",
+              "enemy": true,
+              "white": false
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "f3",
+              "to": "g2",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Safed ki rani d7 pe, check. Raja ne kha li, party shuru.",
+      "tts": "सफ़ेद की रानी d7 पे, चेक। राजा ने खा ली, पार्टी शुरू।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+          "title": "RANI DE DI",
+          "moves": [
+            "a4d7",
+            "e8d7"
+          ],
+          "at": [
+            "d7",
+            "kha"
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Kaala Raja",
+              "text": "Party meri taraf se!",
+              "at": "party",
+              "enemy": true,
+              "white": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Oont f5 pe. Haathi ka bhi check, oont ka bhi. Party mein police aa gayi.",
+      "tts": "ऊँट f5 पे। हाथी का भी चेक, ऊँट का भी। पार्टी में पुलिस आ गई।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 22",
+          "title": "DOUBLE CHECK",
+          "moves": [
+            "d3f5",
+            "d7e8"
+          ],
+          "at": [
+            "f5",
+            "police"
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d1",
+              "to": "d7",
+              "at": "haathi"
+            },
+            {
+              "kind": "arrow",
+              "from": "f5",
+              "to": "d7",
+              "at": "oont"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Phir check. Raja aur bhaaga. Aur kone mein baithe doosre oont ne kaam khatam kiya. Checkmate.",
+      "tts": "फिर चेक। राजा और भागा। और कोने में बैठे दूसरे ऊँट ने काम ख़तम किया। चेकमेट।",
+      "pause_after": 0.5,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1r2k1r1/pbp1np1p/1b3P2/5B2/8/B1P2q2/P4PPP/3R2K1 w - - 2 23",
+          "title": "BHAAG RAJA",
+          "moves": [
+            "f5d7",
+            "e8f8",
+            "a3e7"
+          ],
+          "at": [
+            "phir",
+            "bhaaga",
+            "oont"
+          ],
+          "msgs": [
+            {
+              "p": "b",
+              "name": "Doosra Oont",
+              "text": "Mujhe toh sab bhool gaye the.",
+              "at": "checkmate"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "f8",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Kaale ki train bas ek chaal se chhoot gayi.",
+      "tts": "काले की ट्रेन बस एक चाल से छूट गई।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1r3kr1/pbpBBp1p/1b3P2/8/8/2P2q2/P4PPP/3R2K1 b - - 0 24",
+          "title": "TRAIN CHHOOT GAYI",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "f3",
+              "to": "g2",
+              "at": "train"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isko kehte hain Evergreen Game. Anderssen, Berlin, 1852.",
+      "tts": "इसको कहते हैं एवरग्रीन गेम। एंडरसन, बर्लिन, 1852।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1r3kr1/pbpBBp1p/1b3P2/8/8/2P2q2/P4PPP/3R2K1 b - - 0 24",
+          "title": "EVERGREEN GAME",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "24 CHAAL",
+              "at": "1852"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jiski train hamesha chhoot jaati hai. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जिसकी ट्रेन हमेशा छूट जाती है। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Time pe aana",
+          "tapAt": "follow",
+          "piece": "q",
+          "wall": [
+            "#1f5a3a",
+            "#07160e"
+          ],
+          "head": "ASLI GAMES",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#1f5a3a",
+    "#07160e"
+  ]
+}

@@ -135,3 +135,10 @@ Ep 18 "Ghode ka raaz" got 1,200+ likes; the 16 videos with a life-story joke ave
 - **Morning** = secrets, puzzles, fights, stories in the ep 20-27 style (approved). Hooks talk about the piece or the game, never the viewer; tone "dekho, bhej do, kar lo".
 - **Evening** = must look and sound different from the morning (owner's request); format not chosen yet.
 - Do not use `from` as a scene setting: it is reserved for the word where a second scene starts.
+
+## Evening style: "Asli games" (from episode 28)
+- One amazing finish from a real, famous game. The board is on screen from the first second; no poster, no separate joke screen.
+- The fun sits inside the chess: an everyday comparison in the voice (sale, mummy-papa, samosa) and one-line reactions of the pieces under the caption (`msgs` on `board_pos`).
+- `"slot": "evening"`, `"calm": true` (text fades in, no bounce), 28 to 37 seconds, ends with "Ye video us dost ko bhej do, jo ... Aur follow kar lo."
+- Replay the whole game with python-chess first and check every mate and every "forced" claim. If a story about the game is not proven, say "kehte hain".
+- Used so far: Morphy 1858 (28), Reti 1910 (29), Edward Lasker 1912 (30), Immortal 1851 (31), Evergreen 1852 (32), Marshall 1912 (33).

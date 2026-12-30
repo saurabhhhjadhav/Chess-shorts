@@ -28,7 +28,7 @@ const CHUNKS = (() => {
 const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').replace(/\s+/g, ' ').trim();
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
-  const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
+  const k = clamp((t - c.s) / .1); const sc = typeof EP !== 'undefined' && EP.calm ? .97 + .03 * k : .82 + .18 * backOut(k);   // "calm": true in an episode = text appears softly, no bounce
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
   text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 13, 'Poppins', 700);

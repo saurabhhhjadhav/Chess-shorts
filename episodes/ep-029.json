@@ -1,0 +1,209 @@
+{
+  "id": 29,
+  "slot": "evening",
+  "calm": true,
+  "topic": "Réti vs Tartakower: queen sacrifice and double check",
+  "speed": 1.1,
+  "post": {
+    "title": "रानी फ्री में दी, दो चाल बाद checkmate 😱 असली गेम, 1910",
+    "description": "Asli game: Réti vs Tartakower, Vienna, 1910. 9.Qd8+!! Kxd8 10.Bg5+ Kc7 11.Bd8#. Agar 10...Ke8, toh 11.Rd8#. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "queen sacrifice",
+      "double check",
+      "reti tartakower",
+      "famous chess games",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Safed abhi poori rani free mein dega. Aur do chaal baad checkmate bhi.",
+      "tts": "सफ़ेद अभी पूरी रानी फ्री में देगा। और दो चाल बाद चेकमेट भी।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+          "title": "RANI FREE MEIN?",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "d3",
+              "rgba(255,197,49,.55)"
+            ]
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Kaala Raja",
+              "text": "Aaj toh lottery lag gayi!",
+              "at": "checkmate",
+              "enemy": true,
+              "white": false
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d3",
+              "to": "d8",
+              "at": "rani"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani d8 pe, check. Raja ko khaani hi padi. Itna mehenga khaana pehli baar khaya.",
+      "tts": "रानी d8 पे, चेक। राजा को खानी ही पड़ी। इतना महँगा खाना पहली बार खाया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+          "title": "RANI D8 PE",
+          "moves": [
+            "d3d8",
+            "e8d8"
+          ],
+          "at": [
+            "d8",
+            "khaani"
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Kaala Raja",
+              "text": "Bill kaun dega?",
+              "at": "mehenga",
+              "enemy": true,
+              "white": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab jaadu dekho. Oont hata, aur do jagah se ek saath check. Jaise mummy aur papa dono ek saath phone kar dein.",
+      "tts": "अब जादू देखो। ऊँट हटा, और दो जगह से एक साथ चेक। जैसे मम्मी और पापा दोनों एक साथ फ़ोन कर दें।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+          "title": "DOUBLE CHECK",
+          "moves": [
+            "d2g5"
+          ],
+          "at": [
+            "oont"
+          ],
+          "msgs": [
+            {
+              "p": "b",
+              "name": "Oont",
+              "text": "Kahan ho, beta?",
+              "at": "mummy"
+            },
+            {
+              "p": "r",
+              "name": "Haathi",
+              "text": "Ghar aa jao!",
+              "at": "papa"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d1",
+              "to": "d8",
+              "at": "do"
+            },
+            {
+              "kind": "arrow",
+              "from": "g5",
+              "to": "d8",
+              "at": "saath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Double check mein sirf bhaag sakte ho. Raja c7 pe bhaaga, oont d8 pe. Checkmate.",
+      "tts": "डबल चेक में सिर्फ़ भाग सकते हो। राजा c7 पे भागा, ऊँट d8 पे। चेकमेट।",
+      "pause_after": 0.4,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rnbk1b1r/pp3ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR b - - 1 10",
+          "title": "BHAAGO!",
+          "moves": [
+            "d8c7",
+            "g5d8"
+          ],
+          "at": [
+            "bhaaga",
+            "d8"
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "c7",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Doosri taraf bhaagta, toh haathi se checkmate. Ye asli game hai. Vienna, 1910. Sirf gyarah chaal.",
+      "tts": "दूसरी तरफ़ भागता, तो हाथी से चेकमेट। ये असली गेम है। वियना, 1910। सिर्फ़ ग्यारह चाल।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rnbB1b1r/ppk2ppp/2p5/4q3/4n3/8/PPP2PPP/2KR1BNR b - - 3 11",
+          "title": "RETI, VIENNA 1910",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "11 CHAAL",
+              "at": "gyarah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jo mummy ka phone nahi uthaata. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जो मम्मी का फ़ोन नहीं उठाता। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Phone utha lo pehle",
+          "tapAt": "follow",
+          "piece": "b",
+          "wall": [
+            "#5a2f6b",
+            "#140a1c"
+          ],
+          "head": "ASLI GAMES",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#5a2f6b",
+    "#140a1c"
+  ]
+}

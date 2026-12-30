@@ -1,0 +1,198 @@
+{
+  "id": 31,
+  "slot": "evening",
+  "calm": true,
+  "topic": "The Immortal Game",
+  "speed": 1.1,
+  "post": {
+    "title": "दो हाथी, ऊँट और रानी... सब दे दिया, फिर भी जीता 👑 Immortal Game",
+    "description": "Immortal Game: Anderssen vs Kieseritzky, London, 1851. 22.Qf6+!! Nxf6 23.Be7#. Do haathi, ek oont aur rani dekar jeeta. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "immortal game",
+      "anderssen",
+      "queen sacrifice",
+      "famous chess games",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Safed do haathi aur ek oont de chuka hai. Ab rani bhi dega. Aur phir bhi jeetega.",
+      "tts": "सफ़ेद दो हाथी और एक ऊँट दे चुका है। अब रानी भी देगा। और फिर भी जीतेगा।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+          "title": "SAB KUCH DAAN",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "f3",
+              "rgba(255,197,49,.55)"
+            ]
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Raja",
+              "text": "Ghar mein kuch bacha hai?",
+              "at": "jeetega"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "f3",
+              "to": "f6",
+              "at": "rani"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani f6 pe, check. Ghode ne kha li. Itna daan toh log shaadi mein bhi nahi dete.",
+      "tts": "रानी f6 पे, चेक। घोड़े ने खा ली। इतना दान तो लोग शादी में भी नहीं देते।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+          "title": "RANI BHI GAYI",
+          "moves": [
+            "f3f6",
+            "g8f6"
+          ],
+          "at": [
+            "f6",
+            "kha"
+          ],
+          "msgs": [
+            {
+              "p": "n",
+              "name": "Kaala Ghoda",
+              "text": "Lifafa bhi doge?",
+              "at": "shaadi",
+              "enemy": true,
+              "white": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab chup chaap oont e7 pe. Checkmate.",
+      "tts": "अब चुप चाप ऊँट e7 पे। चेकमेट।",
+      "pause_after": 0.5,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23",
+          "title": "CHUPKE SE",
+          "moves": [
+            "d6e7"
+          ],
+          "at": [
+            "e7"
+          ],
+          "msgs": [
+            {
+              "p": "b",
+              "name": "Oont",
+              "text": "Main hoon na.",
+              "at": "checkmate"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "d8",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dekho kitne bache. Do ghode aur ek oont. Itni si team ne poora match jeet liya.",
+      "tts": "देखो कितने बचे। दो घोड़े और एक ऊँट। इतनी सी टीम ने पूरा मैच जीत लिया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23",
+          "title": "CHHOTI TEAM, BADA KAAM",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d5",
+              "at": "ghode"
+            },
+            {
+              "kind": "glow",
+              "sq": "g7",
+              "at": "ghode"
+            },
+            {
+              "kind": "glow",
+              "sq": "e7",
+              "at": "oont"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isko kehte hain Immortal Game. Anderssen, London, 1851.",
+      "tts": "इसको कहते हैं इम्मॉर्टल गेम। एंडरसन, लंदन, 1851।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23",
+          "title": "IMMORTAL GAME",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "23 CHAAL",
+              "at": "1851"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jo ek pyaada jaate hi resign kar deta hai. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जो एक प्यादा जाते ही रिज़ाइन कर देता है। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Haar mat maano",
+          "tapAt": "follow",
+          "piece": "b",
+          "wall": [
+            "#6b551f",
+            "#161006"
+          ],
+          "head": "ASLI GAMES",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#6b551f",
+    "#161006"
+  ]
+}

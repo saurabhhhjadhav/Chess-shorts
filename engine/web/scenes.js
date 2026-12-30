@@ -95,7 +95,7 @@ function stamp(ctx, x, y, str, p, c = 'rgba(205,40,40,.95)', size = 120) {
   rrect(ctx, -w / 2, -size * .7, w, size * 1.4, 22); ctx.lineWidth = 14; ctx.strokeStyle = c; ctx.stroke(); text(ctx, str, 0, 6, size, c, INK, 0, 'Poppins', 700); ctx.restore();
 }
 function stampDown(S) { return (S.p.fx || []).some(f => f.kind === 'stamp' && !f.y && S.t >= (S.at(f.at, null) ?? 1e9)); }
-function titleText(ctx, str, lt, y = 200, size = 80) { if (!str) return; const ts = backOut(clamp(lt / .35)); ctx.save(); ctx.translate(540, y); ctx.scale(ts, ts); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; if (w > 960) ctx.scale(960 / w, 960 / w); text(ctx, str, 0, 0, size, '#f2b52a', INK, 14, 'Poppins', 700); ctx.restore(); }
+function titleText(ctx, str, lt, y = 200, size = 80) { if (!str) return; const calm = typeof EP !== 'undefined' && EP.calm, ts = calm ? 1 : backOut(clamp(lt / .35)); ctx.save(); if (calm) ctx.globalAlpha = clamp(lt / .25); ctx.translate(540, y); ctx.scale(ts, ts); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; if (w > 960) ctx.scale(960 / w, 960 / w); text(ctx, str, 0, 0, size, '#f2b52a', INK, 14, 'Poppins', 700); ctx.restore(); }
 const BX = 90, BY = 330, BS = 900, SQ = BS / 8;
 function boardBG(ctx) { const g = ctx.createRadialGradient(540, 700, 100, 540, 760, 1100); const bg = (typeof EP !== 'undefined' && EP.bg) || ['#46507e', '#1d1f33']; g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }   // "bg": [centre, edge] in an episode changes the colour behind the board
 function miniBoard(ctx, S) {

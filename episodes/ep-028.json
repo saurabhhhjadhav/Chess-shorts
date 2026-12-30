@@ -1,0 +1,255 @@
+{
+  "id": 28,
+  "slot": "evening",
+  "calm": true,
+  "topic": "Morphy, Opera Game: queen sacrifice and mate",
+  "speed": 1.1,
+  "post": {
+    "title": "रानी ख़ुद मरने गई... और checkmate 🤯 असली गेम, 1858",
+    "description": "Asli game: Paul Morphy, Paris Opera, 1858. 16.Qb8+!! Nxb8 17.Rd8#. Rani di, aur satrah chaal mein game khatam. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "queen sacrifice",
+      "paul morphy",
+      "opera game",
+      "famous chess games",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Rani khud marne ja rahi hai. Aur yahi jeetne wali chaal hai.",
+      "tts": "रानी ख़ुद मरने जा रही है। और यही जीतने वाली चाल है।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
+          "title": "RANI KI QURBAANI",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "b3",
+              "rgba(255,197,49,.55)"
+            ]
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Raja",
+              "text": "Rani, ruko!",
+              "at": "yahi"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "b3",
+              "to": "b8",
+              "at": "marne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Rani b8 pe, check. Ghode ne turant kha li, jaise sale ka aakhri din ho.",
+      "tts": "रानी b8 पे, चेक। घोड़े ने तुरंत खा ली, जैसे सेल का आख़री दिन हो।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
+          "title": "QUEEN SACRIFICE",
+          "moves": [
+            "b3b8",
+            "d7b8"
+          ],
+          "at": [
+            "b8",
+            "kha"
+          ],
+          "msgs": [
+            {
+              "p": "n",
+              "name": "Ghoda",
+              "text": "Free rani!",
+              "at": "sale",
+              "enemy": true,
+              "white": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Par wahi ghoda darwaza rok ke khada tha. Haathi d8 pe. Checkmate.",
+      "tts": "पर वही घोड़ा दरवाज़ा रोक के खड़ा था। हाथी d8 पे। चेकमेट।",
+      "pause_after": 0.5,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 1",
+          "title": "DARWAZA KHULA",
+          "moves": [
+            "d1d8"
+          ],
+          "at": [
+            "d8"
+          ],
+          "hl": [
+            [
+              "d2",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ],
+            [
+              "d3",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ],
+            [
+              "d4",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ],
+            [
+              "d5",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ],
+            [
+              "d6",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ],
+            [
+              "d7",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ],
+            [
+              "d8",
+              "rgba(63,163,91,.5)",
+              "darwaza",
+              "haathi"
+            ]
+          ],
+          "msgs": [
+            {
+              "p": "r",
+              "name": "Haathi",
+              "text": "Thank you, Rani ji.",
+              "at": "checkmate"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "e8",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Raja haathi ko kha nahi sakta, oont usko bacha raha hai. Aur baaki raaste apne hi rishtedaaron ne rok rakhe hain.",
+      "tts": "राजा हाथी को खा नहीं सकता, ऊँट उसको बचा रहा है। और बाक़ी रास्ते अपने ही रिश्तेदारों ने रोक रखे हैं।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 0 1",
+          "title": "KYUN CHECKMATE?",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "f8",
+              "rgba(224,57,47,.4)",
+              "baaki"
+            ],
+            [
+              "f7",
+              "rgba(224,57,47,.4)",
+              "baaki"
+            ]
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Kaala Raja",
+              "text": "Thoda side do yaar!",
+              "at": "rishtedaaron",
+              "enemy": true,
+              "white": false
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "g5",
+              "to": "d8",
+              "at": "oont"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye asli game hai. Paul Morphy, Paris, 1858. Sirf satrah chaal.",
+      "tts": "ये असली गेम है। पॉल मॉर्फी, पेरिस, 1858। सिर्फ़ सत्रह चाल।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 0 1",
+          "title": "MORPHY, PARIS 1858",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "17 CHAAL",
+              "at": "satrah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jo rani bachaane mein game haar jaata hai. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जो रानी बचाने में गेम हार जाता है। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Kal ek aur asli game",
+          "tapAt": "follow",
+          "piece": "q",
+          "wall": [
+            "#14505a",
+            "#081117"
+          ],
+          "head": "ASLI GAMES",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#14505a",
+    "#081117"
+  ]
+}

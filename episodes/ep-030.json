@@ -1,0 +1,238 @@
+{
+  "id": 30,
+  "slot": "evening",
+  "calm": true,
+  "topic": "Edward Lasker vs Thomas: the king walk",
+  "speed": 1.1,
+  "post": {
+    "title": "राजा घूमने निकला... दुश्मन के घर पहुँच गया 🚶 असली गेम, 1912",
+    "description": "Asli game: Edward Lasker vs George Thomas, London, 1912. 11.Qxh7+!! ke baad kaala raja h7 se g1 tak chala, aur 18.Kd2# se game khatam. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "king walk",
+      "queen sacrifice",
+      "edward lasker",
+      "famous chess games",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Is game mein raja ghar se nikla, aur seedha dushman ke ghar pahunch gaya.",
+      "tts": "इस गेम में राजा घर से निकला, और सीधा दुश्मन के घर पहुँच गया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+          "title": "RAJA KI YATRA",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "g8",
+              "rgba(255,197,49,.55)"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "g8",
+              "to": "g1",
+              "at": "dushman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Shuru hua rani se. h7 pe check. Raja ne kha li. Bas, ab ghar ka raasta bhool jao.",
+      "tts": "शुरू हुआ रानी से। h7 पे चेक। राजा ने खा ली। बस, अब घर का रास्ता भूल जाओ।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+          "title": "RANI DE DI",
+          "moves": [
+            "h5h7",
+            "g8h7"
+          ],
+          "at": [
+            "h7",
+            "kha"
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Kaala Raja",
+              "text": "Bas sabzi lene ja raha hoon.",
+              "at": "ghar",
+              "enemy": true,
+              "white": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ghode ka check. Doosre ghode ka check. Pyaada bhi check de raha hai. Jaise har mod pe naaka laga ho.",
+      "tts": "घोड़े का चेक। दूसरे घोड़े का चेक। प्यादा भी चेक दे रहा है। जैसे हर मोड़ पे नाका लगा हो।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rn3r2/pbppq1pk/1p2pb2/4N3/3PN3/3B4/PPP2PPP/R3K2R w KQ - 0 12",
+          "title": "NAAKA HI NAAKA",
+          "moves": [
+            "e4f6",
+            "h7h6",
+            "e5g4",
+            "h6g5",
+            "h2h4",
+            "g5f4"
+          ],
+          "at": [
+            0.06,
+            0.2,
+            0.32,
+            0.46,
+            0.58,
+            0.74
+          ],
+          "msgs": [
+            {
+              "p": "p",
+              "name": "Pyaada",
+              "text": "Licence dikhao!",
+              "at": "naaka"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Pyaada, check. Oont, check. Haathi, check. Aur raja pahunch gaya safed ke ghar mein.",
+      "tts": "प्यादा, चेक। ऊँट, चेक। हाथी, चेक। और राजा पहुँच गया सफ़ेद के घर में।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P1kNP/3B4/PPP2PP1/R3K2R w KQ - 1 15",
+          "title": "WELCOME!",
+          "moves": [
+            "g2g3",
+            "f4f3",
+            "d3e2",
+            "f3g2",
+            "h1h2",
+            "g2g1"
+          ],
+          "at": [
+            0.05,
+            0.19,
+            0.3,
+            0.43,
+            0.53,
+            "pahunch"
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Kaala Raja",
+              "text": "Ye kahan aa gaya main?",
+              "at": "ghar",
+              "enemy": true,
+              "white": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab safed raja bas ek khaana hata. Peeche se haathi ka check. Checkmate.",
+      "tts": "अब सफ़ेद राजा बस एक खाना हटा। पीछे से हाथी का चेक। चेकमेट।",
+      "pause_after": 0.5,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BP1R/R3K1k1 w Q - 5 18",
+          "title": "EK KHAANA",
+          "moves": [
+            "e1d2"
+          ],
+          "at": [
+            "hata"
+          ],
+          "msgs": [
+            {
+              "p": "k",
+              "name": "Safed Raja",
+              "text": "Chai peeke jaana.",
+              "at": "checkmate"
+            }
+          ],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "a1",
+              "to": "g1",
+              "at": "haathi"
+            },
+            {
+              "kind": "mate",
+              "king": "g1",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Asli game hai. Edward Lasker aur George Thomas, London, 1912.",
+      "tts": "असली गेम है। एडवर्ड लास्कर और जॉर्ज थॉमस, लंदन, 1912।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPPKBP1R/R5k1 b - - 6 18",
+          "title": "LONDON, 1912",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "18 CHAAL",
+              "at": "1912"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jo paanch minute bolke teen ghante baad aata hai. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जो पाँच मिनट बोलके तीन घंटे बाद आता है। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Ghar pe raho, safe raho",
+          "tapAt": "follow",
+          "piece": "k",
+          "wall": [
+            "#6b2a2a",
+            "#160808"
+          ],
+          "head": "ASLI GAMES",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#6b2a2a",
+    "#160808"
+  ]
+}
