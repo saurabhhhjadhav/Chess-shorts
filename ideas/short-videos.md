@@ -29,3 +29,11 @@ Rani hai tere paas, uske paas sirf raja. Aur tune game draw kar diya. Kaise bhai
 - Oont ka dhokha: edge pawn + bishop that does not match the promotion corner = draw
 - Do raja ki aankh-micholi: opposition, whoever has to move gives way
 - Asked in the comments: rules for queenside castling (the rook may pass an attacked b-square, the king may not)
+
+## Next 6 topics suggested (Dec 30, waiting for his pick; hook = "<piece> chess ka sabse bada ...")
+1. Pyaada = chhupa rustam (en passant), CCTV footage look
+2. Raja = qaidi of his own pawns (back rank mate, one pawn move opens a window), jail look
+3. Oont = dhokha (wrong-colour bishop + edge pawn = draw), police mugshot
+4. Raja = ziddi (opposition), boxing poster
+5. Haathi = aalsi (put him on an open line), employee ID card
+6. Rani = drama queen (out too early, everyone chases her), film poster

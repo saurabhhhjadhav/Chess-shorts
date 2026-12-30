@@ -124,3 +124,8 @@ Ep 18 "Ghode ka raaz" got 1,200+ likes; the 16 videos with a life-story joke ave
 - 60 s opening videos in the same tone are a later test.
 - **Hook pattern (from ep 18):** the first word is a chess piece and the line makes a big claim: "Ghoda chess ka sabse bada dhokebaaz hai. Aur uska ek raaz hai." Talk about chess from the first second.
 - **No stick figures.** Covers are posters / news screens with chess pieces, a new idea every time (`poster_laapata`, `poster_news`, `hook_wanted`; next: mugshot, boxing poster). End card: `follow_poster` (`sub`, `tapAt`, `piece`).
+
+## Pronunciation (checked against the real audio, Dec 30)
+- The voice says **राज़ as "raj"**: do not use "raaz" in the voice, say "secret" (सीक्रेट). It is fine as text on a poster.
+- शर्मा is a surname. "Sharma jaaye" is **शरमा जाए**. एग्जाम, ज्यादा, जरूरी: without the dot. Add new ones to `pipeline/pronounce.json`.
+- No gaps inside a phrase: `close_gaps` shortens silences between words that have no punctuation between them. Put a comma or full stop only where a person would really pause.

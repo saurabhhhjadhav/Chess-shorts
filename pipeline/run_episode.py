@@ -82,6 +82,7 @@ def spoken(text):
         if re.fullmatch(r'[a-hA-H][1-8]', core): core = _LET[core[0].lower()] + ' ' + _NUM[core[1]]
         else: core = SAY.get(core.lower(), core)
         if not core.startswith('फ\u093cॉलो'): core = core.replace('फ\u093c', 'फ')   # the voice misreads फ़ (फ़्री, फ़ुल -> "fal"); फ़ॉलो is fine
+        core = core.replace('ख\u093c', 'ख')   # ख़तम, ख़ाली: everyone writes and says them with a plain ख
         new = pre + core + post; out.append(new); counts.append(len(new.split()))
     return ' '.join(out), counts
 
@@ -152,6 +153,29 @@ def squeeze(audio, max_gap=0.5, keep=0.35, thresh=0.012):
             elif t > a: d += t - a
         return t - d
     return out, tmap
+
+
+def close_gaps(audio, tokens, words, most=0.15, keep=0.07, thresh=0.012):
+    """Inside a phrase a Hindi speaker runs the words together. Shorten a silence between two words when there is no
+    punctuation between them ("sharma | jaaye"). Only silence is removed, never sound."""
+    import numpy as np
+    if len(tokens) != len(words): return audio, words, []
+    hop = int(.01 * SR_V); cuts, done = [], []
+    for i in range(len(words) - 1):
+        if re.search(r'[.?!।,:;…]["\'”]*$', tokens[i]): continue
+        x, y = int((words[i][0] + words[i][1]) / 2 * SR_V), int((words[i + 1][0] + words[i + 1][1]) / 2 * SR_V)
+        q = [float(np.sqrt(np.mean(audio[k:k + hop] ** 2))) < thresh for k in range(x, max(x, y - hop), hop)]; best, run = (0, 0), 0
+        for j, v in enumerate(q + [False]):
+            if v: run += 1; continue
+            if run > best[1]: best = (j - run, run)
+            run = 0
+        if best[1] * .01 > most: s = x + best[0] * hop; e = s + best[1] * hop; cuts.append((s + int(keep / 2 * SR_V), e - int(keep / 2 * SR_V))); done.append((tokens[i] + ' | ' + tokens[i + 1], round(best[1] * .01, 2)))
+    if not cuts: return audio, words, []
+    parts, last = [], 0
+    for s, e in cuts: parts.append(audio[last:s]); last = e
+    parts.append(audio[last:]); cs = [(s / SR_V, e / SR_V) for s, e in cuts]
+    f = lambda t: t - sum(min(max(t - s, 0), e - s) for s, e in cs)
+    return np.concatenate(parts), [(f(s), f(e)) for s, e in words], done
 
 
 def _trim(audio, words):
@@ -237,6 +261,8 @@ def voice_elevenlabs(ep):
             log(f'  voice "{who}" not available, using the main voice: {ex}'); got = _tts_line(texts[n], prev, nxt, key, voice, model, vs)
         a, w = _trim(*got)
         w = regroup(w, said[n][1])
+        a, w, shut = close_gaps(a, toks[n], w)
+        for g, d in shut: log(f'  gap closed ({d}s): {g}')
         a, f = squeeze(a); raw.append((a, [(f(x), f(y)) for x, y in w]))
     mine = [n for n, sg in enumerate(segs) if not sg[1]]
     rates = [phrase_rate(toks[n][a:b], raw[n][1][a:b]) for n in mine if len(toks[n]) == len(raw[n][1]) for a, b in phrases(toks[n]) if b - a >= 3]

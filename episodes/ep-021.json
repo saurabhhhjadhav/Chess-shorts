@@ -18,8 +18,8 @@
   "moves": [],
   "lines": [
     {
-      "text": "Pyaada chess ka sabse bada bhagoda hai. Raja usko pakad payega ya nahi, iska ek raaz hai.",
-      "tts": "प्यादा चेस का सबसे बड़ा भगोड़ा है। राजा उसको पकड़ पाएगा या नहीं, इसका एक राज़ है।",
+      "text": "Pyaada chess ka sabse bada bhagoda hai. Raja usko pakad payega ya nahi, iska ek secret hai.",
+      "tts": "प्यादा चेस का सबसे बड़ा भगोड़ा है। राजा उसको पकड़ पाएगा या नहीं, इसका एक सीक्रेट है।",
       "scenes": [
         {
           "type": "poster_news",
@@ -68,8 +68,8 @@
       ]
     },
     {
-      "text": "Raaz ye hai. Pyaade se aakhri row tak, ek chaukor dabba bana.",
-      "tts": "राज़ ये है। प्यादे से आख़री रो तक, एक चौकोर डब्बा बना।",
+      "text": "Secret ye hai. Pyaade se aakhri row tak, ek chaukor dabba bana.",
+      "tts": "सीक्रेट ये है। प्यादे से आख़री रो तक, एक चौकोर डब्बा बना।",
       "scenes": [
         {
           "type": "board_pos",
