@@ -1,0 +1,126 @@
+{
+  "id": 26,
+  "slot": "morning",
+  "topic": "The longest tournament game",
+  "speed": 1.1,
+  "post": {
+    "title": "269 चाल, 20 घंटे, और रिज़ल्ट? 😂 चेस की सबसे लंबी गेम",
+    "description": "Ivan Nikolic vs Goran Arsovic, Belgrade 1989: 269 chaal, 20 ghante 15 minute, aur draw. Aaj 50 chaal tak na pyaada hile na kuch kate, toh draw maang sakte hain. (Video mein aakhri position sirf samjhane ke liye hai.) #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "longest chess game",
+      "chess history",
+      "chess facts",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Ye chess ki sabse lambi tournament game hai. Do sau unhattar chaal!",
+      "tts": "ये चेस की सबसे लंबी टूर्नामेंट गेम है। दो सौ उनहत्तर चाल!",
+      "scenes": [
+        {
+          "type": "cover_record",
+          "title": [
+            "SABSE LAMBI",
+            "GAME"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Saal 1989, sheher Belgrade. Do khiladi baithe, Nikolic aur Arsovic.",
+      "tts": "साल 1989, शहर बेलग्रेड। दो खिलाड़ी बैठे, निकोलिच और आर्सोविच।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "title": "BELGRADE, 1989",
+          "moves": [],
+          "at": []
+        }
+      ]
+    },
+    {
+      "text": "Chaal pe chaal, chaal pe chaal. Bees ghante se zyada khel chala. Kursi bhi bol padi, ab bas karo.",
+      "tts": "चाल पे चाल, चाल पे चाल। बीस घंटे से ज़्यादा खेल चला। कुर्सी भी बोल पड़ी, अब बस करो।",
+      "scenes": [
+        {
+          "type": "story_counter",
+          "n0": 1,
+          "to": 269,
+          "sleep": "bees"
+        }
+      ]
+    },
+    {
+      "text": "Aakhir mein ek ke paas raja aur haathi, doosre ke paas ek oont zyada. Phir bhi koi haarne ko taiyaar nahi.",
+      "tts": "आख़िर में एक के पास राजा और हाथी, दूसरे के पास एक ऊँट ज़्यादा। फिर भी कोई हारने को तैयार नहीं।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/3k4/1r6/3b4/8/4K3/R7 w - - 0 1",
+          "title": "KUCH AISA BACHA THA",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "d4",
+              "at": "oont"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aur itni mehnat ke baad result? Draw.",
+      "tts": "और इतनी मेहनत के बाद रिजल्ट? ड्रॉ।",
+      "pause_after": 0.5,
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "DRAW",
+          "sub": "269 chaal ke baad"
+        }
+      ]
+    },
+    {
+      "text": "Aaj pachaas chaal tak koi pyaada na hile aur kuch na kate, toh draw maang sakte ho. Shukar hai.",
+      "tts": "आज पचास चाल तक कोई प्यादा न हिले और कुछ न कटे, तो ड्रॉ माँग सकते हो। शुकर है।",
+      "scenes": [
+        {
+          "type": "story_counter",
+          "n0": 1,
+          "to": 50,
+          "sleep": "shukar"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jo ek chaal mein aadha ghanta lagaata hai. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जो एक चाल में आधा घंटा लगाता है। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Jaldi chalo bhai",
+          "tapAt": "follow",
+          "piece": "k",
+          "wall": [
+            "#8f7a5a",
+            "#1c1712"
+          ],
+          "head": "CHAL BHI DO!",
+          "headSize": 84
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#6b5a42",
+    "#1c1712"
+  ]
+}

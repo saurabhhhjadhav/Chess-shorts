@@ -1,0 +1,324 @@
+{
+  "id": 25,
+  "slot": "morning",
+  "topic": "Bishop vs knight",
+  "speed": 1.1,
+  "post": {
+    "title": "ऊँट vs घोड़ा 🥊 पुरानी दुश्मनी, आज फ़ैसला",
+    "description": "Oont vs ghoda: khula board ho toh oont behtar, band board ho toh ghoda. Aur do oont saath hon, toh bahut khatarnaak. Tum kis team mein ho? Comment karo. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "bishop vs knight",
+      "chess strategy",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Oont aur ghode ki purani dushmani hai. Aaj faisla hoga, kaun behtar hai.",
+      "tts": "ऊँट और घोड़े की पुरानी दुश्मनी है। आज फैसला होगा, कौन बेहतर है।",
+      "scenes": [
+        {
+          "type": "cover_boxing",
+          "title": [
+            "OONT",
+            "VS GHODA"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Round ek. Khula board. Oont ek chaal mein us paar. Ghoda abhi raasta pooch raha hai. Oont jeeta.",
+      "tts": "राउंड एक। खुला बोर्ड। ऊँट एक चाल में उस पार। घोड़ा अभी रास्ता पूछ रहा है। ऊँट जीता।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "1k6/8/8/8/8/8/8/B5KN w - - 0 1",
+          "title": "ROUND 1: KHULA BOARD",
+          "moves": [
+            "a1h8",
+            "h1g3"
+          ],
+          "at": [
+            "paar",
+            "ghoda"
+          ],
+          "hl": [
+            [
+              "b2",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ],
+            [
+              "c3",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ],
+            [
+              "d4",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ],
+            [
+              "e5",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ],
+            [
+              "f6",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ],
+            [
+              "g7",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ],
+            [
+              "h8",
+              "rgba(255,197,49,.55)",
+              "khula",
+              "paar"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "OONT 1 - 0 GHODA",
+              "at": "jeeta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Round do. Band board. Pyaadon ne raasta rok diya, oont ghar pe hi reh gaya. Ghoda upar se kood gaya.",
+      "tts": "राउंड दो। बंद बोर्ड। प्यादों ने रास्ता रोक दिया, ऊँट घर पे ही रह गया। घोड़ा ऊपर से कूद गया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4k3/8/2p1p1p1/1pPpPpP1/1P1P1P2/8/3N4/2B1K3 w - - 0 1",
+          "title": "ROUND 2: BAND BOARD",
+          "moves": [
+            "d2f3",
+            "f3h4",
+            "h4g6"
+          ],
+          "at": [
+            "ghoda",
+            "upar",
+            "kood"
+          ],
+          "hl": [
+            [
+              "b4",
+              "rgba(224,57,47,.4)",
+              "rok",
+              "ghoda"
+            ],
+            [
+              "f4",
+              "rgba(224,57,47,.4)",
+              "rok",
+              "ghoda"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "BARABAR: 1 - 1",
+              "at": 0.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Aakhri round. Ek oont sirf apne rang pe chalta hai, ghoda dono pe. Par do oont saath aa jaayein, toh poora board unka.",
+      "tts": "आख़री राउंड। एक ऊँट सिर्फ़ अपने रंग पे चलता है, घोड़ा दोनों पे। पर दो ऊँट साथ आ जाएँ, तो पूरा बोर्ड उनका।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4k3/8/8/8/3BB3/8/8/4K3 w - - 0 1",
+          "title": "DO OONT KI JODI",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "e5",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "f6",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "g7",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "h8",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "e3",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "f2",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "g1",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "c5",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "b6",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "a7",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "c3",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "b2",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "a1",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "f5",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "g6",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "h7",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "f3",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "g2",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "h1",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "d5",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "c6",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "b7",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "a8",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "d3",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "c2",
+              "rgba(63,163,91,.5)",
+              "do"
+            ],
+            [
+              "b1",
+              "rgba(63,163,91,.5)",
+              "do"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Faisla ye hai. Khula board, toh oont. Band board, toh ghoda.",
+      "tts": "फैसला ये है। खुला बोर्ड, तो ऊँट। बंद बोर्ड, तो घोड़ा।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "BOARD DEKHO",
+          "sub": "Khula: oont. Band: ghoda."
+        }
+      ]
+    },
+    {
+      "text": "Tum kis team mein ho? Comment mein likho. Aur follow kar lo.",
+      "tts": "तुम किस टीम में हो? कमेंट में लिखो। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Team Oont ya Team Ghoda?",
+          "tapAt": "follow",
+          "piece": "b",
+          "wall": [
+            "#2a4f9a",
+            "#5a1512"
+          ],
+          "head": "TUMHARI TEAM?",
+          "headSize": 78
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#2a4f9a",
+    "#5a1512"
+  ]
+}

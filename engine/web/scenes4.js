@@ -15,8 +15,9 @@ SCENES.board_pos = {
      .map(([s, c]) => [s, col(c)]), hl = mv ? [[mv.u.slice(0, 2), HL_MOVE]].concat(ex) : last ? moveHl(last.slice(0, 2), last.slice(2, 4), ex, true) : ex;
     const at = drawBoard(ctx, BX, BY, BS, shown, { hl, checkPos: pos }); if (piece) slidePiece(ctx, piece, at(mv.u.slice(0, 2)), at(mv.u.slice(2, 4)), q);
     SCENES.board_move.fxDraw.call(this, ctx, S, at, S.t0 + .4 * S.d);
+    if (S.p.timer) { const n = S.p.timer.secs || 5, q = S.t - S.at(S.p.timer.at, .5), left = clamp(1 - q / n), x = 540, y = 1530; if (q > 0) { const k = backOut(clamp(q / .25)) * (left > 0 ? 1 + .05 * Math.max(0, 1 - (q % 1) * 5) : 1); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); circle(ctx, 0, 0, 125); fillStroke(ctx, '#1c1c24', 10); ctx.lineWidth = 24; ctx.lineCap = 'butt'; ctx.strokeStyle = left > .4 ? '#ffc531' : '#e0392f'; ctx.beginPath(); ctx.arc(0, 0, 100, -Math.PI / 2, -Math.PI / 2 + TAU * left); ctx.stroke(); text(ctx, String(Math.max(0, Math.ceil(n - q))), 0, 6, 120, '#fff', INK, 0, 'Poppins', 700); ctx.restore(); } }
   },
-  cues(S) { let pos = fenPos(S.p.fen); return this.steps(S).map(st => { const c = isCapture(pos, st.u); pos = applyUci(pos, st.u); return [c ? 'capture' : 'move', st.land - .02, .85]; }).concat(SCENES.board_move.fxCues(S, S.t0 + .4 * S.d)); },
+  cues(S) { let pos = fenPos(S.p.fen); return this.steps(S).map(st => { const c = isCapture(pos, st.u); pos = applyUci(pos, st.u); return [c ? 'capture' : 'move', st.land - .02, .85]; }).concat(SCENES.board_move.fxCues(S, S.t0 + .4 * S.d), S.p.timer ? Array.from({ length: S.p.timer.secs || 5 }, (_, k) => ['click', S.at(S.p.timer.at, .5) + k, .5]) : []); },
 };
 
 // ---------- covers ----------

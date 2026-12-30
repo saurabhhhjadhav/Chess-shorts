@@ -66,8 +66,8 @@ SCENES.poster_news = {
 // end card in the poster style.  params: sub, tapAt, piece
 SCENES.follow_poster = {
   draw(ctx, S) {
-    woodWall(ctx); pushIn(ctx, S.lt, 540, 960, .015); const s = backOut(clamp(S.lt / .3)), tp = S.t - S.at(S.p.tapAt, .6), k = tp > 0 && tp < .16 ? .93 : 1;
-    ctx.save(); ctx.translate(540, 820); ctx.scale(lerp(.9, 1, s), lerp(.9, 1, s)); ctx.translate(-540, -820); paper(ctx, 540, 820, 660, 780, -.03); T(ctx, 'ROZ EK RAAZ', 0, -275, 92); rrect(ctx, -180, -200, 360, 340, 6); const w = Math.floor(S.lt / .7) % 2 === 1; fillStroke(ctx, w ? DARK_SQ : LIGHT_SQ, 9); drawPiece(ctx, S.p.piece || 'n', 0, 122, 310, w, { shadow: false });
+    if (S.p.wall) gradBG(ctx, S.p.wall[0], S.p.wall[1]); else woodWall(ctx); pushIn(ctx, S.lt, 540, 960, .015); const s = backOut(clamp(S.lt / .3)), tp = S.t - S.at(S.p.tapAt, .6), k = tp > 0 && tp < .16 ? .93 : 1;
+    ctx.save(); ctx.translate(540, 820); ctx.scale(lerp(.9, 1, s), lerp(.9, 1, s)); ctx.translate(-540, -820); paper(ctx, 540, 820, 660, 780, -.03); T(ctx, S.p.head || 'ROZ EK RAAZ', 0, -275, S.p.headSize || 92); rrect(ctx, -180, -200, 360, 340, 6); const w = Math.floor(S.lt / .7) % 2 === 1; fillStroke(ctx, w ? DARK_SQ : LIGHT_SQ, 9); drawPiece(ctx, S.p.piece || 'n', 0, 122, 310, w, { shadow: false });
     ctx.save(); ctx.translate(0, 255); ctx.scale(k, k); rrect(ctx, -250, -62, 500, 124, 24); fillStroke(ctx, tp > 0 ? '#3fa35b' : '#e0392f', 9); T(ctx, tp > 0 ? 'FOLLOWED' : 'FOLLOW', 0, 5, 74, '#fff'); ctx.restore(); ctx.restore();
     if (S.p.sub) text(ctx, S.p.sub, 540, 1470, 50, '#fff', INK, 12, 'Poppins', 600);
   },

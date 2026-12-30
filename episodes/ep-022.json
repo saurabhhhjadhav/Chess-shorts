@@ -1,0 +1,142 @@
+{
+  "id": 22,
+  "slot": "morning",
+  "topic": "En passant",
+  "speed": 1.1,
+  "post": {
+    "title": "प्यादा सबसे बड़ा छुपा रुस्तम 🎥 ये चीटिंग नहीं, असली रूल है",
+    "description": "En passant: saamne wala pyaada do khaane kood ke bagal mein aaye, toh turant usko tirchha maar sakte ho, jaise wo ek hi khaana chala ho. Sirf agli hi chaal mein. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "en passant",
+      "chess rules",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Pyaada chess ka sabse bada chhupa rustam hai. Uski ek chaal dekh ke log bolte hain, ye toh cheating hai.",
+      "tts": "प्यादा चेस का सबसे बड़ा छुपा रुस्तम है। उसकी एक चाल देख के लोग बोलते हैं, ये तो चीटिंग है।",
+      "scenes": [
+        {
+          "type": "cover_cctv",
+          "title": [
+            "CHHUPA",
+            "RUSTAM"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dekho. Saamne wala pyaada do khaane kooda, aur bagal mein aake khada ho gaya. Socha, bach gaya.",
+      "tts": "देखो। सामने वाला प्यादा दो खाने कूदा, और बगल में आके खड़ा हो गया। सोचा, बच गया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4k3/3p1ppp/8/4P3/8/8/5PPP/4K3 b - - 0 1",
+          "title": "BACH GAYA?",
+          "moves": [
+            "d7d5"
+          ],
+          "at": [
+            "kooda"
+          ],
+          "fx": [
+            {
+              "kind": "glow",
+              "sq": "e5",
+              "at": "bagal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Par ye pyaada usko tirchha maar sakta hai, jaise wo ek hi khaana chala ho.",
+      "tts": "पर ये प्यादा उसको तिरछा मार सकता है, जैसे वो एक ही खाना चला हो।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4k3/5ppp/8/3pP3/8/8/5PPP/4K3 w - d6 0 1",
+          "title": "PAKDA GAYA",
+          "moves": [
+            "e5d6"
+          ],
+          "at": [
+            "maar"
+          ],
+          "hl": [
+            [
+              "d6",
+              "rgba(255,197,49,.55)",
+              "tirchha",
+              "maar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Isko kehte hain en passant. Aur ye cheating nahi, asli rule hai.",
+      "tts": "इसको कहते हैं आँ पासाँ। और ये चीटिंग नहीं, असली रूल है।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "EN PASSANT",
+          "sub": "Asli rule hai"
+        }
+      ]
+    },
+    {
+      "text": "Bas ek shart hai. Turant maarna padega. Ek chaal ki deri, aur mauka gaya.",
+      "tts": "बस एक शर्त है। तुरंत मारना पड़ेगा। एक चाल की देरी, और मौका गया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "4k3/5ppp/8/3pP3/8/8/5PPP/4K3 w - d6 0 1",
+          "title": "TURANT!",
+          "moves": [
+            "h2h3",
+            "h7h6"
+          ],
+          "at": [
+            "deri",
+            "aur"
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "MAUKA GAYA",
+              "at": "mauka"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej do, jo ispe jhagda karta hai. Aur follow kar lo.",
+      "tts": "ये वीडियो उस दोस्त को भेज दो, जो इसपे झगड़ा करता है। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Jhagda khatam",
+          "tapAt": "follow",
+          "piece": "p",
+          "wall": [
+            "#3f8f68",
+            "#0b1c14"
+          ],
+          "head": "ROZ EK RAAZ",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#2f6b4f",
+    "#0b1c14"
+  ]
+}

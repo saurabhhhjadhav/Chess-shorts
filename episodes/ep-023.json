@@ -1,0 +1,164 @@
+{
+  "id": 23,
+  "slot": "morning",
+  "topic": "Puzzle: castling is checkmate",
+  "speed": 1.1,
+  "post": {
+    "title": "1 चाल में checkmate 🤯 पर किसी को नहीं दिखता",
+    "description": "Safed ki chaal, ek chaal mein checkmate. Jawaab: O-O-O! Castle karke checkmate. 1.Rd1+ se kaam nahi chalta, kyunki raja c2 pe nikal jaata hai. Dikha tha? Comment mein sach batao. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "chess puzzle",
+      "mate in 1",
+      "castling",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Ye haathi ek chaal mein game jeet sakta hai. Par kisi ko dikh nahi raha.",
+      "tts": "ये हाथी एक चाल में गेम जीत सकता है। पर किसी को दिख नहीं रहा।",
+      "scenes": [
+        {
+          "type": "cover_puzzle",
+          "title": [
+            "1 CHAAL MEIN",
+            "CHECKMATE"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Safed ki chaal hai. Paanch second hain. Socho.",
+      "tts": "सफ़ेद की चाल है। पाँच सेकंड हैं। सोचो।",
+      "pause_after": 5.0,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r7/pp4pp/8/3N3q/8/1P1k1P2/P5PP/R3K1N1 w Q - 0 1",
+          "title": "SAFED KI CHAAL",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "a1",
+              "rgba(255,197,49,.55)",
+              "chaal"
+            ]
+          ],
+          "timer": {
+            "at": "socho",
+            "secs": 5
+          }
+        }
+      ]
+    },
+    {
+      "text": "Haathi seedha check de? Raja aaram se nikal jaayega.",
+      "tts": "हाथी सीधा चेक दे? राजा आराम से निकल जाएगा।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r7/pp4pp/8/3N3q/8/1P1k1P2/P5PP/R3K1N1 w Q - 0 1",
+          "title": "YE NAHI",
+          "moves": [
+            "a1d1",
+            "d3c2"
+          ],
+          "at": [
+            "check",
+            "nikal"
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "NAHI",
+              "at": "nikal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Jawaab hai, castle. Haan, castle! Raja idhar, haathi udhar, aur checkmate.",
+      "tts": "जवाब है, कैसल। हाँ, कैसल! राजा इधर, हाथी उधर, और चेकमेट।",
+      "pause_after": 0.5,
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r7/pp4pp/8/3N3q/8/1P1k1P2/P5PP/R3K1N1 w Q - 0 1",
+          "title": "CASTLE!",
+          "moves": [
+            "e1c1"
+          ],
+          "at": [
+            "idhar"
+          ],
+          "fx": [
+            {
+              "kind": "mate",
+              "king": "d3",
+              "at": "checkmate"
+            },
+            {
+              "kind": "stamp",
+              "text": "CHECKMATE",
+              "at": "checkmate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Jo chaal raja ko bachaane ke liye hoti hai, usi ne game jeeta diya.",
+      "tts": "जो चाल राजा को बचाने के लिए होती है, उसी ने गेम जिता दिया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "r7/pp4pp/8/3N3q/8/1P1k1P2/P5PP/2KR2N1 b - - 0 1",
+          "title": "RAJA NE JITAYA",
+          "moves": [],
+          "at": [],
+          "fx": [
+            {
+              "kind": "arrow",
+              "from": "d1",
+              "to": "d3",
+              "at": "chaal"
+            },
+            {
+              "kind": "glow",
+              "sq": "c1",
+              "at": "raja"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dikha tha? Comment mein sach batao. Aur follow kar lo.",
+      "tts": "दिखा था? कमेंट में सच बताओ। और फ़ॉलो कर लो।",
+      "scenes": [
+        {
+          "type": "follow_poster",
+          "sub": "Dikha tha? Haan ya nahi",
+          "tapAt": "follow",
+          "piece": "r",
+          "wall": [
+            "#5b3fa0",
+            "#170f33"
+          ],
+          "head": "DIKHA THA?",
+          "headSize": 92
+        }
+      ]
+    }
+  ],
+  "bg": [
+    "#5b3fa0",
+    "#170f33"
+  ]
+}

@@ -366,14 +366,24 @@ def master(mix, out):
     log(f'final loudness {got:.1f} LUFS')
 
 
+def pick(state, slot):
+    """The next episode for a morning or evening run: the lowest number not posted yet whose "slot" is this one (or that has no slot)."""
+    done = {x['ep'] for x in state.get('log', [])}
+    for f in sorted((ROOT / 'episodes').glob('ep-*.json')):
+        e = json.loads(f.read_text()); k = int(f.stem[3:])
+        if k not in done and (not slot or e.get('slot') in (None, slot)): return k
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', type=int); ap.add_argument('--file'); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
-    ap.add_argument('--audio'); ap.add_argument('--no-upload', action='store_true')
+    ap.add_argument('--audio'); ap.add_argument('--slot', choices=['morning', 'evening']); ap.add_argument('--no-upload', action='store_true')
     a = ap.parse_args()
     import numpy as np, soundfile as sf
     state = json.loads(STATE.read_text()) if STATE.exists() else {'next_ep': 1, 'log': []}
-    n = a.ep or state['next_ep']
+    n = a.ep or (0 if a.file else pick(state, a.slot))
+    if n is None: log(f'nothing left to post for: {a.slot or "any time"}. Add an episode with this slot.'); return
     epf = Path(a.file).resolve() if a.file else ROOT / 'episodes' / f'ep-{n:03d}.json'
     if a.file: n = json.loads(epf.read_text()).get('id', 0); a.no_upload = True
     if not epf.exists(): raise SystemExit(f'No episode file for episode {n}: {epf.name}. Add it, then re-run.')
@@ -442,8 +452,8 @@ def main():
         log('uploaded:', link)
         try: log('thumbnail:', upload_thumbnail(thumb, f'Ep {n:03d} - thumbnail.jpg'))
         except Exception as ex: log('thumbnail upload failed (video already uploaded):', ex)
-        if not a.ep or a.ep == state['next_ep']: state['next_ep'] = n + 1
         state.setdefault('log', []).append({'ep': n, 'topic': ep.get('topic'), 'voice': mode, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'drive': link})
+        state['next_ep'] = pick(state, None) or n + 1
         STATE.parent.mkdir(exist_ok=True); STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False) + '\n')
     print(json.dumps({'ep': n, 'video': str(out), 'drive': link}))
 

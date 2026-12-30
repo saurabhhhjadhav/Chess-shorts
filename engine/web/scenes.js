@@ -97,7 +97,7 @@ function stamp(ctx, x, y, str, p, c = 'rgba(205,40,40,.95)', size = 120) {
 function stampDown(S) { return (S.p.fx || []).some(f => f.kind === 'stamp' && !f.y && S.t >= (S.at(f.at, null) ?? 1e9)); }
 function titleText(ctx, str, lt, y = 200, size = 80) { if (!str) return; const ts = backOut(clamp(lt / .35)); ctx.save(); ctx.translate(540, y); ctx.scale(ts, ts); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; if (w > 960) ctx.scale(960 / w, 960 / w); text(ctx, str, 0, 0, size, '#f2b52a', INK, 14, 'Poppins', 700); ctx.restore(); }
 const BX = 90, BY = 330, BS = 900, SQ = BS / 8;
-function boardBG(ctx) { const g = ctx.createRadialGradient(540, 700, 100, 540, 760, 1100); g.addColorStop(0, '#46507e'); g.addColorStop(1, '#1d1f33'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+function boardBG(ctx) { const g = ctx.createRadialGradient(540, 700, 100, 540, 760, 1100); const bg = (typeof EP !== 'undefined' && EP.bg) || ['#46507e', '#1d1f33']; g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }   // "bg": [centre, edge] in an episode changes the colour behind the board
 function miniBoard(ctx, S) {
   const m = S.p.mini; if (m == null) return;
   const cfg = typeof m === 'object' ? m : { ply: m }; const size = 270, tr = cfg.corner === 'tr';
@@ -352,7 +352,7 @@ SCENES.react = {
 // a big word slams in.  params: text, sub, bg
 SCENES.bigword = {
   draw(ctx, S) {
-    ctx.fillStyle = S.p.bg || '#1d1f33'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = S.p.bg || (typeof EP !== 'undefined' && EP.bg ? EP.bg[1] : '#1d1f33'); ctx.fillRect(0, 0, W, H);
     const s = backOut(clamp(S.lt / .3)); ctx.save(); ctx.translate(540, 760); ctx.scale(s, s); ctx.font = '700 170px Poppins';
     const w = ctx.measureText(S.p.text || '').width; if (w > 960) ctx.scale(960 / w, 960 / w); text(ctx, S.p.text || '', 0, 0, 170, '#f2b52a', INK, 18, 'Poppins', 700); ctx.restore();
     if (S.p.sub) text(ctx, S.p.sub, 540, 960, 70, '#fff', INK, 10, 'Poppins', 700);

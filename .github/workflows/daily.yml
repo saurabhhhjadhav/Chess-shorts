@@ -60,6 +60,9 @@ jobs:
         run: |
           ARGS="--voice ${{ github.event.inputs.voice || 'auto' }}"
           if [ -n "${{ github.event.inputs.ep }}" ]; then ARGS="$ARGS --ep ${{ github.event.inputs.ep }}"; fi
+          # each scheduled run posts only from its own list ("slot" in the episode file)
+          if [ "${{ github.event.schedule }}" = "17 2 * * *" ]; then ARGS="$ARGS --slot morning"; fi
+          if [ "${{ github.event.schedule }}" = "17 11 * * *" ]; then ARGS="$ARGS --slot evening"; fi
           # scheduled runs upload; manual runs upload only when the box is ticked
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.upload }}" != "true" ]; then ARGS="$ARGS --no-upload"; fi
           python pipeline/run_episode.py $ARGS
@@ -76,4 +79,4 @@ jobs:
           git config user.name "chess-shorts bot"
           git config user.email "actions@users.noreply.github.com"
           git add state/progress.json
-          git diff --cached --quiet || (git commit -m "Posted episode $(python -c "import json;print(json.load(open('state/progress.json'))['next_ep']-1)")" && git push)
+          git diff --cached --quiet || (git commit -m "Posted episode $(python -c "import json;print(json.load(open('state/progress.json'))['log'][-1]['ep'])")" && git push)

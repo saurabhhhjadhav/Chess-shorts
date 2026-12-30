@@ -129,3 +129,9 @@ Ep 18 "Ghode ka raaz" got 1,200+ likes; the 16 videos with a life-story joke ave
 - The voice says **राज़ as "raj"**: do not use "raaz" in the voice, say "secret" (सीक्रेट). It is fine as text on a poster.
 - शर्मा is a surname. "Sharma jaaye" is **शरमा जाए**. एग्जाम, ज्यादा, जरूरी: without the dot. Add new ones to `pipeline/pronounce.json`.
 - No gaps inside a phrase: `close_gaps` shortens silences between words that have no punctuation between them. Put a comma or full stop only where a person would really pause.
+
+## Morning and evening lists (Dec 30)
+- Every episode has `"slot": "morning"` or `"evening"`; each scheduled run posts the lowest unposted number of its own list. An empty list posts nothing (the run still ends green).
+- **Morning** = secrets, puzzles, fights, stories in the ep 20-27 style (approved). Hooks talk about the piece or the game, never the viewer; tone "dekho, bhej do, kar lo".
+- **Evening** = must look and sound different from the morning (owner's request); format not chosen yet.
+- Do not use `from` as a scene setting: it is reserved for the word where a second scene starts.
