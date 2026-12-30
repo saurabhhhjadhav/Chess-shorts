@@ -11,7 +11,8 @@ SCENES.board_pos = {
     for (const st of this.steps(S)) { if (S.t >= st.land) { pos = applyUci(pos, st.u); last = st.u; } else { if (S.t > st.t0) mv = st; break; } }
     const shown = Object.assign({}, pos); let piece = null, q = 0;
     if (mv) { q = clamp((S.t - mv.t0) / (mv.land - mv.t0)); piece = shown[mv.u.slice(0, 2)]; delete shown[mv.u.slice(0, 2)]; if (q > .8) delete shown[mv.u.slice(2, 4)]; }
-    const ex = (S.p.hl || []).map(([s, c]) => [s, col(c)]), hl = mv ? [[mv.u.slice(0, 2), HL_MOVE]].concat(ex) : last ? moveHl(last.slice(0, 2), last.slice(2, 4), ex, true) : ex;
+    const ex = (S.p.hl || []).filter(h => (!h[2] || S.t >= S.at(h[2], 0)) && (!h[3] || S.t < S.at(h[3], 1)))   // [square, colour, from word, until word]
+     .map(([s, c]) => [s, col(c)]), hl = mv ? [[mv.u.slice(0, 2), HL_MOVE]].concat(ex) : last ? moveHl(last.slice(0, 2), last.slice(2, 4), ex, true) : ex;
     const at = drawBoard(ctx, BX, BY, BS, shown, { hl, checkPos: pos }); if (piece) slidePiece(ctx, piece, at(mv.u.slice(0, 2)), at(mv.u.slice(2, 4)), q);
     SCENES.board_move.fxDraw.call(this, ctx, S, at, S.t0 + .4 * S.d);
   },

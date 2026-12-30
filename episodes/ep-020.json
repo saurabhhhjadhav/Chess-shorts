@@ -1,0 +1,150 @@
+{
+  "id": 20,
+  "topic": "Hide from the knight",
+  "speed": 1.1,
+  "post": {
+    "title": "घोड़े से छुपने का राज़ 🐴🙈 बस एक ख़ास जगह",
+    "description": "Ghode se chhupne ka raaz: raja ko ghode se tirchha, do khaane door rakh. Wahan check dene ke liye ghode ko kam se kam teen chaal lagti hain. Save kar le, time kam ho tab kaam aayega. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "knight trick",
+      "king safety",
+      "chess tricks",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Ghoda tere raja ke peeche aise pada hai, jaise EMI wale. Par chhupne ki ek secret jagah hai.",
+      "tts": "घोड़ा तेरे राजा के पीछे ऐसे पड़ा है, जैसे ईएमआई वाले। पर छुपने की एक सीक्रेट जगह है।",
+      "scenes": [
+        {
+          "type": "hook_chhupo",
+          "title": [
+            "GHODE SE",
+            "CHHUPO"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Zyada log raja ko bas bhagaate rehte hain. Ghoda kooda, check. Phir bhaage, phir check.",
+      "tts": "ज़्यादा लोग राजा को बस भगाते रहते हैं। घोड़ा कूदा, चेक। फिर भागे, फिर चेक।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/8/8/4n3/8/8/5K2/8 b - - 0 1",
+          "title": "BHAAG RAJA BHAAG",
+          "moves": [
+            "e5g4",
+            "f2f3",
+            "g4e5"
+          ],
+          "at": [
+            "kooda",
+            "bhaage",
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Raaz ye hai. Ghode se tirchha, do khaane door khada ho ja. Bas.",
+      "tts": "राज़ ये है। घोड़े से तिरछा, दो खाने दूर खड़ा हो जा। बस।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/8/8/4n3/8/8/5K2/8 w - - 0 1",
+          "title": "TIRCHHA, DO KHAANE",
+          "moves": [
+            "f2g3"
+          ],
+          "at": [
+            "khada"
+          ],
+          "hl": [
+            [
+              "f4",
+              "rgba(255,197,49,.55)",
+              "tirchha"
+            ],
+            [
+              "g3",
+              "rgba(255,197,49,.55)",
+              "do"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ab dekh. Ghoda idhar kooda, check nahi. Udhar kooda, check nahi. Bechare ka GPS hi kho gaya.",
+      "tts": "अब देख। घोड़ा इधर कूदा, चेक नहीं। उधर कूदा, चेक नहीं। बेचारे का जीपीएस ही खो गया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/8/8/4n3/8/6K1/8/8 b - - 0 1",
+          "title": "DHOONDTE REH JAOGE",
+          "moves": [
+            "e5c4",
+            "c4d6"
+          ],
+          "at": [
+            "idhar",
+            "udhar"
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "GPS LOST",
+              "at": "gps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Check dene ke liye usko poori teen chaal chahiye. Tab tak tu apna kaam nikaal le.",
+      "tts": "चेक देने के लिए उसको पूरी तीन चाल चाहिए। तब तक तू अपना काम निकाल ले।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "6k1/8/3n4/8/8/6K1/8/8 b - - 0 1",
+          "title": "TEESRI CHAAL PE CHECK",
+          "moves": [
+            "d6e4"
+          ],
+          "at": [
+            "teen"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Tirchha, do khaane door. Ratt le.",
+      "tts": "तिरछा, दो खाने दूर। रट ले।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "TIRCHHA",
+          "sub": "Do khaane door"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej de, jo ghode se darta hai. Aur follow kar le.",
+      "tts": "ये वीडियो उस दोस्त को भेज दे, जो घोड़े से डरता है। और फ़ॉलो कर ले।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Agla raaz jaldi",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

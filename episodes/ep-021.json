@@ -1,0 +1,575 @@
+{
+  "id": 21,
+  "topic": "The square of the pawn",
+  "speed": 1.1,
+  "post": {
+    "title": "प्यादे का जादुई डब्बा 📦 राजा पकड़ पाएगा या नहीं?",
+    "description": "Pyaade ka jaadui dabba: pyaade se aakhri row tak ek chaukor bana. Raja apni chaal mein andar aa gaya, toh pyaada pakda gaya. Dhyaan: raaste mein koi mohra na ho, aur pyaada apni pehli jagah pe ho toh dabba ek khaana aage se bana, kyunki wo do khaane kood sakta hai. #chess #chesstricks #shorts #chessindia #learnchess",
+    "tags": [
+      "chess",
+      "square of the pawn",
+      "pawn endgame",
+      "endgame trick",
+      "chess in hindi",
+      "learn chess",
+      "shorts"
+    ]
+  },
+  "moves": [],
+  "lines": [
+    {
+      "text": "Tera pyaada rani banne bhaaga, aur uska raja peeche, jaise chhooti hui train. Pakad payega ya nahi?",
+      "tts": "तेरा प्यादा रानी बनने भागा, और उसका राजा पीछे, जैसे छूटी हुई ट्रेन। पकड़ पाएगा या नहीं?",
+      "scenes": [
+        {
+          "type": "hook_race",
+          "title": [
+            "PAKAD",
+            "PAYEGA?"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Log ungliyon pe ginte hain. Ek, do, teen... aur ghadi khatam.",
+      "tts": "लोग उँगलियों पे गिनते हैं। एक, दो, तीन... और घड़ी ख़तम।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+          "title": "GINTE REH GAYE",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "a5",
+              "rgba(255,197,49,.55)",
+              "ek"
+            ],
+            [
+              "a6",
+              "rgba(255,197,49,.55)",
+              "do"
+            ],
+            [
+              "a7",
+              "rgba(255,197,49,.55)",
+              "teen"
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "TIME OUT",
+              "at": "khatam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Raaz ye hai. Pyaade se aakhri row tak, ek chaukor dabba bana.",
+      "tts": "राज़ ये है। प्यादे से आख़री रो तक, एक चौकोर डब्बा बना।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+          "title": "JAADUI DABBA",
+          "moves": [],
+          "at": [],
+          "hl": [
+            [
+              "a4",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "a5",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "a6",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "a7",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "a8",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "b4",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "b5",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "b6",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "b7",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "b8",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "c4",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "c5",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "c6",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "c7",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "c8",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "d4",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "d5",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "d6",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "d7",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "d8",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "e4",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "e5",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "e6",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "e7",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ],
+            [
+              "e8",
+              "rgba(255,197,49,.55)",
+              "dabba"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Raja apni chaal mein dabbe ke andar aa gaya? Toh pyaada gaya.",
+      "tts": "राजा अपनी चाल में डब्बे के अंदर आ गया? तो प्यादा गया।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+          "title": "ANDAR AA GAYA",
+          "moves": [
+            "f4e4"
+          ],
+          "at": [
+            "andar"
+          ],
+          "hl": [
+            [
+              "a4",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "a5",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "a6",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "a7",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "a8",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "b4",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "b5",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "b6",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "b7",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "b8",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "c4",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "c5",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "c6",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "c7",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "c8",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "d4",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "d5",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "d6",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "d7",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "d8",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "e4",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "e5",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "e6",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "e7",
+              "rgba(255,197,49,.55)"
+            ],
+            [
+              "e8",
+              "rgba(255,197,49,.55)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Dekh. Pyaada bhaaga, raja peeche. Rani bante hi... pakdi gayi. Shaadi se pehle hi vidaai.",
+      "tts": "देख। प्यादा भागा, राजा पीछे। रानी बनते ही... पकड़ी गई। शादी से पहले ही विदाई।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/8/P3k3/8/8/7K w - - 0 1",
+          "title": "PAKDA GAYA",
+          "moves": [
+            "a4a5",
+            "e4d5",
+            "a5a6",
+            "d5c6",
+            "a6a7",
+            "c6b7",
+            "a7a8q",
+            "b7a8"
+          ],
+          "at": [
+            0.06,
+            0.13,
+            0.2,
+            0.27,
+            0.34,
+            0.41,
+            "bante",
+            "pakdi"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Andar nahi aa paya? Toh aaram se rani bana, aur raja ko platform se tata kar.",
+      "tts": "अंदर नहीं आ पाया? तो आराम से रानी बना, और राजा को प्लेटफ़ॉर्म से टाटा कर।",
+      "scenes": [
+        {
+          "type": "board_pos",
+          "fen": "8/8/8/8/P5k1/8/8/7K b - - 0 1",
+          "title": "BAAHAR REH GAYA",
+          "moves": [
+            "g4f4",
+            "a4a5",
+            "f4e5",
+            "a5a6",
+            "e5d6",
+            "a6a7",
+            "d6c7",
+            "a7a8q"
+          ],
+          "at": [
+            0.06,
+            0.13,
+            0.2,
+            0.27,
+            0.34,
+            0.41,
+            0.48,
+            "rani"
+          ],
+          "hl": [
+            [
+              "a4",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "a5",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "a6",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "a7",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "a8",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "b4",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "b5",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "b6",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "b7",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "b8",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "c4",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "c5",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "c6",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "c7",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "c8",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "d4",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "d5",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "d6",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "d7",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "d8",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "e4",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "e5",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "e6",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "e7",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ],
+            [
+              "e8",
+              "rgba(255,197,49,.55)",
+              null,
+              0.2
+            ]
+          ],
+          "fx": [
+            {
+              "kind": "stamp",
+              "text": "TATA!",
+              "at": "tata",
+              "color": "rgba(40,150,80,.95)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Ginna band kar. Dabba dekh.",
+      "tts": "गिनना बंद कर। डब्बा देख।",
+      "scenes": [
+        {
+          "type": "bigword",
+          "text": "DABBA DEKH",
+          "sub": "Ginna band kar"
+        }
+      ]
+    },
+    {
+      "text": "Ye video us dost ko bhej de, jo ungliyon pe ginta hai. Aur follow kar le.",
+      "tts": "ये वीडियो उस दोस्त को भेज दे, जो उँगलियों पे गिनता है। और फ़ॉलो कर ले।",
+      "scenes": [
+        {
+          "type": "follow",
+          "button": "FOLLOW FOR MORE",
+          "sub": "Agla raaz jaldi",
+          "tapAt": "follow"
+        }
+      ]
+    }
+  ]
+}

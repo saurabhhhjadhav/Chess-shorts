@@ -23,3 +23,9 @@ Tere paas do haathi hain, uske paas akela raja. Phir bhi check pe check de raha 
 
 ## Script: Rani hai, phir bhi draw?
 Rani hai tere paas, uske paas sirf raja. Aur tune game draw kar diya. Kaise bhai? / Rani ko raja se ghode ki chaal jitna door rakh. Check mat de. / Raja jidhar jaaye, rani bhi udhar. Peecha kar, par chhoona mat. / Raja kone mein pahuncha? Bas, ab rani rok de. Yahin sab stalemate karte hain. / Ab apna raja le ke aa. Aaram se, wo kahin nahi jaa raha. / Raja paas aaya, rani saamne. Checkmate. Akeli rani kuch nahi kar sakti, raja bhi chahiye.
+
+## Raaz ideas (Dec 30)
+- Ghode se chhupne ka raaz (BUILT as ep 20), Pyaade ka jaadui dabba (BUILT as ep 21)
+- Oont ka dhokha: edge pawn + bishop that does not match the promotion corner = draw
+- Do raja ki aankh-micholi: opposition, whoever has to move gives way
+- Asked in the comments: rules for queenside castling (the rook may pass an attacked b-square, the king may not)

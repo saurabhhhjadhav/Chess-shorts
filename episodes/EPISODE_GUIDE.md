@@ -115,3 +115,10 @@ Faces: eyes `normal wide happy half smug squint spiral x`, mouths `smile grin te
 
 - **Test style (ep 7, "half" style):** hook about a person, not chess, with stick figures on the first frame; the voice names only the moves that matter (about 6 squares) and tells one story from start to end; `"notation": [...]` (one entry per move) writes every move small above the board; short ending with the share line.
 - **Voice in this style (channel owner, Dec 23):** say which piece does what ("Wo oont se teri rani pe hamla karta hai"), not the square; name a square only for the 3-4 key moves.
+
+## The "raaz" format (main format from ep 20, channel owner, Dec 30)
+Ep 18 "Ghode ka raaz" got 1,200+ likes; the 16 videos with a life-story joke averaged about 44. So:
+- **30-35 s, one surprising secret the viewer can use in the very next game.** Hook with a small joke, "Raaz ye hai...", proof on the board, one-line recap (`bigword`), share + follow.
+- **No separate joke scene.** The fun is one-liners about the chess itself ("Bechare ka GPS hi kho gaya").
+- Cover: chess pieces as characters or a poster (`hook_wanted`, `hook_chhupo`, `hook_race`), `title` [2 lines]. Board: `board_pos`; `hl` items are [square, colour, from word, until word].
+- 60 s opening videos in the same tone are a later test.
