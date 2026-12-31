@@ -1,5 +1,5 @@
 {
- "next_ep": 20,
+ "next_ep": 21,
  "log": [
   {
    "ep": 1,
@@ -161,6 +161,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-30 11:52 UTC",
    "drive": "https://drive.google.com/file/d/1U80NGjHAFAet4YCsThMfMrDHSf1MasVq/view?usp=drivesdk"
+  },
+  {
+   "ep": 20,
+   "topic": "Hide from the knight",
+   "voice": "elevenlabs",
+   "at": "2026-12-31 03:00 UTC",
+   "drive": "https://drive.google.com/file/d/1BUGuijCyCTeommWgq5QjgJqXlDN0Xv_I/view?usp=drivesdk"
   }
  ]
 }
