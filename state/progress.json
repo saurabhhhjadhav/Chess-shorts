@@ -1,5 +1,5 @@
 {
- "next_ep": 21,
+ "next_ep": 22,
  "log": [
   {
    "ep": 1,
@@ -168,6 +168,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-31 03:00 UTC",
    "drive": "https://drive.google.com/file/d/1BUGuijCyCTeommWgq5QjgJqXlDN0Xv_I/view?usp=drivesdk"
+  },
+  {
+   "ep": 21,
+   "topic": "The square of the pawn",
+   "voice": "elevenlabs",
+   "at": "2026-12-31 12:06 UTC",
+   "drive": "https://drive.google.com/file/d/119OBtDJsA64rWhjLI1hwIed1c74SQo2K/view?usp=drivesdk"
   }
  ]
 }
