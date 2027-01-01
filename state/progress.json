@@ -1,5 +1,5 @@
 {
- "next_ep": 22,
+ "next_ep": 23,
  "log": [
   {
    "ep": 1,
@@ -175,6 +175,13 @@
    "voice": "elevenlabs",
    "at": "2026-12-31 12:06 UTC",
    "drive": "https://drive.google.com/file/d/119OBtDJsA64rWhjLI1hwIed1c74SQo2K/view?usp=drivesdk"
+  },
+  {
+   "ep": 22,
+   "topic": "En passant",
+   "voice": "elevenlabs",
+   "at": "2027-01-01 02:59 UTC",
+   "drive": "https://drive.google.com/file/d/1xMdVJqx0epRPfDYc1uyUurTeiN_TMpDm/view?usp=drivesdk"
   }
  ]
 }
