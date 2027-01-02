@@ -30,8 +30,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parent)); import music
 style=sys.argv[3] if len(sys.argv)>3 else (json.load(open(D/'meta.json')).get('music','desi') if (D/'meta.json').exists() else 'desi')
 real=Path(__file__).resolve().parent/'music_files'/f'{style}.mp3'      # a real track (music_files/CREDITS.md) or a beat made in code
 on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2))
-if real.exists(): mus=music.from_file(real,end)[:N]; mus=mus/np.sqrt(np.mean(mus**2))*vr
+if real.exists():      # phone speakers play almost nothing below 300 Hz: thin out the bass and set the level by what a phone can play
+    from scipy.signal import butter, sosfilt; from scipy.ndimage import uniform_filter1d
+    band=butter(4,(350,7000),'bandpass',fs=SR,output='sos'); mus=music.from_file(real,end)[:N]; low=sosfilt(butter(2,300,'lowpass',fs=SR,output='sos'),mus); mus=mus-.7*low
+    heard=lambda x:np.sqrt(np.mean(x**2)); mb=sosfilt(band,mus); k=SR//2; g=np.sqrt(uniform_filter1d(mb**2,8*k)); mus=mus*np.clip(heard(mb)/(g+1e-9),.5,2)      # quiet and loud parts of the track come closer together
+    mus=mus/heard(sosfilt(band,mus))*heard(sosfilt(band,voice)[on])
 else: mus=music.soften(music.beat(style,end,c['secs']))[:N]*(vr/.1)
 win=int(.15*SR); lev=np.convolve(np.abs(voice),np.ones(win)/win,'same'); duck=1-.35*np.clip(lev/(lev.max()*.2+1e-9),0,1)
-MUS=.07 if real.exists() else .03   # background only: a real track sits about 25 dB under the voice
+MUS=.19 if real.exists() else .03   # a real track: about 14 dB under the voice on a phone, 16-17 while someone speaks
 out=voice+fx*.8+mus*MUS*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)
