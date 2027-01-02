@@ -26,16 +26,20 @@ for n,t,g in c['cues']:
     if n not in S: miss.add(n); continue
     x=S[n](); i=int(max(0,t)*SR); j=min(N,i+len(x)); fx[i:j]+=g*x[:j-i]
 # music: a beat from music.py, with a drop at every new part ("music" in the video's meta.json, or the third argument)
-sys.path.insert(0,str(Path(__file__).resolve().parent)); import music
-style=sys.argv[3] if len(sys.argv)>3 else (json.load(open(D/'meta.json')).get('music','desi') if (D/'meta.json').exists() else 'desi')
+sys.path.insert(0,str(Path(__file__).resolve().parent)); import music; from scipy.ndimage import uniform_filter1d
+style=sys.argv[3] if len(sys.argv)>3 else (json.load(open(D/'meta.json')).get('music','groove') if (D/'meta.json').exists() else 'groove')
 real=Path(__file__).resolve().parent/'music_files'/f'{style}.mp3'      # a real track (music_files/CREDITS.md) or a beat made in code
 on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2))
 if real.exists():      # phone speakers play almost nothing below 300 Hz: thin out the bass and set the level by what a phone can play
     from scipy.signal import butter, sosfilt; from scipy.ndimage import uniform_filter1d
     band=butter(4,(350,7000),'bandpass',fs=SR,output='sos'); mus=music.from_file(real,end)[:N]; low=sosfilt(butter(2,300,'lowpass',fs=SR,output='sos'),mus); mus=mus-.7*low
-    heard=lambda x:np.sqrt(np.mean(x**2)); mb=sosfilt(band,mus); k=SR//2; g=np.sqrt(uniform_filter1d(mb**2,8*k)); mus=mus*np.clip(heard(mb)/(g+1e-9),.5,2)      # quiet and loud parts of the track come closer together
+    heard=lambda x:np.sqrt(np.mean(x**2)); mus=mus-.35*sosfilt(butter(2,(900,3500),'bandpass',fs=SR,output='sos'),mus)      # a little room where the words are
+    for _ in range(2): g=np.sqrt(uniform_filter1d(sosfilt(band,mus)**2,5*SR)); g=uniform_filter1d(g,2*SR); mus=mus*np.clip(np.median(g)/(g+1e-9),.35,3)      # one steady level through the whole video
     mus=mus/heard(sosfilt(band,mus))*heard(sosfilt(band,voice)[on])
 else: mus=music.soften(music.beat(style,end,c['secs']))[:N]*(vr/.1)
-win=int(.15*SR); lev=np.convolve(np.abs(voice),np.ones(win)/win,'same'); duck=1-.35*np.clip(lev/(lev.max()*.2+1e-9),0,1)
-MUS=.19 if real.exists() else .03   # a real track: about 14 dB under the voice on a phone, 16-17 while someone speaks
+win=int(.5*SR); lev=uniform_filter1d(np.abs(voice),win); duck=1-(.2 if real.exists() else .35)*np.clip(lev/(lev.max()*.2+1e-9),0,1); duck=uniform_filter1d(duck,win)
+MUS=.12 if real.exists() else .03   # a real track, as a phone plays it: 18 dB under the voice in a pause, 20 while someone speaks (28 could not be heard, 12 to 14 was too loud)
 out=voice+fx*.8+mus*MUS*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)
+
+if real.exists():      # proof of the balance, on a phone: music against the voice, every 20 seconds
+    vb=heard(sosfilt(band,voice)[on]); m=sosfilt(band,mus*MUS*duck); q=[20*np.log10(heard(m[k:k+20*SR])/vb) for k in range(5*SR,N-25*SR,20*SR)]; print('music under the voice, dB:',' '.join(f'{z:.0f}' for z in q))

@@ -13,6 +13,7 @@ H = Path(__file__).resolve().parent; ROOT = H.parent; sys.path.insert(0, str(ROO
 import run_episode as R
 IST = timezone(timedelta(hours=5, minutes=30)); QUEUE, DONE = H / 'queue.json', ROOT / 'state' / 'long.json'
 WHO = {'G': 'dost', 'H': 'watchman'}      # G = our stickman, H = Ghoda Bhai (voices in pipeline/voices.json)
+CREDIT = {'groove': 'Music: "Groove Grove" Kevin MacLeod (incompetech.com), licensed under Creative Commons BY 4.0: http://creativecommons.org/licenses/by/4.0/'}      # music that must be credited in the description
 load = lambda f, d: json.loads(f.read_text()) if f.exists() else d
 month = lambda: datetime.now(IST).strftime('%B')      # January, February, March ...
 
@@ -117,6 +118,8 @@ def post(slug):
     st = load(DONE, {'log': []})
     if any(x['slug'] == slug for x in st['log']): print('already posted'); return
     m = json.loads((H / 'videos' / slug / 'meta.json').read_text())
+    c = CREDIT.get(m.get('music', 'groove'))
+    if c and c not in m['description']: m['description'] = m['description'].rstrip() + '\n\n' + c      # the licence asks for this line
     # AutoReel Hub matches files by name: title.mp4, title.json (words) and title.jpg (thumbnail)
     link = upload_set(['YouTube', 'Full videos', month()], ROOT / 'renders' / f'{slug}.mp4', m, H / 'videos' / slug / 'thumb.jpg')
     st['log'].append({'slug': slug, 'title': m['title'], 'at': datetime.now(IST).strftime('%Y-%m-%d %H:%M IST'), 'drive': link})
