@@ -173,8 +173,8 @@
    ]
   },
   {
-   "text": "0 se 1500 ki poori guide free mein chahiye? Comment mein PDF likho, main DM kar dunga. Aur follow kar lo.",
-   "tts": "ज़ीरो से पंद्रह सौ की पूरी गाइड फ़्री में चाहिए? कमेंट में पी डी एफ़ लिखो, मैं डी एम कर दूँगा। और फ़ॉलो कर लो।",
+   "text": "0 se 1500 ki poori guide free mein chahiye? PDF comment karo, main DM kar dunga. Aur follow kar lo.",
+   "tts": "ज़ीरो से पंद्रह सौ की पूरी गाइड फ़्री में चाहिए? पी डी एफ़ कमेंट करो, मैं डी एम कर दूँगा। और फ़ॉलो कर लो।",
    "scenes": [
     {
      "type": "pdf_poster",
@@ -195,5 +195,5 @@
   "why": "queen sacrifice then mate: same story as the Morphy Short from January 1"
  },
  "comment": "Free chess guide, 0 se 1500 tak. Chahiye toh PDF comment karo, DM mein bhej dunga.",
- "instagram_note": "35 page ki chess guide, bilkul free. PDF likho aur DM check karo."
+ "instagram_note": "35 page ki chess guide, bilkul free. PDF comment karo aur DM check karo."
 }

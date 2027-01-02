@@ -87,7 +87,7 @@ SCENES.pdf_poster = {
     // the comment box: P, D, F appear as the word is said
     const tp = S.t - S.at('pdf', 1.4), n = tp < 0 ? 0 : Math.min(3, 1 + Math.floor(tp / .12)), y = 1140;
     rrect(ctx, 130, y - 66, 820, 132, 66); fillStroke(ctx, '#fff', 8); drawPiece(ctx, 'n', 212, y + 42, 92, false, { shadow: false });
-    if (n) text(ctx, 'PDF'.slice(0, n), 290, y + 4, 78, '#14121a', INK, 0, 'Poppins', 700, 'left'); else text(ctx, 'Comment likho...', 290, y + 4, 48, '#8b8894', INK, 0, 'Poppins', 600, 'left');
+    if (n) text(ctx, 'PDF'.slice(0, n), 290, y + 4, 78, '#14121a', INK, 0, 'Poppins', 700, 'left'); else text(ctx, 'Comment karo...', 290, y + 4, 48, '#8b8894', INK, 0, 'Poppins', 600, 'left');
     circle(ctx, 880, y, 44); ctx.fillStyle = n === 3 ? '#2f8df0' : '#c9c6d2'; ctx.fill(); ctx.save(); ctx.translate(880, y); ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(0, -20); ctx.moveTo(-16, -4); ctx.lineTo(0, -20); ctx.lineTo(16, -4); ctx.stroke(); ctx.restore();
     const ft = S.t - S.at('follow', 3), k = ft > 0 && ft < .16 ? .93 : 1;
     ctx.save(); ctx.translate(540, 1490); ctx.scale(k, k); rrect(ctx, -210, -52, 420, 104, 22); fillStroke(ctx, ft > 0 ? '#3fa35b' : '#e0392f', 8); text(ctx, ft > 0 ? 'FOLLOWED' : 'FOLLOW', 0, 4, 58, '#fff'); ctx.restore();
