@@ -319,6 +319,10 @@ def voice_elevenlabs(ep):
     if not kept.exists(): RENDERS.mkdir(exist_ok=True); np.savez_compressed(RENDERS / f'take-{tid}.npz', **{f'a{n}': (np.clip(a, -1, 1) * 32767).astype(np.int16) for n, (a, _) in enumerate(raw)}, **{f'w{n}': np.array(w, float) for n, (_, w) in enumerate(raw)})
     mine = [n for n, sg in enumerate(segs) if not sg[1]]
     raw = calm(raw, mine)
+    # short pauses, like the long videos: inside a line at most .42 s (cut to .28), between lines about .28
+    full = sum(len(a) for a, _ in raw); tight = []
+    for a, w in raw: a, f = squeeze(a, .42, .28); tight.append((a, [(f(x), f(y)) for x, y in w]))
+    raw = tight; ep['_cut'] = (full - sum(len(a) for a, _ in raw)) / SR_V
     rates = [phrase_rate(toks[n][a:b], raw[n][1][a:b]) for n in mine if len(toks[n]) == len(raw[n][1]) for a, b in phrases(toks[n]) if b - a >= 3]
     target = float(np.median(rates)) if rates else 0
     ref = np.concatenate([raw[n][0] for n in mine])
@@ -330,7 +334,8 @@ def voice_elevenlabs(ep):
             a, w, done = even_pace(a, toks[n], w, target)
             for ph, k in done: log(f'  slow phrase x{k}: {ph}')
         lines[i] += [(s + t, e + t) for s, e in w]
-        gap = (0.45 if re.search(r'[.?!।]["”]*$', texts[n]) else 0.25) + float(ln.get('pause_after', 0)) if ends else 0.2
+        p = float(ln.get('pause_after', 0)); old = (0.45 if re.search(r'[.?!।]["”]*$', texts[n]) else 0.25) + p if ends else 0.2
+        gap = min(old, .28 + min(.3, .4 * p)) if ends else .2; ep['_cut'] += old - gap
         parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
         log(f'  line {i}{" (" + who + ")" if who else ""}: {len(a) / SR_V:.1f}s')
     return np.concatenate(parts), lines
@@ -498,7 +503,8 @@ def main():
     speed = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.0' if mode == 'elevenlabs' else '1.0')))
     if mode == 'elevenlabs':
         if a.voice_only: log('voice made'); return
-        was = speed; speed, rate = natural_speed(ep, len(audio) / SR_V, speed); log(f'pace: {rate:.1f} letters a second as spoken, speed x{speed} (asked x{was})')
+        was = speed; speed, rate = natural_speed(ep, len(audio) / SR_V + ep.pop('_cut', 0), speed)      # the pace is the speaking pace: cut pauses must not slow the voice down
+        log(f'pace: {rate:.1f} letters a second as spoken, speed x{speed} (asked x{was})')
     raw = BUILD / 'voice_raw.wav'; sf.write(raw, audio, SR_V)
     voice_wav = BUILD / 'voice.wav'
     filt = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90'
