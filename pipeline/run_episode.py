@@ -375,6 +375,27 @@ def pick(state, slot):
     return None
 
 
+def posted_today(state, slot, now=None):
+    """The episode this slot already posted today (India time), or None. Lets a backup run step in only when the first one never ran."""
+    from datetime import datetime, timedelta, timezone
+    ist = timezone(timedelta(hours=5, minutes=30)); today = (now or datetime.now(ist)).strftime('%Y-%m-%d')
+    for x in state.get('log', []):
+        at = datetime.strptime(x['at'], '%Y-%m-%d %H:%M UTC').replace(tzinfo=timezone.utc).astimezone(ist).strftime('%Y-%m-%d')
+        f = ROOT / 'episodes' / f"ep-{x['ep']:03d}.json"
+        if at == today and f.exists() and json.loads(f.read_text()).get('slot') == slot: return x['ep']
+    return None
+
+
+def check_folders(posting, now=None):
+    """AutoReel watches one folder per month. Stop before spending voice credits if this month has no AutoReel Zap yet."""
+    from datetime import datetime, timedelta, timezone
+    month = (now or datetime.now(timezone(timedelta(hours=5, minutes=30)))).strftime('%B')
+    need = [k for k, on in (('instagram', posting['instagram_via'] == 'autoreel'), ('youtube_shorts', posting['youtube_shorts'] == 'on')) if on]
+    missing = [k for k in need if month not in posting['connected_months'][k]]
+    if missing: raise SystemExit(f'No AutoReel Zap for {month} yet ({", ".join(missing)}). Create it in AutoReel, then add {month} to connected_months in pipeline/posting.json.')
+    return month
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', type=int); ap.add_argument('--file'); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
@@ -382,6 +403,7 @@ def main():
     a = ap.parse_args()
     import numpy as np, soundfile as sf
     state = json.loads(STATE.read_text()) if STATE.exists() else {'next_ep': 1, 'log': []}
+    if a.slot and not a.ep and not a.file and posted_today(state, a.slot): log(f'the {a.slot} reel is already up today (episode {posted_today(state, a.slot)}): nothing to do'); return
     n = a.ep or (0 if a.file else pick(state, a.slot))
     if n is None: log(f'nothing left to post for: {a.slot or "any time"}. Add an episode with this slot.'); return
     epf = Path(a.file).resolve() if a.file else ROOT / 'episodes' / f'ep-{n:03d}.json'
@@ -389,6 +411,7 @@ def main():
     if not epf.exists(): raise SystemExit(f'No episode file for episode {n}: {epf.name}. Add it, then re-run.')
     ep = json.loads(epf.read_text()); validate(ep)
     log(f'episode {n}: {ep.get("topic")}')
+    if not a.no_upload: check_folders(json.loads((ROOT / 'pipeline' / 'posting.json').read_text()))
 
     if BUILD.exists(): shutil.rmtree(BUILD)
     BUILD.mkdir(); shutil.copytree(ENGINE / 'web', BUILD / 'web'); shutil.copytree(ENGINE / 'tools', BUILD / 'tools')

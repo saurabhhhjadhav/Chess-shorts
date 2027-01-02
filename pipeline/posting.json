@@ -1,5 +1,13 @@
 {
  "_help": "youtube_shorts: on or off (the daily Short through AutoReel). instagram_via: zapier (main Drive folder) or autoreel (Instagram / month folder).",
  "youtube_shorts": "on",
- "instagram_via": "autoreel"
+ "instagram_via": "autoreel",
+ "connected_months": {
+  "instagram": [
+   "January"
+  ],
+  "youtube_shorts": [
+   "January"
+  ]
+ }
 }

@@ -5,7 +5,7 @@ Twice a day, with runs starting at **9:00 AM and 6:00 PM IST** (posts land about
 2. makes the Hinglish voice: **ElevenLabs** with exact word timings if the key is set, otherwise a **free** Hindi voice (Kokoro),
 3. renders a 1080×1920 stick-figure chess short (board scenes, comedy scenes, word-timed captions, sound effects and music, all drawn in code),
 4. uploads it to **Google Drive → "Chess Shorts - Ready to post"**,
-5. **Zapier** sees the new file and posts it to **YouTube** and **Instagram**,
+5. **AutoReel** sees the new file and posts it to **Instagram** (every reel) and **YouTube** (one reviewed Short a day),
 6. marks the episode done in `state/progress.json`.
 
 If anything fails (no episode file, an illegal chess move, an ElevenLabs error, wrong audio length, a render error), nothing is uploaded and GitHub emails you.

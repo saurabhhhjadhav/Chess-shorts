@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '17 2 * * *'         # 02:17 UTC = 7:47 AM IST, for a morning post near 9 AM (GitHub often starts about an hour late)
     - cron: '17 11 * * *'        # 11:17 UTC = 4:47 PM IST, for an evening post near 6 PM (same delay)
+    - cron: '17 5 * * *'         # backup for the morning run: does nothing if the morning reel is already up
+    - cron: '47 14 * * *'        # backup for the evening run: does nothing if the evening reel is already up
   workflow_dispatch:
     inputs:
       ep:
@@ -15,7 +17,7 @@ on:
         options: [auto, free, elevenlabs]
         default: auto
       upload:
-        description: 'Upload to Drive (and so post through Zapier)?'
+        description: 'Upload to Drive (and so post through AutoReel)?'
         type: boolean
         default: false
 
@@ -61,8 +63,8 @@ jobs:
           ARGS="--voice ${{ github.event.inputs.voice || 'auto' }}"
           if [ -n "${{ github.event.inputs.ep }}" ]; then ARGS="$ARGS --ep ${{ github.event.inputs.ep }}"; fi
           # each scheduled run posts only from its own list ("slot" in the episode file)
-          if [ "${{ github.event.schedule }}" = "17 2 * * *" ]; then ARGS="$ARGS --slot morning"; fi
-          if [ "${{ github.event.schedule }}" = "17 11 * * *" ]; then ARGS="$ARGS --slot evening"; fi
+          if [ "${{ github.event.schedule }}" = "17 2 * * *" ] || [ "${{ github.event.schedule }}" = "17 5 * * *" ]; then ARGS="$ARGS --slot morning"; fi
+          if [ "${{ github.event.schedule }}" = "17 11 * * *" ] || [ "${{ github.event.schedule }}" = "47 14 * * *" ]; then ARGS="$ARGS --slot evening"; fi
           # scheduled runs upload; manual runs upload only when the box is ticked
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.upload }}" != "true" ]; then ARGS="$ARGS --no-upload"; fi
           python pipeline/run_episode.py $ARGS
@@ -79,4 +81,8 @@ jobs:
           git config user.name "chess-shorts bot"
           git config user.email "actions@users.noreply.github.com"
           git add state/progress.json state/youtube.json
-          git diff --cached --quiet || (git commit -m "Posted episode $(python -c "import json;print(json.load(open('state/progress.json'))['log'][-1]['ep'])")" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Posted episode $(python -c "import json;print(json.load(open('state/progress.json'))['log'][-1]['ep'])")"
+          # main may have moved while the video was rendering: take the new commits first, and try again if it moves once more
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 10)); done
+          echo "could not save progress"; exit 1
