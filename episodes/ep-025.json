@@ -320,5 +320,9 @@
   "bg": [
     "#2a4f9a",
     "#5a1512"
-  ]
+  ],
+  "youtube": {
+    "post": true,
+    "why": "new format: a three-round comparison, teaches when a bishop or a knight is better"
+  }
 }

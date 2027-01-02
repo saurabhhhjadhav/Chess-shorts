@@ -168,5 +168,9 @@
   "bg": [
     "#7b8492",
     "#23262d"
-  ]
+  ],
+  "youtube": {
+    "post": false,
+    "why": "same hook as four Shorts already on YouTube (\"... chess ka sabse bada ... hai\")"
+  }
 }

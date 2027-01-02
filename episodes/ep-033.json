@@ -240,5 +240,9 @@
   "bg": [
     "#2b4a8a",
     "#080f20"
-  ]
+  ],
+  "youtube": {
+    "post": true,
+    "why": "three captures, three different answers: real analysis"
+  }
 }

@@ -122,5 +122,9 @@
   "bg": [
     "#6b5a42",
     "#1c1712"
-  ]
+  ],
+  "youtube": {
+    "post": true,
+    "why": "a true story with a rule at the end, nothing like it on the channel"
+  }
 }

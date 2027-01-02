@@ -97,7 +97,7 @@ def upload_set(path, video, meta, thumb=None):
     import json
     from googleapiclient.http import MediaInMemoryUpload
     svc = service(); pid = ensure(path, svc); name = yt_title(meta['title'])      # AutoReel uses the file name as the YouTube title
-    words = {'title': yt_title(meta['title']), 'caption': meta['description'], 'tags': meta['tags'], 'privacy': 'public', 'categoryId': '27', 'thumbnailFileName': name + '.jpg'}
+    words = {'title': yt_title(meta['title']), 'caption': meta['description'], 'tags': meta['tags'], 'privacy': 'public', 'categoryId': '27', **({'thumbnailFileName': name + '.jpg'} if thumb else {})}
     put = lambda n, media: svc.files().create(body={'name': n, 'parents': [pid]}, media_body=media, fields='id,webViewLink').execute()
     put(name + '.json', MediaInMemoryUpload(json.dumps(words, ensure_ascii=False, indent=1).encode('utf-8'), mimetype='application/json'))
     if thumb: put(name + '.jpg', MediaFileUpload(str(thumb), mimetype='image/jpeg'))

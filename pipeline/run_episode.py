@@ -448,8 +448,22 @@ def main():
         sys.path.insert(0, str(ROOT / 'pipeline'))
         from upload_drive import upload, upload_thumbnail
         post = ep.get('post', {})
-        link = upload(out, f'Ep {n:03d} - {ep.get("topic", "")}', post.get('title', ''), post.get('description', ''), post.get('tags', []))
+        from upload_drive import upload_set
+        from datetime import datetime, timedelta, timezone
+        month = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%B')
+        meta = {'title': post.get('title') or ep.get('topic', ''), 'description': post.get('description', ''), 'tags': post.get('tags', [])}
+        # Instagram: through Zapier (the main folder), or through AutoReel (Instagram / <month>) when the repository variable INSTAGRAM_VIA is "autoreel"
+        if os.environ.get('INSTAGRAM_VIA') == 'autoreel': link = upload_set(['Instagram', month], out, meta)
+        else: link = upload(out, f'Ep {n:03d} - {ep.get("topic", "")}', post.get('title', ''), post.get('description', ''), post.get('tags', []))
         log('uploaded:', link)
+        # YouTube: through AutoReel (YouTube / Shorts / <month>), only reels that pass every check in youtube_guard.py
+        if os.environ.get('YOUTUBE_SHORTS') == 'on':
+            import youtube_guard
+            why = youtube_guard.check(n, ep, mode)
+            if why: log('YouTube: skipped,', why)
+            else:
+                try: log('YouTube:', upload_set(['YouTube', 'Shorts', month], out, meta)); youtube_guard.note(n)
+                except Exception as ex: log('YouTube upload to Drive failed (Instagram is not affected):', ex)
         try: log('thumbnail:', upload_thumbnail(thumb, f'Ep {n:03d} - thumbnail.jpg'))
         except Exception as ex: log('thumbnail upload failed (video already uploaded):', ex)
         state.setdefault('log', []).append({'ep': n, 'topic': ep.get('topic'), 'voice': mode, 'at': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'drive': link})
