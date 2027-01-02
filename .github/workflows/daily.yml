@@ -38,8 +38,6 @@ jobs:
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       DRIVE_FOLDER_NAME: ${{ vars.DRIVE_FOLDER_NAME || 'Chess Shorts - Ready to post' }}
-      YOUTUBE_SHORTS: ${{ vars.YOUTUBE_SHORTS || 'off' }}      # on = the daily Short goes to YouTube through AutoReel
-      INSTAGRAM_VIA: ${{ vars.INSTAGRAM_VIA || 'zapier' }}     # zapier or autoreel
       CHROME: /usr/bin/google-chrome
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     steps:

@@ -449,15 +449,16 @@ def main():
         from upload_drive import upload, upload_thumbnail
         post = ep.get('post', {})
         from upload_drive import upload_set
+        POSTING = json.loads((ROOT / 'pipeline' / 'posting.json').read_text())
         from datetime import datetime, timedelta, timezone
         month = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%B')
         meta = {'title': post.get('title') or ep.get('topic', ''), 'description': post.get('description', ''), 'tags': post.get('tags', [])}
-        # Instagram: through Zapier (the main folder), or through AutoReel (Instagram / <month>) when the repository variable INSTAGRAM_VIA is "autoreel"
-        if os.environ.get('INSTAGRAM_VIA') == 'autoreel': link = upload_set(['Instagram', month], out, meta)
+        # Instagram: through Zapier (the main folder), or through AutoReel (Instagram / <month>) when "instagram_via" in posting.json is "autoreel"
+        if POSTING['instagram_via'] == 'autoreel': link = upload_set(['Instagram', month], out, meta)
         else: link = upload(out, f'Ep {n:03d} - {ep.get("topic", "")}', post.get('title', ''), post.get('description', ''), post.get('tags', []))
         log('uploaded:', link)
         # YouTube: through AutoReel (YouTube / Shorts / <month>), only reels that pass every check in youtube_guard.py
-        if os.environ.get('YOUTUBE_SHORTS') == 'on':
+        if POSTING['youtube_shorts'] == 'on':
             import youtube_guard
             why = youtube_guard.check(n, ep, mode)
             if why: log('YouTube: skipped,', why)

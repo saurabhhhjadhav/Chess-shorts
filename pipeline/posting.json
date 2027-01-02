@@ -1,0 +1,5 @@
+{
+ "_help": "youtube_shorts: on or off (the daily Short through AutoReel). instagram_via: zapier (main Drive folder) or autoreel (Instagram / month folder).",
+ "youtube_shorts": "off",
+ "instagram_via": "zapier"
+}
