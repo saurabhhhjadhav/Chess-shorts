@@ -109,4 +109,7 @@ if __name__ == '__main__':
         for p in (['Instagram'], ['YouTube', 'Shorts'], ['YouTube', 'Full videos']):
             rename_child(p, now.strftime('%Y-%m %B'), names[0])      # the first folders were called "2027-01 January"
             for n in names: print(' / '.join(p + [n]), ensure(p + [n]))
+        if sys.argv[2:]:      # folders <slug>: also give a video already in Drive its full title as the file name
+            from upload_drive import rename_files
+            rename_files(['YouTube', 'Full videos', names[0]], '1500 Rating - 10 Galtiyan', json.loads((H / 'videos' / sys.argv[2] / 'meta.json').read_text())['title'])
     else: dict(voice=voice, refit=refit, make=make, post=post)[c](sys.argv[2])

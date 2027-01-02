@@ -53,7 +53,7 @@ jobs:
           echo "do=$DO" >> $GITHUB_OUTPUT; echo "slug=$SLUG" >> $GITHUB_OUTPUT; echo "$DO $SLUG"
       - name: Drive folders for this month
         if: steps.w.outputs.do == 'folders' || steps.w.outputs.do == 'post' || steps.w.outputs.do == 'all'
-        run: python long/run_long.py folders
+        run: python long/run_long.py folders ${{ steps.w.outputs.do == 'folders' && steps.w.outputs.slug || '' }}
       - name: Voice
         if: steps.w.outputs.do == 'voice' || steps.w.outputs.do == 'all'
         run: python long/run_long.py voice ${{ steps.w.outputs.slug }}

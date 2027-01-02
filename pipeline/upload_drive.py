@@ -84,11 +84,19 @@ def rename_child(path, old, new):
     if hit and not find(new): svc.files().update(fileId=hit[0]['id'], body={'name': new}).execute(); print('renamed', old, '->', new)
 
 
+def rename_files(path, old, new):
+    """Rename old.mp4, old.json and old.jpg in a folder."""
+    svc = service(); pid = ensure(path, svc); new = yt_title(new)
+    for f in svc.files().list(q=f"'{pid}' in parents and trashed=false", fields='files(id,name)', pageSize=100).execute().get('files', []):
+        stem, dot, ext = f['name'].rpartition('.')
+        if stem == old: svc.files().update(fileId=f['id'], body={'name': new + '.' + ext}).execute(); print('renamed', f['name'])
+
+
 def upload_set(path, video, meta, thumb=None):
     """Video + words + thumbnail under one name, the way AutoReel Hub reads them. The video goes last, so the others are there when it is seen."""
-    import json, re
+    import json
     from googleapiclient.http import MediaInMemoryUpload
-    svc = service(); pid = ensure(path, svc); name = re.sub(r'[\\/:*?"<>|]+', ' ', meta.get('file') or meta['title']).strip()
+    svc = service(); pid = ensure(path, svc); name = yt_title(meta['title'])      # AutoReel uses the file name as the YouTube title
     words = {'title': yt_title(meta['title']), 'caption': meta['description'], 'tags': meta['tags'], 'privacy': 'public', 'categoryId': '27', 'thumbnailFileName': name + '.jpg'}
     put = lambda n, media: svc.files().create(body={'name': n, 'parents': [pid]}, media_body=media, fields='id,webViewLink').execute()
     put(name + '.json', MediaInMemoryUpload(json.dumps(words, ensure_ascii=False, indent=1).encode('utf-8'), mimetype='application/json'))
