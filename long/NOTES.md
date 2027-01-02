@@ -10,3 +10,4 @@
 - On hold: evening short "worm" (stickman joke first, chappal ending, then promotion to a knight: 8/4NP1k/5B1p/8/6q1/8/6PP/7K w, f8=N#; f8=Q or f8=R loses to Qd1#).
 - Music: set its level by what a phone speaker plays (350 Hz up), not by total volume; he could not hear the first tabla version on his phone (Jan 2, 2027).
 - Music for all long videos: Groove Grove, 23 dB under the voice measured on the phone band, steady from start to end (long/mix.py).
+- Thumbnails: a completely new idea for every video, never the same layout twice (Jan 2, 2027). 3D scene kit in long/thumbs/3d. Shown to Saurabh before the video is approved in queue.json.
