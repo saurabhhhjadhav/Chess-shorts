@@ -331,7 +331,8 @@ def map_words(ep, line_times):
     words, out = [], []
     for i, (ln, tw) in enumerate(zip(ep['lines'], line_times)):
         rw = [w for w in ln['text'].split() if norm(w)]
-        lens = [len(w) for w in rw]; tot = sum(lens); c = 0
+        said = {'0': 4, '1500': 9} if any(s['type'] == 'pdf_poster' for s in ln['scenes']) else {}      # digits take longer to say than to write
+        lens = [said.get(w, len(w)) for w in rw]; tot = sum(lens); c = 0
         for w, L in zip(rw, lens):
             k = min(len(tw) - 1, int((c + L * 0.15) / tot * len(tw))); c += L
             words.append({'w': w, 'line': i, 's': round(tw[k][0], 3), 'e': round(tw[k][1], 3)})
@@ -491,9 +492,12 @@ def main():
         month = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%B')
         meta = {'title': post.get('title') or ep.get('topic', ''), 'description': post.get('description', ''), 'tags': post.get('tags', [])}
         # Instagram: through Zapier (the main folder), or through AutoReel (Instagram / <month>) when "instagram_via" in posting.json is "autoreel"
-        if ep.get('comment'): meta['starterComment'] = ep['comment']      # first comment; only Instagram / YouTube themselves can pin it
         cover = ROOT / 'covers' / f'ep-{n:03d}.jpg'; cover = cover if ep.get('cover') and cover.exists() else None
         ig, ig_meta = out, dict(meta)
+        # Instagram only: the first comment (an app cannot pin it) and the line about the free PDF, above the hashtags
+        if ep.get('comment'): ig_meta['starterComment'] = ep['comment']
+        if ep.get('instagram_note'):
+            words, tag, tags = meta['description'].partition(' #'); ig_meta['description'] = words + '\n\n' + ep['instagram_note'] + ('\n\n#' + tags if tag else '')
         if cover:
             try: ig_meta['thumbOffsetMs'] = add_cover(out, cover, RENDERS / f'ep-{n:03d}-instagram.mp4'); ig = RENDERS / f'ep-{n:03d}-instagram.mp4'
             except Exception as ex: log('cover skipped, the reel still goes out:', ex)

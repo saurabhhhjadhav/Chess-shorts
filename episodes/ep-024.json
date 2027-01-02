@@ -1,180 +1,182 @@
 {
-  "id": 24,
-  "slot": "morning",
-  "topic": "Back rank mate",
-  "speed": 1.1,
-  "post": {
-    "title": "राजा सबसे बड़ा क़ैदी ⛓️ जेल अपने ही प्यादों ने बनाई",
-    "description": "Back rank mate: raja apne hi teen pyaadon ke peeche phas jaata hai. Ilaaj: time mile toh h-pyaada ek khaana badha do, raja ke liye khidki khul jaati hai. #chess #chesstricks #shorts #chessindia #learnchess",
-    "tags": [
-      "chess",
-      "back rank mate",
-      "king safety",
-      "chess in hindi",
-      "learn chess",
-      "shorts"
-    ]
-  },
-  "moves": [],
-  "lines": [
+ "id": 24,
+ "slot": "morning",
+ "topic": "Back rank mate",
+ "speed": 1.1,
+ "post": {
+  "title": "राजा सबसे बड़ा क़ैदी ⛓️ जेल अपने ही प्यादों ने बनाई",
+  "description": "Back rank mate: raja apne hi teen pyaadon ke peeche phas jaata hai. Ilaaj: time mile toh h-pyaada ek khaana badha do, raja ke liye khidki khul jaati hai. #chess #chesstricks #shorts #chessindia #learnchess",
+  "tags": [
+   "chess",
+   "back rank mate",
+   "king safety",
+   "chess in hindi",
+   "learn chess",
+   "shorts"
+  ]
+ },
+ "moves": [],
+ "lines": [
+  {
+   "text": "Raja chess ka sabse bada qaidi hai. Aur jail uske apne hi pyaadon ne banayi hai.",
+   "tts": "राजा चेस का सबसे बड़ा कैदी है। और जेल उसके अपने ही प्यादों ने बनाई है।",
+   "scenes": [
     {
-      "text": "Raja chess ka sabse bada qaidi hai. Aur jail uske apne hi pyaadon ne banayi hai.",
-      "tts": "राजा चेस का सबसे बड़ा कैदी है। और जेल उसके अपने ही प्यादों ने बनाई है।",
-      "scenes": [
-        {
-          "type": "cover_jail",
-          "title": [
-            "SABSE BADA",
-            "QAIDI"
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Dekho. Saamne teen pyaade, peeche raja. Lagta hai poori security hai.",
-      "tts": "देखो। सामने तीन प्यादे, पीछे राजा। लगता है पूरी सिक्योरिटी है।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
-          "title": "Z+ SECURITY",
-          "moves": [],
-          "at": [],
-          "hl": [
-            [
-              "f7",
-              "rgba(255,197,49,.55)",
-              "teen"
-            ],
-            [
-              "g7",
-              "rgba(255,197,49,.55)",
-              "teen"
-            ],
-            [
-              "h7",
-              "rgba(255,197,49,.55)",
-              "teen"
-            ]
-          ],
-          "fx": [
-            {
-              "kind": "glow",
-              "sq": "g8",
-              "at": "raja"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Phir haathi aakhri row pe aaya. Check. Bhaagne ki jagah? Zero. Checkmate.",
-      "tts": "फिर हाथी आख़री रो पे आया। चेक। भागने की जगह? ज़ीरो। चेकमेट।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
-          "title": "JAIL BAND",
-          "moves": [
-            "d1d8"
-          ],
-          "at": [
-            "aaya"
-          ],
-          "fx": [
-            {
-              "kind": "mate",
-              "king": "g8",
-              "at": "checkmate"
-            },
-            {
-              "kind": "stamp",
-              "text": "CHECKMATE",
-              "at": "checkmate"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Ilaaj sirf ek chaal ka hai. Time mile, toh kinaare wala pyaada ek khaana badha do. Khidki khul gayi.",
-      "tts": "इलाज सिर्फ़ एक चाल का है। टाइम मिले, तो किनारे वाला प्यादा एक खाना बढ़ा दो। खिड़की खुल गई।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1",
-          "title": "KHIDKI KHOLO",
-          "moves": [
-            "h7h6"
-          ],
-          "at": [
-            "badha"
-          ],
-          "hl": [
-            [
-              "h7",
-              "rgba(63,163,91,.5)",
-              "khidki"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Ab wahi haathi aaye, toh raja khidki se bahar. Tata, bye bye.",
-      "tts": "अब वही हाथी आए, तो राजा खिड़की से बाहर। टाटा, बाय बाय।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "6k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",
-          "title": "RAJA FARAAR",
-          "moves": [
-            "d1d8",
-            "g8h7"
-          ],
-          "at": [
-            "haathi",
-            "bahar"
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Khidki kholo, raja bachao.",
-      "tts": "खिड़की खोलो, राजा बचाओ।",
-      "scenes": [
-        {
-          "type": "bigword",
-          "text": "KHIDKI KHOLO",
-          "sub": "Raja bachao"
-        }
-      ]
-    },
-    {
-      "text": "Ye video us dost ko bhej do, jiska raja hamesha jail mein milta hai. Aur follow kar lo.",
-      "tts": "ये वीडियो उस दोस्त को भेज दो, जिसका राजा हमेशा जेल में मिलता है। और फ़ॉलो कर लो।",
-      "scenes": [
-        {
-          "type": "follow_poster",
-          "sub": "Raja ko azaad karo",
-          "tapAt": "follow",
-          "piece": "k",
-          "wall": [
-            "#8a93a3",
-            "#1d2027"
-          ],
-          "head": "ROZ EK RAAZ",
-          "headSize": 92
-        }
-      ]
+     "type": "cover_jail",
+     "title": [
+      "SABSE BADA",
+      "QAIDI"
+     ]
     }
-  ],
-  "bg": [
-    "#5f6673",
-    "#1d2027"
-  ],
-  "youtube": {
-    "post": false,
-    "why": "same hook as four Shorts already on YouTube (\"... chess ka sabse bada ... hai\")"
+   ]
+  },
+  {
+   "text": "Dekho. Saamne teen pyaade, peeche raja. Lagta hai poori security hai.",
+   "tts": "देखो। सामने तीन प्यादे, पीछे राजा। लगता है पूरी सिक्योरिटी है।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+     "title": "Z+ SECURITY",
+     "moves": [],
+     "at": [],
+     "hl": [
+      [
+       "f7",
+       "rgba(255,197,49,.55)",
+       "teen"
+      ],
+      [
+       "g7",
+       "rgba(255,197,49,.55)",
+       "teen"
+      ],
+      [
+       "h7",
+       "rgba(255,197,49,.55)",
+       "teen"
+      ]
+     ],
+     "fx": [
+      {
+       "kind": "glow",
+       "sq": "g8",
+       "at": "raja"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Phir haathi aakhri row pe aaya. Check. Bhaagne ki jagah? Zero. Checkmate.",
+   "tts": "फिर हाथी आख़री रो पे आया। चेक। भागने की जगह? ज़ीरो। चेकमेट।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+     "title": "JAIL BAND",
+     "moves": [
+      "d1d8"
+     ],
+     "at": [
+      "aaya"
+     ],
+     "fx": [
+      {
+       "kind": "mate",
+       "king": "g8",
+       "at": "checkmate"
+      },
+      {
+       "kind": "stamp",
+       "text": "CHECKMATE",
+       "at": "checkmate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ilaaj sirf ek chaal ka hai. Time mile, toh kinaare wala pyaada ek khaana badha do. Khidki khul gayi.",
+   "tts": "इलाज सिर्फ़ एक चाल का है। टाइम मिले, तो किनारे वाला प्यादा एक खाना बढ़ा दो। खिड़की खुल गई।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1",
+     "title": "KHIDKI KHOLO",
+     "moves": [
+      "h7h6"
+     ],
+     "at": [
+      "badha"
+     ],
+     "hl": [
+      [
+       "h7",
+       "rgba(63,163,91,.5)",
+       "khidki"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ab wahi haathi aaye, toh raja khidki se bahar. Tata, bye bye.",
+   "tts": "अब वही हाथी आए, तो राजा खिड़की से बाहर। टाटा, बाय बाय।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "6k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",
+     "title": "RAJA FARAAR",
+     "moves": [
+      "d1d8",
+      "g8h7"
+     ],
+     "at": [
+      "haathi",
+      "bahar"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Khidki kholo, raja bachao.",
+   "tts": "खिड़की खोलो, राजा बचाओ।",
+   "scenes": [
+    {
+     "type": "bigword",
+     "text": "KHIDKI KHOLO",
+     "sub": "Raja bachao"
+    }
+   ]
+  },
+  {
+   "text": "Ye video us dost ko bhej do, jiska raja hamesha jail mein milta hai. Aur follow kar lo.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जिसका राजा हमेशा जेल में मिलता है। और फ़ॉलो कर लो।",
+   "scenes": [
+    {
+     "type": "follow_poster",
+     "sub": "Raja ko azaad karo",
+     "tapAt": "follow",
+     "piece": "k",
+     "wall": [
+      "#8a93a3",
+      "#1d2027"
+     ],
+     "head": "ROZ EK RAAZ",
+     "headSize": 92
+    }
+   ]
   }
+ ],
+ "bg": [
+  "#5f6673",
+  "#1d2027"
+ ],
+ "youtube": {
+  "post": false,
+  "why": "same hook as four Shorts already on YouTube (\"... chess ka sabse bada ... hai\")"
+ },
+ "comment": "Free chess guide, 0 se 1500 tak. Chahiye toh PDF comment karo, DM mein bhej dunga.",
+ "instagram_note": "35 page ki chess guide, bilkul free. PDF likho aur DM check karo."
 }

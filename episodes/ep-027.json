@@ -1,176 +1,173 @@
 {
-  "id": 27,
-  "slot": "morning",
-  "topic": "Wrong-coloured bishop",
-  "speed": 1.1,
-  "post": {
-    "title": "ऊँट सबसे बड़ा धोखा 🚨 जुर्म: ग़लत रंग",
-    "description": "Galat rang ka oont: kinaare ka pyaada ho, aur oont us kone ke rang ka na ho jahan rani banegi, toh ek oont aur ek pyaada zyada hoke bhi game draw. Pehle rang milao. #chess #chesstricks #shorts #chessindia #learnchess",
-    "tags": [
-      "chess",
-      "wrong bishop",
-      "bishop endgame",
-      "endgame",
-      "chess in hindi",
-      "learn chess",
-      "shorts"
-    ]
-  },
-  "moves": [],
-  "lines": [
+ "id": 27,
+ "slot": "morning",
+ "topic": "Wrong-coloured bishop",
+ "speed": 1.1,
+ "post": {
+  "title": "ऊँट सबसे बड़ा धोखा 🚨 जुर्म: ग़लत रंग",
+  "description": "Galat rang ka oont: kinaare ka pyaada ho, aur oont us kone ke rang ka na ho jahan rani banegi, toh ek oont aur ek pyaada zyada hoke bhi game draw. Pehle rang milao. #chess #chesstricks #shorts #chessindia #learnchess",
+  "tags": [
+   "chess",
+   "wrong bishop",
+   "bishop endgame",
+   "endgame",
+   "chess in hindi",
+   "learn chess",
+   "shorts"
+  ]
+ },
+ "moves": [],
+ "lines": [
+  {
+   "text": "Oont chess ka sabse bada dhokha hai. Ek oont zyada, ek pyaada zyada, phir bhi game draw.",
+   "tts": "ऊँट चेस का सबसे बड़ा धोखा है। एक ऊँट ज़्यादा, एक प्यादा ज़्यादा, फिर भी गेम ड्रॉ।",
+   "scenes": [
     {
-      "text": "Oont chess ka sabse bada dhokha hai. Ek oont zyada, ek pyaada zyada, phir bhi game draw.",
-      "tts": "ऊँट चेस का सबसे बड़ा धोखा है। एक ऊँट ज़्यादा, एक प्यादा ज़्यादा, फिर भी गेम ड्रॉ।",
-      "scenes": [
-        {
-          "type": "cover_mugshot",
-          "title": [
-            "SABSE BADA",
-            "DHOKHA"
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Dekho. Pyaada kinaare pe hai, aur uska raja kone mein jaake baith gaya.",
-      "tts": "देखो। प्यादा किनारे पे है, और उसका राजा कोने में जाके बैठ गया।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "6k1/8/8/6KP/8/3B4/8/8 b - - 0 1",
-          "title": "KONE MEIN RAJA",
-          "moves": [
-            "g8h8"
-          ],
-          "at": [
-            "kone"
-          ],
-          "fx": [
-            {
-              "kind": "glow",
-              "sq": "h5",
-              "at": "pyaada"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Secret ye hai. Jis kone mein rani banegi, oont usi rang ka hona chahiye.",
-      "tts": "सीक्रेट ये है। जिस कोने में रानी बनेगी, ऊँट उसी रंग का होना चाहिए।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "7k/8/8/6KP/8/3B4/8/8 w - - 0 1",
-          "title": "RANG DEKHO",
-          "moves": [],
-          "at": [],
-          "hl": [
-            [
-              "h8",
-              "rgba(255,197,49,.55)",
-              "kone"
-            ],
-            [
-              "d3",
-              "rgba(224,57,47,.4)",
-              "oont"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Yahan kona kaala, oont safed. Raja kone se niklega hi nahi. Jitna marzi zor laga lo.",
-      "tts": "यहाँ कोना काला, ऊँट सफ़ेद। राजा कोने से निकलेगा ही नहीं। जितना मर्ज़ी ज़ोर लगा लो।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "7k/8/8/6KP/8/3B4/8/8 w - - 0 1",
-          "title": "GALAT RANG",
-          "moves": [
-            "g5g6",
-            "h8g8",
-            "h5h6",
-            "g8h8"
-          ],
-          "at": [
-            "kaala",
-            "safed",
-            "kone",
-            "nahi"
-          ],
-          "fx": [
-            {
-              "kind": "stamp",
-              "text": "DRAW",
-              "at": "zor"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Wahi oont kaale rang ka hota, toh raja ko kone se nikaal deta, aur rani ban jaati.",
-      "tts": "वही ऊँट काले रंग का होता, तो राजा को कोने से निकाल देता, और रानी बन जाती।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "7k/8/6KP/8/8/4B3/8/8 w - - 0 1",
-          "title": "SAHI RANG",
-          "moves": [
-            "e3d4",
-            "h8g8",
-            "h6h7",
-            "g8f8",
-            "h7h8q"
-          ],
-          "at": [
-            "kaale",
-            "kone",
-            "nikaal",
-            "deta",
-            "rani"
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Mohre badalne se pehle, rang milao.",
-      "tts": "मोहरे बदलने से पहले, रंग मिलाओ।",
-      "scenes": [
-        {
-          "type": "bigword",
-          "text": "RANG MILAO",
-          "sub": "Oont aur kona"
-        }
-      ]
-    },
-    {
-      "text": "Ye video us dost ko bhej do, jo oont bacha ke khush ho jaata hai. Aur follow kar lo.",
-      "tts": "ये वीडियो उस दोस्त को भेज दो, जो ऊँट बचा के ख़ुश हो जाता है। और फ़ॉलो कर लो।",
-      "scenes": [
-        {
-          "type": "follow_poster",
-          "sub": "Pehle rang dekho",
-          "tapAt": "follow",
-          "piece": "b",
-          "wall": [
-            "#a7afbb",
-            "#23262d"
-          ],
-          "head": "ROZ EK RAAZ",
-          "headSize": 92
-        }
-      ]
+     "type": "cover_mugshot",
+     "title": [
+      "SABSE BADA",
+      "DHOKHA"
+     ]
     }
-  ],
-  "bg": [
-    "#7b8492",
-    "#23262d"
-  ],
-  "youtube": {
-    "post": false,
-    "why": "same hook as four Shorts already on YouTube (\"... chess ka sabse bada ... hai\")"
+   ]
+  },
+  {
+   "text": "Dekho. Pyaada kinaare pe hai, aur uska raja kone mein jaake baith gaya.",
+   "tts": "देखो। प्यादा किनारे पे है, और उसका राजा कोने में जाके बैठ गया।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "6k1/8/8/6KP/8/3B4/8/8 b - - 0 1",
+     "title": "KONE MEIN RAJA",
+     "moves": [
+      "g8h8"
+     ],
+     "at": [
+      "kone"
+     ],
+     "fx": [
+      {
+       "kind": "glow",
+       "sq": "h5",
+       "at": "pyaada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Secret ye hai. Jis kone mein rani banegi, oont usi rang ka hona chahiye.",
+   "tts": "सीक्रेट ये है। जिस कोने में रानी बनेगी, ऊँट उसी रंग का होना चाहिए।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "7k/8/8/6KP/8/3B4/8/8 w - - 0 1",
+     "title": "RANG DEKHO",
+     "moves": [],
+     "at": [],
+     "hl": [
+      [
+       "h8",
+       "rgba(255,197,49,.55)",
+       "kone"
+      ],
+      [
+       "d3",
+       "rgba(224,57,47,.4)",
+       "oont"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yahan kona kaala, oont safed. Raja kone se niklega hi nahi. Jitna marzi zor laga lo.",
+   "tts": "यहाँ कोना काला, ऊँट सफ़ेद। राजा कोने से निकलेगा ही नहीं। जितना मर्ज़ी ज़ोर लगा लो।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "7k/8/8/6KP/8/3B4/8/8 w - - 0 1",
+     "title": "GALAT RANG",
+     "moves": [
+      "g5g6",
+      "h8g8",
+      "h5h6",
+      "g8h8"
+     ],
+     "at": [
+      "kaala",
+      "safed",
+      "kone",
+      "nahi"
+     ],
+     "fx": [
+      {
+       "kind": "stamp",
+       "text": "DRAW",
+       "at": "zor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Wahi oont kaale rang ka hota, toh raja ko kone se nikaal deta, aur rani ban jaati.",
+   "tts": "वही ऊँट काले रंग का होता, तो राजा को कोने से निकाल देता, और रानी बन जाती।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "7k/8/6KP/8/8/4B3/8/8 w - - 0 1",
+     "title": "SAHI RANG",
+     "moves": [
+      "e3d4",
+      "h8g8",
+      "h6h7",
+      "g8f8",
+      "h7h8q"
+     ],
+     "at": [
+      "kaale",
+      "kone",
+      "nikaal",
+      "deta",
+      "rani"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mohre badalne se pehle, rang milao.",
+   "tts": "मोहरे बदलने से पहले, रंग मिलाओ।",
+   "scenes": [
+    {
+     "type": "bigword",
+     "text": "RANG MILAO",
+     "sub": "Oont aur kona"
+    }
+   ]
+  },
+  {
+   "text": "0 se 1500 ki poori guide free mein chahiye? Comment mein PDF likho, main DM kar dunga. Aur follow kar lo.",
+   "tts": "ज़ीरो से पंद्रह सौ की पूरी गाइड फ़्री में चाहिए? कमेंट में पी डी एफ़ लिखो, मैं डी एम कर दूँगा। और फ़ॉलो कर लो।",
+   "scenes": [
+    {
+     "type": "pdf_poster",
+     "wall": [
+      "#a7afbb",
+      "#23262d"
+     ]
+    }
+   ]
   }
+ ],
+ "bg": [
+  "#7b8492",
+  "#23262d"
+ ],
+ "youtube": {
+  "post": false,
+  "why": "same hook as four Shorts already on YouTube (\"... chess ka sabse bada ... hai\")"
+ },
+ "comment": "Free chess guide, 0 se 1500 tak. Chahiye toh PDF comment karo, DM mein bhej dunga.",
+ "instagram_note": "35 page ki chess guide, bilkul free. PDF likho aur DM check karo."
 }

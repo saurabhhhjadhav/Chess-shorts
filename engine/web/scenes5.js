@@ -73,3 +73,24 @@ SCENES.follow_poster = {
   },
   cues: S => [['whoosh', S.t0, .2], ['click', S.at(S.p.tapAt, .6), .6]],
 };
+
+// the free guide: its cover on a phone-sized page, "PDF" typed into a comment box, then the follow button
+SCENES.pdf_poster = {
+  draw(ctx, S) {
+    gradBG(ctx, S.p.wall[0], S.p.wall[1]); pushIn(ctx, S.lt, 540, 960, .015); const s = backOut(clamp(S.lt / .3));
+    ctx.save(); ctx.translate(540, 640); ctx.scale(lerp(.9, 1, s), lerp(.9, 1, s)); ctx.rotate(-.025);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; rrect(ctx, -250, -370, 500, 700, 26); const g = ctx.createLinearGradient(0, -370, 0, 330); g.addColorStop(0, '#39426e'); g.addColorStop(1, '#1d2030'); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    rrect(ctx, -250, -370, 500, 700, 26); ctx.lineWidth = 8; ctx.strokeStyle = '#ffc531'; ctx.stroke();
+    text(ctx, 'CHESS GUIDE', 0, -288, 44, '#fff'); text(ctx, '0 se 1500', 0, -190, 92, '#ffc531'); text(ctx, '35 pages, free', 0, -105, 40, '#dfe3f2');
+    const q = 88; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { ctx.fillStyle = (r + c) % 2 ? DARK_SQ : LIGHT_SQ; ctx.fillRect(-2 * q + c * q, -50 + r * q, q + .5, q + .5); }
+    [['k', 1, 0, true], ['q', 2, 1, false], ['n', 0, 2, true], ['r', 3, 3, false]].forEach(([k, c, r, w]) => drawPiece(ctx, k, -2 * q + c * q + q / 2, -50 + r * q + q * .93, q * 1.05, w, { shadow: false })); ctx.restore();
+    // the comment box: P, D, F appear as the word is said
+    const tp = S.t - S.at('pdf', 1.4), n = tp < 0 ? 0 : Math.min(3, 1 + Math.floor(tp / .12)), y = 1140;
+    rrect(ctx, 130, y - 66, 820, 132, 66); fillStroke(ctx, '#fff', 8); drawPiece(ctx, 'n', 212, y + 42, 92, false, { shadow: false });
+    if (n) text(ctx, 'PDF'.slice(0, n), 290, y + 4, 78, '#14121a', INK, 0, 'Poppins', 700, 'left'); else text(ctx, 'Comment likho...', 290, y + 4, 48, '#8b8894', INK, 0, 'Poppins', 600, 'left');
+    circle(ctx, 880, y, 44); ctx.fillStyle = n === 3 ? '#2f8df0' : '#c9c6d2'; ctx.fill(); ctx.save(); ctx.translate(880, y); ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(0, -20); ctx.moveTo(-16, -4); ctx.lineTo(0, -20); ctx.lineTo(16, -4); ctx.stroke(); ctx.restore();
+    const ft = S.t - S.at('follow', 3), k = ft > 0 && ft < .16 ? .93 : 1;
+    ctx.save(); ctx.translate(540, 1490); ctx.scale(k, k); rrect(ctx, -210, -52, 420, 104, 22); fillStroke(ctx, ft > 0 ? '#3fa35b' : '#e0392f', 8); text(ctx, ft > 0 ? 'FOLLOWED' : 'FOLLOW', 0, 4, 58, '#fff'); ctx.restore();
+  },
+  cues: S => [['whoosh', S.t0, .2], ['click', S.at('pdf', 1.4), .5], ['click', S.at('follow', 3), .6]],
+};

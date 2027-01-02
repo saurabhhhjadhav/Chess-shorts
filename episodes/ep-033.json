@@ -1,248 +1,250 @@
 {
-  "id": 33,
-  "slot": "evening",
-  "calm": true,
-  "topic": "Marshall's queen on g3",
-  "speed": 1.1,
-  "post": {
-    "title": "इस चाल पे लोगों ने सोने के सिक्के फेंके? 🪙 Marshall, 1912",
-    "description": "Asli game: Levitsky vs Marshall, Breslau, 1912. 23...Qg3!! Teen tarah se kha sakte ho, teeno mein haar. Kehte hain darshakon ne board pe sone ke sikke phenke (ye kissa pakka nahi hai). #chess #chesstricks #shorts #chessindia #learnchess",
-    "tags": [
-      "chess",
-      "marshall",
-      "queen sacrifice",
-      "famous chess games",
-      "brilliant move",
-      "chess in hindi",
-      "learn chess",
-      "shorts"
-    ]
-  },
-  "moves": [],
-  "lines": [
+ "id": 33,
+ "slot": "evening",
+ "calm": true,
+ "topic": "Marshall's queen on g3",
+ "speed": 1.1,
+ "post": {
+  "title": "इस चाल पे लोगों ने सोने के सिक्के फेंके? 🪙 Marshall, 1912",
+  "description": "Asli game: Levitsky vs Marshall, Breslau, 1912. 23...Qg3!! Teen tarah se kha sakte ho, teeno mein haar. Kehte hain darshakon ne board pe sone ke sikke phenke (ye kissa pakka nahi hai). #chess #chesstricks #shorts #chessindia #learnchess",
+  "tags": [
+   "chess",
+   "marshall",
+   "queen sacrifice",
+   "famous chess games",
+   "brilliant move",
+   "chess in hindi",
+   "learn chess",
+   "shorts"
+  ]
+ },
+ "moves": [],
+ "lines": [
+  {
+   "text": "Kehte hain, is ek chaal pe logon ne board pe sone ke sikke phenk diye the.",
+   "tts": "कहते हैं, इस एक चाल पे लोगों ने बोर्ड पे सोने के सिक्के फेंक दिए थे।",
+   "scenes": [
     {
-      "text": "Kehte hain, is ek chaal pe logon ne board pe sone ke sikke phenk diye the.",
-      "tts": "कहते हैं, इस एक चाल पे लोगों ने बोर्ड पे सोने के सिक्के फेंक दिए थे।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
-          "title": "KAALE KI CHAAL",
-          "moves": [],
-          "at": [],
-          "hl": [
-            [
-              "c3",
-              "rgba(255,197,49,.55)"
-            ]
-          ],
-          "msgs": [
-            {
-              "p": "q",
-              "name": "Kaali Rani",
-              "text": "Dekho aur seekho.",
-              "at": "sikke",
-              "white": false
-            }
-          ]
-        }
+     "type": "board_pos",
+     "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+     "title": "KAALE KI CHAAL",
+     "moves": [],
+     "at": [],
+     "hl": [
+      [
+       "c3",
+       "rgba(255,197,49,.55)"
       ]
-    },
-    {
-      "text": "Kaali rani g3 pe. Teen mohre isko kha sakte hain. Par ye relative ke ghar ka aakhri samosa hai, free dikhta hai, hota nahi.",
-      "tts": "काली रानी g3 पे। तीन मोहरे इसको खा सकते हैं। पर ये रिलेटिव के घर का आख़री समोसा है, फ्री दिखता है, होता नहीं।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
-          "title": "AAKHRI SAMOSA",
-          "moves": [
-            "c3g3"
-          ],
-          "at": [
-            "g3"
-          ],
-          "msgs": [
-            {
-              "p": "p",
-              "name": "Pyaada",
-              "text": "Kha loon?",
-              "at": "samosa"
-            }
-          ],
-          "fx": [
-            {
-              "kind": "arrow",
-              "from": "h2",
-              "to": "g3",
-              "at": "teen"
-            },
-            {
-              "kind": "arrow",
-              "from": "f2",
-              "to": "g3",
-              "at": "mohre"
-            },
-            {
-              "kind": "arrow",
-              "from": "g5",
-              "to": "g3",
-              "at": "kha"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Is pyaade se khaaya? Ghoda e2 pe, checkmate.",
-      "tts": "इस प्यादे से खाया? घोड़ा e2 पे, चेकमेट।",
-      "pause_after": 0.3,
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
-          "title": "SAMOSA NO. 1",
-          "moves": [
-            "h2g3",
-            "d4e2"
-          ],
-          "at": [
-            "khaaya",
-            "e2"
-          ],
-          "fx": [
-            {
-              "kind": "mate",
-              "king": "g1",
-              "at": "checkmate"
-            },
-            {
-              "kind": "stamp",
-              "text": "CHECKMATE",
-              "at": "checkmate"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Us pyaade se? Ghode ka check, raja kone mein, aur haathi f1 pe. Phir checkmate.",
-      "tts": "उस प्यादे से? घोड़े का चेक, राजा कोने में, और हाथी f1 पे। फिर चेकमेट।",
-      "pause_after": 0.3,
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
-          "title": "SAMOSA NO. 2",
-          "moves": [
-            "f2g3",
-            "d4e2",
-            "g1h1",
-            "f8f1"
-          ],
-          "at": [
-            "pyaade",
-            "ghode",
-            "kone",
-            "f1"
-          ],
-          "fx": [
-            {
-              "kind": "mate",
-              "king": "h1",
-              "at": "checkmate"
-            },
-            {
-              "kind": "stamp",
-              "text": "CHECKMATE",
-              "at": "checkmate"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Rani se? Toh ghoda check deke rani bhi le gaya. Samosa bhi gaya, plate bhi.",
-      "tts": "रानी से? तो घोड़ा चेक देके रानी भी ले गया। समोसा भी गया, प्लेट भी।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
-          "title": "SAMOSA NO. 3",
-          "moves": [
-            "g5g3",
-            "d4e2",
-            "g1h1",
-            "e2g3"
-          ],
-          "at": [
-            0.1,
-            "ghoda",
-            "deke",
-            "le"
-          ],
-          "msgs": [
-            {
-              "p": "q",
-              "name": "Safed Rani",
-              "text": "Meri plate!",
-              "at": "plate"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Saamne wale ne wahin haar maan li. Frank Marshall, 1912.",
-      "tts": "सामने वाले ने वहीं हार मान ली। फ़्रैंक मार्शल, 1912।",
-      "scenes": [
-        {
-          "type": "board_pos",
-          "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
-          "title": "MARSHALL, 1912",
-          "moves": [],
-          "at": [],
-          "hl": [
-            [
-              "g3",
-              "rgba(255,197,49,.55)"
-            ]
-          ],
-          "fx": [
-            {
-              "kind": "stamp",
-              "text": "GAME OVER",
-              "at": "haar"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "text": "Ye video us dost ko bhej do, jo hamesha aakhri samosa utha leta hai. Aur follow kar lo.",
-      "tts": "ये वीडियो उस दोस्त को भेज दो, जो हमेशा आख़री समोसा उठा लेता है। और फ़ॉलो कर लो।",
-      "scenes": [
-        {
-          "type": "follow_poster",
-          "sub": "Samosa chhod do",
-          "tapAt": "follow",
-          "piece": "q",
-          "wall": [
-            "#2b4a8a",
-            "#080f20"
-          ],
-          "head": "ASLI GAMES",
-          "headSize": 92
-        }
-      ]
+     ],
+     "msgs": [
+      {
+       "p": "q",
+       "name": "Kaali Rani",
+       "text": "Dekho aur seekho.",
+       "at": "sikke",
+       "white": false
+      }
+     ]
     }
-  ],
-  "bg": [
-    "#2b4a8a",
-    "#080f20"
-  ],
-  "youtube": {
-    "post": true,
-    "why": "three captures, three different answers: real analysis"
+   ]
+  },
+  {
+   "text": "Kaali rani g3 pe. Teen mohre isko kha sakte hain. Par ye relative ke ghar ka aakhri samosa hai, free dikhta hai, hota nahi.",
+   "tts": "काली रानी g3 पे। तीन मोहरे इसको खा सकते हैं। पर ये रिलेटिव के घर का आख़री समोसा है, फ्री दिखता है, होता नहीं।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+     "title": "AAKHRI SAMOSA",
+     "moves": [
+      "c3g3"
+     ],
+     "at": [
+      "g3"
+     ],
+     "msgs": [
+      {
+       "p": "p",
+       "name": "Pyaada",
+       "text": "Kha loon?",
+       "at": "samosa"
+      }
+     ],
+     "fx": [
+      {
+       "kind": "arrow",
+       "from": "h2",
+       "to": "g3",
+       "at": "teen"
+      },
+      {
+       "kind": "arrow",
+       "from": "f2",
+       "to": "g3",
+       "at": "mohre"
+      },
+      {
+       "kind": "arrow",
+       "from": "g5",
+       "to": "g3",
+       "at": "kha"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Is pyaade se khaaya? Ghoda e2 pe, checkmate.",
+   "tts": "इस प्यादे से खाया? घोड़ा e2 पे, चेकमेट।",
+   "pause_after": 0.3,
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
+     "title": "SAMOSA NO. 1",
+     "moves": [
+      "h2g3",
+      "d4e2"
+     ],
+     "at": [
+      "khaaya",
+      "e2"
+     ],
+     "fx": [
+      {
+       "kind": "mate",
+       "king": "g1",
+       "at": "checkmate"
+      },
+      {
+       "kind": "stamp",
+       "text": "CHECKMATE",
+       "at": "checkmate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Us pyaade se? Ghode ka check, raja kone mein, aur haathi f1 pe. Phir checkmate.",
+   "tts": "उस प्यादे से? घोड़े का चेक, राजा कोने में, और हाथी f1 पे। फिर चेकमेट।",
+   "pause_after": 0.3,
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
+     "title": "SAMOSA NO. 2",
+     "moves": [
+      "f2g3",
+      "d4e2",
+      "g1h1",
+      "f8f1"
+     ],
+     "at": [
+      "pyaade",
+      "ghode",
+      "kone",
+      "f1"
+     ],
+     "fx": [
+      {
+       "kind": "mate",
+       "king": "h1",
+       "at": "checkmate"
+      },
+      {
+       "kind": "stamp",
+       "text": "CHECKMATE",
+       "at": "checkmate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Rani se? Toh ghoda check deke rani bhi le gaya. Samosa bhi gaya, plate bhi.",
+   "tts": "रानी से? तो घोड़ा चेक देके रानी भी ले गया। समोसा भी गया, प्लेट भी।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
+     "title": "SAMOSA NO. 3",
+     "moves": [
+      "g5g3",
+      "d4e2",
+      "g1h1",
+      "e2g3"
+     ],
+     "at": [
+      0.1,
+      "ghoda",
+      "deke",
+      "le"
+     ],
+     "msgs": [
+      {
+       "p": "q",
+       "name": "Safed Rani",
+       "text": "Meri plate!",
+       "at": "plate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Saamne wale ne wahin haar maan li. Frank Marshall, 1912.",
+   "tts": "सामने वाले ने वहीं हार मान ली। फ़्रैंक मार्शल, 1912।",
+   "scenes": [
+    {
+     "type": "board_pos",
+     "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
+     "title": "MARSHALL, 1912",
+     "moves": [],
+     "at": [],
+     "hl": [
+      [
+       "g3",
+       "rgba(255,197,49,.55)"
+      ]
+     ],
+     "fx": [
+      {
+       "kind": "stamp",
+       "text": "GAME OVER",
+       "at": "haar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ye video us dost ko bhej do, jo hamesha aakhri samosa utha leta hai. Aur follow kar lo.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जो हमेशा आख़री समोसा उठा लेता है। और फ़ॉलो कर लो।",
+   "scenes": [
+    {
+     "type": "follow_poster",
+     "sub": "Samosa chhod do",
+     "tapAt": "follow",
+     "piece": "q",
+     "wall": [
+      "#2b4a8a",
+      "#080f20"
+     ],
+     "head": "ASLI GAMES",
+     "headSize": 92
+    }
+   ]
   }
+ ],
+ "bg": [
+  "#2b4a8a",
+  "#080f20"
+ ],
+ "youtube": {
+  "post": true,
+  "why": "three captures, three different answers: real analysis"
+ },
+ "comment": "35 page ki chess guide, bilkul free. PDF likho aur DM check karo.",
+ "instagram_note": "0 se 1500 tak ki chess guide free mein chahiye? PDF likho, main DM kar dunga."
 }

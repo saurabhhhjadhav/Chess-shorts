@@ -105,4 +105,12 @@ class Words(unittest.TestCase):
                 if e.get('cover'): s.assertTrue((ROOT / 'covers' / f'ep-{n:03d}.jpg').exists())
 
 
+class Guide(unittest.TestCase):
+    def test_pdf_is_instagram_only(s):
+        src = (ROOT / 'pipeline' / 'run_episode.py').read_text(); s.assertIn("upload_set(['YouTube', 'Shorts', month], out, meta, cover)", src)
+        for n, e in NEXT.items():
+            if any(sc['type'] == 'pdf_poster' for l in e['lines'] for sc in l['scenes']): s.assertIs(e['youtube']['post'], False, f'ep {n} says PDF, so it must not go to YouTube')
+            s.assertNotIn('PDF', e['post']['description'])
+
+
 if __name__ == '__main__': unittest.main()
