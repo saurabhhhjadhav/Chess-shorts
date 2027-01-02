@@ -28,7 +28,7 @@ for n,t,g in c['cues']:
 # music: a beat from music.py, with a drop at every new part ("music" in the video's meta.json, or the third argument)
 sys.path.insert(0,str(Path(__file__).resolve().parent)); import music
 style=sys.argv[3] if len(sys.argv)>3 else (json.load(open(D/'meta.json')).get('music','desi') if (D/'meta.json').exists() else 'desi')
-mus=music.beat(style,end,c['secs']); on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2)); mus=mus[:N]*(vr/.1)
+mus=music.beat(style,end,c['secs']); on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2)); mus=music.soften(mus)[:N]*(vr/.1)
 win=int(.15*SR); lev=np.convolve(np.abs(voice),np.ones(win)/win,'same'); duck=1-.35*np.clip(lev/(lev.max()*.2+1e-9),0,1)
-MUS=.085   # background only: about 21 dB under the voice, a little lower still while someone speaks
+MUS=.03   # background only: about 30 dB under the voice
 out=voice+fx*.8+mus*MUS*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)

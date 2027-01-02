@@ -62,3 +62,8 @@ def beat(style, sec, cuts=()):
         a, b = int(max(0, c - .55) * SR), int(c * SR); w = np.ones(b - a); w *= np.linspace(1, 0, len(w)) ** 2; x[a:b] *= w; hit(x, crash(), c)
     x = np.tanh(x[:N] * .8); fi, fo = int(.05 * SR), int(1.5 * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
     return x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * .1
+
+
+def soften(x):
+    """Take the sharp edges off and leave room for the voice (1 to 4 kHz), then bring it back to the same level."""
+    y = lp(lp(x, .22), .35); return y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .1
