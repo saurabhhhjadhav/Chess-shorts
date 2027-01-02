@@ -14,7 +14,7 @@ import run_episode as R
 IST = timezone(timedelta(hours=5, minutes=30)); QUEUE, DONE = H / 'queue.json', ROOT / 'state' / 'long.json'
 WHO = {'G': 'dost', 'H': 'watchman'}      # G = our stickman, H = Ghoda Bhai (voices in pipeline/voices.json)
 load = lambda f, d: json.loads(f.read_text()) if f.exists() else d
-month = lambda: datetime.now(IST).strftime('%Y-%m %B')
+month = lambda: datetime.now(IST).strftime('%B')      # January, February, March ...
 
 
 def voice(slug):
@@ -104,6 +104,9 @@ if __name__ == '__main__':
     c = sys.argv[1]
     if c == 'next': print(nxt())
     elif c == 'folders':
-        from upload_drive import ensure
-        for p in (['Instagram', month()], ['YouTube', 'Shorts', month()], ['YouTube', 'Full videos', month()]): print(' / '.join(p), ensure(p))
+        from upload_drive import ensure, rename_child
+        now = datetime.now(IST); names = [datetime(now.year, (now.month - 1 + k) % 12 + 1, 1).strftime('%B') for k in range(3)]   # this month and the next two
+        for p in (['Instagram'], ['YouTube', 'Shorts'], ['YouTube', 'Full videos']):
+            rename_child(p, now.strftime('%Y-%m %B'), names[0])      # the first folders were called "2027-01 January"
+            for n in names: print(' / '.join(p + [n]), ensure(p + [n]))
     else: dict(voice=voice, refit=refit, make=make, post=post)[c](sys.argv[2])

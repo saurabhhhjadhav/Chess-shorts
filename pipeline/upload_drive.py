@@ -76,6 +76,14 @@ def ensure(path, svc=None):
     return pid
 
 
+def rename_child(path, old, new):
+    """Rename a folder inside path, unless the new name is already there. Its files stay in it."""
+    svc = service(); pid = ensure(path, svc)
+    find = lambda n: svc.files().list(q=f"mimeType='application/vnd.google-apps.folder' and name='{n}' and '{pid}' in parents and trashed=false", fields='files(id)', pageSize=1).execute().get('files', [])
+    hit = find(old)
+    if hit and not find(new): svc.files().update(fileId=hit[0]['id'], body={'name': new}).execute(); print('renamed', old, '->', new)
+
+
 def upload_set(path, video, meta, thumb=None):
     """Video + words + thumbnail under one name, the way AutoReel Hub reads them. The video goes last, so the others are there when it is seen."""
     import json, re
