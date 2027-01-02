@@ -30,13 +30,31 @@ def voice(slug):
 
 
 def fit(slug, a, T):
-    """A lively pace: speed the whole voice up a little ("speed" in meta.json) and keep the pauses short. Never stretched to reach a length."""
+    """The paid takes -> one even, lively voice. Every line gets the same loudness, silences are cut short ("pause" in the script
+    decides how short), and the whole voice is sped up a little. meta.json: "speed"; "swap" {"15": 24} says line 15's last word
+    with the calmer take of the same word from line 24."""
     import numpy as np, soundfile as sf
-    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); k = float(load(D / 'meta.json', {}).get('speed', 1.12))
-    a = R._tempo(a, k); T = [[(s / k + .25, e / k + .25) for s, e in w] for w in T]
-    sf.write(D / 'f.wav', np.concatenate([np.zeros(int(.25 * SR), np.float32), a]), SR)
-    R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'f.wav', '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2', '-ar', '48000', '-ac', '1', '-b:a', '160k', D / 'voice.mp3')
-    words, lines = R.map_words({'lines': L}, T); end = round(R.duration(D / 'voice.mp3') + .6, 3)
+    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); M = load(D / 'meta.json', {}); k = float(M.get('speed', 1.12))
+    rms = lambda x: float(np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))) if np.any(np.abs(x) > .01) else 1e-3
+    def cut(i, w0=0):      # sound of line i from word w0, without the silence around it
+        w = T[i][w0:]; s, e = max(0, w[0][0] - .05), w[-1][1] + .1; x = a[int(s * SR):int(e * SR)].copy(); q = np.where(np.abs(x) > .012)[0]
+        if len(q): x = x[:q[-1] + int(.06 * SR)]
+        n = int(.02 * SR); x[-n:] *= np.linspace(1, 0, n); x[:n // 4] *= np.linspace(0, 1, n // 4); return x, [(p - s, min(q_ - s, len(x) / SR)) for p, q_ in w]
+    segs = []
+    for i in range(len(T)):
+        x, w = cut(i); j = M.get('swap', {}).get(str(i))
+        if j is not None:
+            c = int((w[-2][1] + .06) * SR); y, wy = cut(j, -1); y *= rms(a[int(T[j][-4][0] * SR):int(T[j][-2][1] * SR)]) ** -1 * rms(x[int(w[-4][0] * SR):c]) if len(w) > 4 else 1
+            y *= 1.6; gap = .1; x = np.concatenate([x[:c], np.zeros(int(gap * SR), np.float32), y]); w = w[:-1] + [(c / SR + gap + wy[0][0], c / SR + gap + wy[0][1])]
+        x, f = R.squeeze(x, .42, .28); w = [(f(p), f(q)) for p, q in w]; segs.append([x, w])
+    want = float(np.median([rms(x) for x, _ in segs])); parts, out, t = [np.zeros(int(.2 * SR), np.float32)], [], .2
+    for i, (x, w) in enumerate(segs):
+        x = x * np.clip(want / rms(x), .3, 3.2); x = R._tempo(x.astype(np.float32), k); p = float(L[i].get('pause', 0))
+        out.append([(s / k + t, e / k + t) for s, e in w]); gap = p + .6 if p >= 4 else 1.0 if i == len(segs) - 1 else .26 + min(.3, .4 * p)
+        parts += [x, np.zeros(int(gap * SR), np.float32)]; t += (len(x) + int(gap * SR)) / SR
+    v = np.concatenate(parts); sf.write(D / 'f.wav', v * (.12 / want), SR)
+    R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'f.wav', '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=4:release=90,equalizer=f=3200:t=q:w=1:g=2', '-ar', '48000', '-ac', '1', '-b:a', '160k', D / 'voice.mp3')
+    words, lines = R.map_words({'lines': L}, out); end = round(R.duration(D / 'voice.mp3') + .6, 3)
     (D / 'timing.json').write_text(json.dumps(dict(words=words, lines=lines, end=end))); print('length %d:%02d' % divmod(int(end), 60))
 
 
