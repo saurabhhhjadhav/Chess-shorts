@@ -13,7 +13,6 @@ H = Path(__file__).resolve().parent; ROOT = H.parent; sys.path.insert(0, str(ROO
 import run_episode as R
 IST = timezone(timedelta(hours=5, minutes=30)); QUEUE, DONE = H / 'queue.json', ROOT / 'state' / 'long.json'
 WHO = {'G': 'dost', 'H': 'watchman'}      # G = our stickman, H = Ghoda Bhai (voices in pipeline/voices.json)
-MIN_LEN = 496                             # seconds: stay clearly above 8 minutes
 load = lambda f, d: json.loads(f.read_text()) if f.exists() else d
 month = lambda: datetime.now(IST).strftime('%Y-%m %B')
 
@@ -31,22 +30,20 @@ def voice(slug):
 
 
 def fit(slug, a, T):
-    """A quarter second of air first, then reach MIN_LEN with slightly longer pauses, and only then a slightly slower voice."""
+    """A lively pace: speed the whole voice up a little ("speed" in meta.json) and keep the pauses short. Never stretched to reach a length."""
     import numpy as np, soundfile as sf
-    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); n = len(T); total = len(a) / SR; want = MIN_LEN - .25 - total
-    print(f'voice as spoken: {total:.1f}s')
-    k = 1.0
-    if want > .35 * (n - 1): k = max(.94, total / (MIN_LEN - .25 - .35 * (n - 1))); a = R._tempo(a, k); T = [[(s / k, e / k) for s, e in w] for w in T]; want = MIN_LEN - .25 - len(a) / SR
-    add = max(0, want) / (n - 1); print(f'speed x{k:.3f}, extra pause per line {add:.2f}s')
-    parts, out, last = [np.zeros(int(.25 * SR), np.float32)], [], 0
-    for i, w in enumerate(T):
-        out.append([(s + .25 + add * i, e + .25 + add * i) for s, e in w])
-        cut = int((w[-1][1] + T[i + 1][0][0]) / 2 * SR) if i + 1 < n else len(a)
-        parts += [a[last:cut]] + ([np.zeros(int(add * SR), np.float32)] if i + 1 < n else []); last = cut
-    sf.write(D / 'f.wav', np.concatenate(parts), SR)
-    R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'f.wav', '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90', '-ar', '48000', '-ac', '1', '-b:a', '160k', D / 'voice.mp3')
-    words, lines = R.map_words({'lines': L}, out); end = round(R.duration(D / 'voice.mp3') + .6, 3)
+    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); k = float(load(D / 'meta.json', {}).get('speed', 1.12))
+    a = R._tempo(a, k); T = [[(s / k + .25, e / k + .25) for s, e in w] for w in T]
+    sf.write(D / 'f.wav', np.concatenate([np.zeros(int(.25 * SR), np.float32), a]), SR)
+    R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'f.wav', '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2', '-ar', '48000', '-ac', '1', '-b:a', '160k', D / 'voice.mp3')
+    words, lines = R.map_words({'lines': L}, T); end = round(R.duration(D / 'voice.mp3') + .6, 3)
     (D / 'timing.json').write_text(json.dumps(dict(words=words, lines=lines, end=end))); print('length %d:%02d' % divmod(int(end), 60))
+
+
+def refit(slug):
+    import soundfile as sf
+    D = H / 'videos' / slug; R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'voice_raw.mp3', '-ac', '1', '-ar', str(R.SR_V), D / 'raw.wav')
+    a, _ = sf.read(D / 'raw.wav', dtype='float32'); fit(slug, a, json.loads((D / 'raw_times.json').read_text()))
 
 
 def make(slug, k='1.3333', segs=4):
@@ -64,7 +61,7 @@ def make(slug, k='1.3333', segs=4):
     R.sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', B / 'l.txt', '-i', D / 'final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out)
     d, end = R.duration(out), json.loads((D / 'timing.json').read_text())['end']; print(f'{out.name}: {d:.1f}s, {out.stat().st_size / 1e6:.0f} MB')
     if abs(d - end) > 1: raise SystemExit('the length does not match the timeline')
-    if d < 481: raise SystemExit('shorter than 8 minutes: not posting')
+    if d < 120: raise SystemExit('far too short: not posting')
 
 
 def post(slug):
@@ -91,4 +88,4 @@ if __name__ == '__main__':
     elif c == 'folders':
         from upload_drive import ensure
         for p in (['Instagram', month()], ['YouTube', 'Shorts', month()], ['YouTube', 'Full videos', month()]): print(' / '.join(p), ensure(p))
-    else: dict(voice=voice, make=make, post=post)[c](sys.argv[2])
+    else: dict(voice=voice, refit=refit, make=make, post=post)[c](sys.argv[2])

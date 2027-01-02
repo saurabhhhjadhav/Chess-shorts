@@ -25,14 +25,10 @@ v,_=sf.read(D/'voice.wav'); voice=np.zeros(N); voice[:min(N,len(v))]=v[:N]; fx=n
 for n,t,g in c['cues']:
     if n not in S: miss.add(n); continue
     x=S[n](); i=int(max(0,t)*SR); j=min(N,i+len(x)); fx[i:j]+=g*x[:j-i]
-# music: a new key, speed and pattern for every part
-mus=np.zeros(N); cuts=[0]+c['secs']+[end]; keys=[0,2,5,-3,-1,-5,3,-4]; bpm=[104,100,96,108,112,90,110,92]; pats=[[0,2,1,2],[0,1,2,1],[0,2,2,1],[2,1,0,1],[0,0,2,1],[0,1,2,3],[0,2,1,3],[0,1,2,1]]
-PR=[[[0,4,7],[-5,-1,2],[-3,0,4],[-7,-3,0]],[[0,3,7],[-4,0,3],[-9,-5,-2],[-2,2,5]]]
-for k,(a,b) in enumerate(zip(cuts,cuts[1:])):
-    pr=PR[1 if k in (5,7) else 0]; bt=60/bpm[k%8]/2; t=a; i=0
-    while t<b-.1:
-        ch=pr[(i//8)%4]; p=pats[k%8][i%4]; f=261.6*2**((keys[k%8]+ch[p%3]+(12 if p==3 else 0))/12); x=note(f,.5)*.6; q=int(t*SR); z=min(N,q+len(x)); mus[q:z]+=x[:z-q]
-        if i%8==0: x=note(f/4*(1 if p==0 else 1),.9,.02)*.8; z=min(N,q+len(x)); mus[q:z]+=x[:z-q]
-        t+=bt; i+=1
-win=int(.15*SR); lev=np.convolve(np.abs(voice),np.ones(win)/win,'same'); duck=1-.7*np.clip(lev/(lev.max()*.2+1e-9),0,1)
-out=voice+fx*.8+mus*.045*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)
+# music: a beat from music.py, with a drop at every new part ("music" in the video's meta.json, or the third argument)
+sys.path.insert(0,str(Path(__file__).resolve().parent)); import music
+style=sys.argv[3] if len(sys.argv)>3 else (json.load(open(D/'meta.json')).get('music','desi') if (D/'meta.json').exists() else 'desi')
+mus=music.beat(style,end,c['secs']); on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2)); mus=mus[:N]*(vr/.1)
+win=int(.15*SR); lev=np.convolve(np.abs(voice),np.ones(win)/win,'same'); duck=1-.35*np.clip(lev/(lev.max()*.2+1e-9),0,1)
+MUS=.085   # background only: about 21 dB under the voice, a little lower still while someone speaks
+out=voice+fx*.8+mus*MUS*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)
