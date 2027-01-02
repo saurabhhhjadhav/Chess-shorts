@@ -278,10 +278,13 @@ def calm(raw, mine, most_db=1.5):
 PACE = 9.8      # letters a second in the finished voice, gaps included: the pace of the Shorts from December 30 to January 2
 
 
+LIFT = 1.025      # Saurabh, Jan 2: Shorts 2 to 3% faster than that usual pace
+
+
 def natural_speed(ep, seconds, wanted):
     """Some takes are spoken faster than others. Keep the usual speed, but never let the finished voice run past PACE."""
     n = sum(1 for ln in ep['lines'] for _, x in parts_of(ln['tts']) for c in spoken(soft_text(x))[0] if c.isalnum() or '\u0900' <= c <= '\u0963')
-    return round(max(.94, min(wanted, PACE * seconds / n)), 3), n / seconds
+    return round(max(.94, min(wanted, PACE * seconds / n)) * LIFT, 3), n / seconds
 
 
 def take_id(texts, voice, model, vs):

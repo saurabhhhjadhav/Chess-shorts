@@ -120,7 +120,7 @@ class Voice(unittest.TestCase):
 
 class Pace(unittest.TestCase):
     def test_fast_take_is_slowed_to_the_usual_pace(s):
-        e = EPS[29]; n = R.natural_speed(e, 1, 9)[1]; s.assertLess(R.natural_speed(e, n / 10.5, 1.1)[0], 1.0); s.assertEqual(R.natural_speed(e, n / 8, 1.1)[0], 1.1)
+        e = EPS[29]; n = R.natural_speed(e, 1, 9)[1]; s.assertLess(R.natural_speed(e, n / 10.5, 1.1)[0], 1.0); s.assertEqual(R.natural_speed(e, n / 8, 1.1)[0], round(1.1 * R.LIFT, 3))
 
 
 class Guide(unittest.TestCase):
