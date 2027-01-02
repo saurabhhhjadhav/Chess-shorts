@@ -11,3 +11,4 @@
 - Music: set its level by what a phone speaker plays (350 Hz up), not by total volume; he could not hear the first tabla version on his phone (Jan 2, 2027).
 - Music for all long videos: Groove Grove, 23 dB under the voice measured on the phone band, steady from start to end (long/mix.py).
 - Thumbnails: a completely new idea for every video, never the same layout twice (Jan 2, 2027). 3D scene kit in long/thumbs/3d. Shown to Saurabh before the video is approved in queue.json.
+- Thumbnails: simple flat 2D with our own pieces; 3D was "too much overkill" (Jan 2, 2027). Ideas in long/thumbs/2d.
