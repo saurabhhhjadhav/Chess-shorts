@@ -105,6 +105,19 @@ class Words(unittest.TestCase):
                 if e.get('cover'): s.assertTrue((ROOT / 'covers' / f'ep-{n:03d}.jpg').exists())
 
 
+class Voice(unittest.TestCase):
+    def test_shouted_word_is_turned_down(s):
+        import numpy as np
+        sr = R.SR_V; tone = lambda d, a: (a * np.sin(2 * np.pi * 180 * np.arange(int(d * sr)) / sr)).astype(np.float32)
+        w = [(k * .4 + .02, k * .4 + .38) for k in range(6)]; line = lambda amps: (np.concatenate([tone(.4, a) for a in amps]), w)
+        out = R.calm([line([.08] * 6), line([.08] * 5 + [.4]), line([.25] * 6)], [0, 1, 2])
+        lv = [float(np.sqrt(np.mean(x[int((a + .1) * sr):int((b - .1) * sr)] ** 2))) for x, ww in out for a, b in ww]; s.assertLess(20 * np.log10(max(lv) / np.median(lv)), 3); s.assertEqual([len(x) for x, _ in out], [int(.4 * sr) * 6] * 3)
+    def test_checkmate_is_said_in_one_breath(s):
+        s.assertEqual(R.soft_text('ऊँट d8 पे। चेकमेट।'), 'ऊँट d8 पे, चेकमेट।'); s.assertEqual(len(R.soft_text('चाल। चेक। भागो!').split()), 3)
+        for n, e in NEXT.items():
+            for l in e['lines']: s.assertEqual(len(R.soft_text(l['tts']).split()), len(l['tts'].split()))
+
+
 class Guide(unittest.TestCase):
     def test_pdf_is_instagram_only(s):
         src = (ROOT / 'pipeline' / 'run_episode.py').read_text(); s.assertIn("upload_set(['YouTube', 'Shorts', month], out, meta, cover)", src)

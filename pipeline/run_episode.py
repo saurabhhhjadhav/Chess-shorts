@@ -244,18 +244,58 @@ def match_level(a, ref):
     return a * min(3.0, r(ref) / r(a)) if r(a) and r(ref) else a
 
 
+SHOUTY = re.compile(r'चेक|मेट|ज़ीरो|एक[,।?] |दो[,।?] |तीन[,।?]')
+
+
+def soft_text(t):
+    """A word alone in its own sentence, or with "!", is what the voice shouts ("... d8 पे। चेकमेट।"). Say it in one breath instead."""
+    t = t.replace('!', '।'); return re.sub(r'।(\s+(?:चेकमेट|चेक|मेट)(?=[।\s]))', r',\1', t)
+
+
+def calm(raw, mine, most_db=1.5):
+    """No shouting: every line gets the same loudness, then any word still louder than its own line is turned down to most_db above it."""
+    import numpy as np
+    hop = int(.01 * SR_V); db = lambda x: 20 * np.log10(max(float(x), 1e-5)); out = list(raw)
+    rms = lambda x: float(np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))) if np.any(np.abs(x) > .01) else 1e-3
+    def word_db(x, w):
+        r = []
+        for s, e in w:
+            y = x[max(0, int(s * SR_V)):int(e * SR_V)]; n = 5 * hop
+            r.append(db(max([np.sqrt(np.mean(y[k:k + n] ** 2)) for k in range(0, max(1, len(y) - n), hop)] or [1e-5])) if len(y) else -99)
+        return np.array(r)
+    want = float(np.median([rms(raw[n][0]) for n in mine])); before, after = [], []
+    for n in mine:
+        x, w = raw[n]; x = x.copy(); d = word_db(x, w); before += list(d)
+        for _ in range(2):      # words first: one shouted word must not make the rest of its line quiet
+            d = word_db(x, w); mid = float(np.median(d)); g = np.ones(len(x), np.float32)
+            for (s, e), v in zip(w, d):
+                if v > mid + most_db: a, b = max(0, int((s - .03) * SR_V)), min(len(x), int((e + .05) * SR_V)); g[a:b] = np.minimum(g[a:b], 10 ** ((mid + most_db - v) / 20))
+            k = int(.05 * SR_V); x = x * np.convolve(np.pad(g, k, mode='edge'), np.ones(k) / k, 'same')[k:-k][:len(x)]
+        x = (x * np.clip(want / rms(x), .35, 2.8)).astype(np.float32); out[n] = (x, w); after += list(word_db(x, w))
+    top = lambda v: float(np.percentile(v, 98) - np.median(v)); log(f'  voice levelled: loudest words were {top(before):.1f} dB above normal, now {top(after):.1f} dB'); return out
+
+
+def take_id(texts, voice, model, vs):
+    import hashlib
+    return hashlib.sha1(json.dumps([texts, voice, model, vs], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def voice_elevenlabs(ep):
     import numpy as np
     key, voice = os.environ['ELEVENLABS_API_KEY'], os.environ.get('ELEVENLABS_VOICE_ID')
     if not voice: raise SystemExit('ELEVENLABS_VOICE_ID is not set')
     model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
-    vs = ep.get('voice_settings', {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True})
-    segs = [(i, who, t) for i, ln in enumerate(ep['lines']) for who, t in parts_of(ln['tts'].replace('...', '…'))]
+    vs = ep.get('voice_settings', {'stability': 0.58, 'similarity_boost': 0.8, 'style': 0.18, 'use_speaker_boost': True})
+    quiet = {**vs, 'stability': max(.72, vs.get('stability', .5)), 'style': min(.05, vs.get('style', 0))}      # lines with check, checkmate or counting
+    segs = [(i, who, t) for i, ln in enumerate(ep['lines']) for who, t in parts_of(soft_text(ln['tts']).replace('...', '…'))]
     said = [spoken(t) for _, _, t in segs]; toks = [heard(*x) for x in said]; texts = [t for t, _ in said]
-    raw = []
-    for n, (i, who, _) in enumerate(segs):
+    # a take that was already paid for and approved is used again: takes/<id>.npz
+    raw = []; tid = take_id(texts, voice, model, vs); kept = ROOT / 'takes' / f'{tid}.npz'
+    if kept.exists():
+        z = np.load(kept); raw = [(z[f'a{n}'].astype(np.float32) / 32767, [tuple(x) for x in z[f'w{n}']]) for n in range(len(segs))]; log(f'voice: using the approved take {tid}, no credits spent')
+    for n, (i, who, _) in enumerate(segs if not raw else []):
         prev = ' '.join(texts[max(0, n - 2):n]); nxt = texts[n + 1] if n + 1 < len(segs) else ''
-        try: got = _tts_line(texts[n], '' if who else prev, '' if who else nxt, key, VOICES[who]['id'] if who else voice, model, vs)
+        try: got = _tts_line(texts[n], '' if who else prev, '' if who else nxt, key, VOICES[who]['id'] if who else voice, model, quiet if not who and SHOUTY.search(texts[n]) else vs)
         except SystemExit as ex:
             if not who: raise
             log(f'  voice "{who}" not available, using the main voice: {ex}'); got = _tts_line(texts[n], prev, nxt, key, voice, model, vs)
@@ -264,7 +304,9 @@ def voice_elevenlabs(ep):
         a, w, shut = close_gaps(a, toks[n], w)
         for g, d in shut: log(f'  gap closed ({d}s): {g}')
         a, f = squeeze(a); raw.append((a, [(f(x), f(y)) for x, y in w]))
+    if not kept.exists(): RENDERS.mkdir(exist_ok=True); np.savez_compressed(RENDERS / f'take-{tid}.npz', **{f'a{n}': (np.clip(a, -1, 1) * 32767).astype(np.int16) for n, (a, _) in enumerate(raw)}, **{f'w{n}': np.array(w, float) for n, (_, w) in enumerate(raw)})
     mine = [n for n, sg in enumerate(segs) if not sg[1]]
+    raw = calm(raw, mine)
     rates = [phrase_rate(toks[n][a:b], raw[n][1][a:b]) for n in mine if len(toks[n]) == len(raw[n][1]) for a, b in phrases(toks[n]) if b - a >= 3]
     target = float(np.median(rates)) if rates else 0
     ref = np.concatenate([raw[n][0] for n in mine])
