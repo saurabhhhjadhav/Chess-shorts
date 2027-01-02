@@ -66,6 +66,13 @@ def refit(slug):
 
 def make(slug, k='1.33334', segs=4):
     D, B, v = H / 'videos' / slug, H / 'build' / 'videos' / slug, f'videos/{slug}'
+    if os.environ.get('GITHUB_REPOSITORY'):      # a video already finished by hand waits on the "media" branch: use it as it is
+        import requests
+        r = requests.get(f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/media/{slug}.mp4", timeout=300)
+        if r.ok:
+            (ROOT / 'renders').mkdir(exist_ok=True); out = ROOT / 'renders' / f'{slug}.mp4'; out.write_bytes(r.content); d = R.duration(out); print(f'finished video from the media branch: {d:.1f}s')
+            if abs(d - json.loads((D / 'timing.json').read_text())['end']) > 1: raise SystemExit('that file does not match this version of the video')
+            return
     env = {**os.environ, 'NODE_PATH': str(ROOT / 'engine' / 'node_modules')}
     R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'voice.mp3', '-ar', '48000', '-ac', '1', D / 'voice.wav')
     R.sh(sys.executable, H / 'build.py', v, 'web'); r = R.sh('node', H / 'render.js', B, 'check', env=env); print(r)
