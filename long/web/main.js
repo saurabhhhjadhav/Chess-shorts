@@ -7,10 +7,11 @@ const BS = 1056, BX = 446, BY = 12, SQ = BS / 8, LX = 24, LW = 352, EX = 394, EW
 function fenPos(fen) { const p = {}; fen.split(' ')[0].split('/').forEach((row, r) => { let c = 0; for (const ch of row) { if (/\d/.test(ch)) c += +ch; else p['abcdefgh'[c++] + (8 - r)] = ch; } }); return p; }
 // a film cut: a black title card for about a second while the voice goes on, then straight to the board
 const CARD = s => { if (s.card !== undefined) return s.card; const q = SHOTS.slice(0, s.i).reverse().find(x => x.p.no); if (!s.p.no || (q && q.p.no === s.p.no)) return s.card = 0; const e = s.ws.filter(w => /[.,]$/.test(w.w))[1]; return s.card = clamp((e ? e.e : s.t0 + 1.3) - s.t0 + .1, 1, 1.3); };
-const TWO = ['', 'PEHLI', 'DOOSRI', 'TEESRI', 'CHAUTHI', 'PAANCHVI', 'CHHATHI', 'SAATVI', 'AATHVI', 'NAUVI', 'DASVI'];
+const UNIT = EP[0].scene.unit || { ord: null, word: 'GALTI', side: 'Galti', total: 10, name: 'Chess sudhaar' };   // what the numbered parts are called in this video
+const TWO = UNIT.ord || ['', 'PEHLI', 'DOOSRI', 'TEESRI', 'CHAUTHI', 'PAANCHVI', 'CHHATHI', 'SAATVI', 'AATHVI', 'NAUVI', 'DASVI'];
 function titleCard(c, S) {
   const q = S.t - S.t0, k = easeOut(clamp(q / .22)), n = String(S.p.no); c.fillStyle = '#0b0a0e'; c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); const z = lerp(1, 1.035, clamp(q / 1.7)); c.scale(z, z); c.translate(-W / 2, -H / 2);
-  c.globalAlpha = k; T(c, n, 470, 560 + (1 - k) * 26, 640, '#ffb52a'); c.fillStyle = '#35323c'; c.fillRect(840, 540 - 190 * k, 5, 380 * k); txt(c, TWO[S.p.no] + ' GALTI', 910, 410, 50, '#9c98a8', 800);
+  c.globalAlpha = k; T(c, n, 470, 560 + (1 - k) * 26, 640, '#ffb52a'); c.fillStyle = '#35323c'; c.fillRect(840, 540 - 190 * k, 5, 380 * k); txt(c, TWO[S.p.no] + ' ' + UNIT.word, 910, 410, 50, '#9c98a8', 800);
   const r = wrap(c, S.p.title, 92, 900), k2 = easeOut(clamp((q - .08) / .25)); c.globalAlpha = k2; r.forEach((s, i) => txt(c, s, 910, 530 + i * 112 + (1 - k2) * 22, 92, '#f1eef5', 900)); c.restore();
 }
 const steps = s => { const m = s.p.moves || [], L = m.map(([u, a], k) => Math.max(s.t0 + .6, CARD(s) ? s.t0 + CARD(s) + .45 : 0, at(s, a, (k + 1) / (m.length + 1)) + .2)); for (let k = 1; k < L.length; k++) L[k] = Math.max(L[k], L[k - 1] + .75); for (let k = L.length - 1; k >= 0; k--) L[k] = Math.min(L[k], s.t1 - .2 - (L.length - 1 - k) * .6); return m.map(([u], k) => ({ u, land: L[k], t0: Math.max(s.t0 + .05 + CARD(s), L[k] - SLIDE) })); };
@@ -22,8 +23,15 @@ const card = (c, x, y, w, h, f = '#24222b') => rect(c, x, y, w, h, f, 0, 18), sm
 
 // calm sides: one background, no boxes, no flashing, two greys. The board is the only bright thing.
 const txt = (c, s, x, y, z, col = C1, max = 352) => fitT(c, s, x, y, z, max, col, 0, 'left');
+// a knight alone on the board: no engine numbers; "count": [value, from, until, label] counts up big instead
+function leftDemo(c, S) {
+  const q = S.p.count; c.fillStyle = '#26232b'; c.fillRect(EX, BY, EW, BS); txt(c, 'Ghode ki chaal', LX, 44, 25, C2); txt(c, '2 seedha, 1 side', LX, 92, 36); c.fillStyle = '#2e2b33'; c.fillRect(LX, 244, LW, 2); if (!q) return;
+  const a = at(S, q[1]), b = at(S, q[2]), word = typeof q[1] === 'string', n = S.t < a ? 0 : word ? [q[1], ...(q[0] > 2 ? ['do'] : []), q[2]].filter(w => S.t >= at(S, w)).length : Math.min(q[0], 1 + Math.floor((S.t - a) / Math.max(.01, b - a) * q[0]));
+  if (n > 0) { const k = easeOut(clamp((S.t - a) / .25)); c.save(); c.globalAlpha = k; T(c, String(n), LX + LW / 2, 520, 300, '#ffb52a'); T(c, q[3], LX + LW / 2, 720, 54, C1); c.restore(); }
+}
 function left(c, S, st) {
-  const p = S.p, t = S.t, done = st.filter(s => t >= s.land).length, e = p.ev[Math.min(done, p.ev.length - 1)], pv = p.ev[Math.max(0, done - 1)], P = [...SHOTS].slice(0, S.i).reverse().find(q => q.p.ev), k = ease(clamp((t - (done ? st[done - 1].land : S.t0)) / .7)), v0 = done ? pv.v : P ? P.p.ev.slice(-1)[0].v : .5, v = p.hide ? .5 : lerp(v0, e.v, k);
+  if (S.p.demo) return leftDemo(c, S);
+  const p = S.p, t = S.t, done = st.filter(s => t >= s.land).length, e = p.ev[Math.min(done, p.ev.length - 1)], pv = p.ev[Math.max(0, done - 1)], P = [...SHOTS].slice(0, S.i).reverse().find(q => q.p.ev && q.p.ev.length), k = ease(clamp((t - (done ? st[done - 1].land : S.t0)) / .7)), v0 = done ? pv.v : P ? P.p.ev.slice(-1)[0].v : .5, v = p.hide ? .5 : lerp(v0, e.v, k);
   c.fillStyle = '#3a3740'; c.fillRect(EX, BY, EW, BS); c.fillStyle = '#cfcbd4'; c.fillRect(EX, BY + BS * (1 - v), EW, BS * v); if (!p.hide) { const neg = e.s[0] === '-' || e.s === '0-1', s = e.s.replace(/^[+-]/, ''); fitT(c, s, EX + EW / 2, neg ? BY + 20 : BY + BS - 18, 19, EW - 4, neg ? '#d3cfd9' : '#26232b'); }
   txt(c, ENGINE_NAME, LX, 44, 25, C2); txt(c, p.hide ? '?' : e.s, LX, 104, 66); if (p.hide) ['Engine ka jawaab', 'abhi chhupa hai'].forEach((z, i) => txt(c, z, LX, 166 + i * 36, 26, C2)); else wrap(c, e.pv.replace(/(\d+\.+) /g, '$1\u00a0'), 26, LW).slice(0, 2).forEach((r, i) => txt(c, r, LX, 166 + i * 36, 26, C2));
   c.fillStyle = '#2e2b33'; c.fillRect(LX, 244, LW, 2);
@@ -31,7 +39,7 @@ function left(c, S, st) {
   vis.forEach((r, i) => { const y = 288 + i * 54, L = i === vis.length - 1, hb = L && r.b; txt(c, r.n + '.', LX, y, 27, C2); if (L) { c.font = '700 31px Poppins'; rect(c, (hb ? LX + 220 : LX + 60) - 9, y - 23, c.measureText(hb || r.w).width + 18, 44, '#35323c', 0, 7); } txt(c, r.w, LX + 60, y, 31, L && !hb ? '#f1eef5' : C1, 140); if (r.b) txt(c, r.b, LX + 220, y, 31, L ? '#f1eef5' : C1, 150); });
 }
 function right(c, S) {
-  const p = S.p, t = S.t; txt(c, p.no ? 'Galti ' + p.no + ' / 10' : 'Chess sudhaar', RX, 44, 25, C2); const r = wrap(c, p.title, 44, RW); r.forEach((q, i) => txt(c, q, RX, 100 + i * 54, 44, C1, RW)); let y = 100 + r.length * 54 + 4;
+  const p = S.p, t = S.t; if (p.note) wrap(c, p.note, 24, RW).forEach((q, i) => txt(c, q, RX, 860 + i * 32, 24, C2, RW)); txt(c, p.no ? UNIT.side + ' ' + p.no + ' / ' + UNIT.total : UNIT.name, RX, 44, 25, C2); const r = wrap(c, p.title, 44, RW); r.forEach((q, i) => txt(c, q, RX, 100 + i * 54, 44, C1, RW)); let y = 100 + r.length * 54 + 4;
   if (p.sub) wrap(c, p.sub, 28, RW).forEach((q, i) => { txt(c, q, RX, y + 10 + i * 38, 28, C2, RW); });
   c.fillStyle = '#2e2b33'; if (!p.sub) c.fillRect(RX, 244 + Math.max(0, r.length - 2) * 54, RW, 2); y = 292 + Math.max(0, r.length - 2) * 54;
   if (p.timer) { const q = t - at(S, p.timer[0], .6) - 1.1, n = p.timer[1], X = RX + 90, Y = 560; if (q > -.4) { circle(c, X, Y, 78); c.lineWidth = 12; c.strokeStyle = '#35323c'; c.stroke(); c.beginPath(); c.arc(X, Y, 78, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(1 - q / n)); c.strokeStyle = C1; c.stroke(); T(c, String(clamp(Math.ceil(n - q), 0, n)), X, Y + 5, 76, C1); } }

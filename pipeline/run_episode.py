@@ -402,7 +402,7 @@ def map_words(ep, line_times):
     words, out = [], []
     for i, (ln, tw) in enumerate(zip(ep['lines'], line_times)):
         rw = [w for w in ln['text'].split() if norm(w)]
-        said = {'0': 4, '1500': 9} if any(s['type'] == 'pdf_poster' for s in ln['scenes']) else {}      # digits take longer to say than to write
+        said = {'0': 4, '1500': 9} if any(s['type'] == 'pdf_poster' for s in ln.get('scenes', [])) else {}      # digits take longer to say than to write
         lens = [said.get(w, len(w)) for w in rw]; tot = sum(lens); c = 0
         for w, L in zip(rw, lens):
             k = min(len(tw) - 1, int((c + L * 0.15) / tot * len(tw))); c += L

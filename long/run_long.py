@@ -20,6 +20,7 @@ month = lambda: datetime.now(IST).strftime('%B')      # January, February, March
 def voice(slug):
     import numpy as np, soundfile as sf
     D = H / 'videos' / slug
+    if (D / 'FREE_VOICE').exists(): (D / 'FREE_VOICE').unlink(); (D / 'voice.mp3').unlink(missing_ok=True)
     if (D / 'voice.mp3').exists(): print('voice already made: no credits spent'); return
     L = json.loads((D / 'lines.json').read_text())
     ep = {'lines': [{'text': x['text'], 'tts': f"<{WHO[x['who']]}>{x['tts']}</>" if x['who'] in WHO else x['tts'], 'pause_after': .17 + float(x.get('pause', 0))} for x in L]}
@@ -27,6 +28,28 @@ def voice(slug):
     # protect the paid takes before anything else can go wrong
     sf.write(D / 'raw.wav', a, SR); R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'raw.wav', '-b:a', '128k', D / 'voice_raw.mp3'); (D / 'raw_times.json').write_text(json.dumps(T))
     fit(slug, a, T)
+
+
+def preview(slug):
+    """The free voice (Kokoro), cut and timed exactly like the real one, to review a video before any credits are used. Word times are estimated.
+    The result carries a marker file, FREE_VOICE: delete voice.mp3 before making the real voice."""
+    import numpy as np
+    from kokoro_onnx import Kokoro
+    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); M = Path(os.environ.get('KOKORO_DIR', R.CACHE)); k = Kokoro(str(M / 'kokoro-v1.0.onnx'), str(M / 'voices-v1.0.bin'))
+    parts, T, t = [], [], 0.
+    for x in L:
+        # sentence by sentence, so the words land where they are said
+        A, B = [[z for z in re.split(r'(?<=[.?!\u0964])\s+', x[f].strip()) if re.search(r'\w', z)] for f in ('text', 'tts')]
+        if len(A) != len(B): A, B = [x['text']], [x['tts']]
+        w, c, bits = [], 0., []
+        for a_, b_ in zip(A, B):
+            s, sr = k.create(R.spoken(b_)[0], voice='hm_omega', speed=1.22, lang='hi'); s = np.interp(np.arange(int(len(s) * SR / sr)) * sr / SR, np.arange(len(s)), s).astype(np.float32)
+            q = np.where(np.abs(s) > .01)[0]; s = s[max(0, q[0] - 700):q[-1] + 1800]; d = len(s) / SR; rw = [z for z in a_.split() if re.search(r'\w', z)]; n = [len(z) + 1 + (1.5 if z.endswith(',') else 0) for z in rw]; u = 0.
+            for v in n: w.append((t + c + u, t + c + u + d * v / sum(n) * .95)); u += d * v / sum(n)
+            bits += [s, np.zeros(int(.2 * SR), np.float32)]; c += d + int(.2 * SR) / SR
+        s = np.concatenate(bits[:-1]); d = len(s) / SR
+        T.append(w); parts += [s, np.zeros(int(.4 * SR), np.float32)]; t += d + int(.4 * SR) / SR
+    (D / 'FREE_VOICE').write_text('preview voice, not the real one\n'); fit(slug, np.concatenate(parts), T)
 
 
 def fit(slug, a, T):
@@ -119,4 +142,4 @@ if __name__ == '__main__':
         if sys.argv[2:]:      # folders <slug>: also give a video already in Drive its full title as the file name
             from upload_drive import rename_files
             rename_files(['YouTube', 'Full videos', names[0]], '1500 Rating - 10 Galtiyan', json.loads((H / 'videos' / sys.argv[2] / 'meta.json').read_text())['title'])
-    else: dict(voice=voice, refit=refit, make=make, post=post)[c](sys.argv[2])
+    else: dict(voice=voice, preview=preview, refit=refit, make=make, post=post)[c](sys.argv[2])

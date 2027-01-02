@@ -6,3 +6,5 @@
 - These notes are for new videos. The first long video (1500-galtiyan) is already uploaded: do not change it.
 - Shorts outro (Jan 2, 2027): 3 to 4 seconds at most, no silence after the last word, one line only (no "Aur follow kar lo" after a send-to-a-friend line: the button shows it). Outro graphics fill the screen. full_tts = what was recorded, tts = the part that is used.
 - Say "comment karo", never "comment likho".
+- Long videos (Jan 2, 2027): no stickman joke scenes, board only. One-line jokes in the voice are fine. Cut to a new frame when the position changes. First a preview with the free voice (`run_long.py preview <slug>`), ElevenLabs only after approval.
+- On hold: evening short "worm" (stickman joke first, chappal ending, then promotion to a knight: 8/4NP1k/5B1p/8/6q1/8/6PP/7K w, f8=N#; f8=Q or f8=R loses to Qd1#).

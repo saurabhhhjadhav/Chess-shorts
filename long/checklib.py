@@ -15,6 +15,10 @@ def check(L, folder):
     for i,x in enumerate(L):
         s=x['scene']
         if s.get('joke'): continue
+        if s.get('demo'):      # a piece alone on the board: moves must be possible, no engine number
+            b=chess.Board(None); b.set_board_fen(s['fen'].split()[0]); H=[]; last=None; s['ev']=[]
+            for u,_ in s['moves']: m=chess.Move.from_uci(u); b.turn=b.piece_at(m.from_square).color; assert m in b.pseudo_legal_moves,(i,u); b.push(m)
+            continue
         b=chess.Board(s['fen']); assert b.is_valid(),(i,b.status())
         if s.get('cont'): assert b.fen()==last,(i,b.fen(),last)
         else: H=[]
@@ -31,5 +35,5 @@ def check(L, folder):
     if en: en.quit()
     json.dump(L,open(f'{folder}/lines.json','w'),ensure_ascii=False,indent=1)
     for i,x in enumerate(L):
-        if x['scene'].get('joke'): continue
+        if x['scene'].get('joke') or x['scene'].get('demo'): continue
         print(i,[e['s'] for e in x['scene']['ev']],[t[2] for t in x['scene']['san']],x['scene']['ev'][-1]['pv'])
