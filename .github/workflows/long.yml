@@ -1,10 +1,10 @@
 name: Long YouTube video
 
-# Wednesday and Saturday: posts the next video in long/queue.json, but only one that is approved and due.
+# Sunday, Wednesday, Friday (and Saturday as a spare day): posts the next video in long/queue.json, but only one that is approved and due.
 # Changing long/request.json runs one step by hand, for example {"do": "voice", "slug": "..."}
 on:
   schedule:
-    - cron: '47 11 * * 3,6'      # 11:47 UTC = 5:17 PM IST; GitHub often starts about an hour late, and the video is ready about half an hour later
+    - cron: '47 11 * * 0,3,5,6'      # 11:47 UTC = 5:17 PM IST; GitHub often starts about an hour late, and the video is ready about half an hour later
   push:
     branches: [main]
     paths: ['long/request.json']

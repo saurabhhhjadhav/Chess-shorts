@@ -1,0 +1,7663 @@
+[
+ {
+  "who": "N",
+  "text": "Kaale ne apni rani, dushman ki fauj ke beech mein rakh di. Le lo, muft hai.",
+  "tts": "काले ने अपनी रानी, दुश्मन की फ़ौज के बीच में रख दी। ले लो, मुफ़्त है।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "r2q1bk1/1pP3r1/1p3n2/P3p2p/2N1Pp2/2N2P1b/7P/R3QBBK b - - 4 28",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3",
+    "g1h1",
+    "g7f8",
+    "d5d6",
+    "a7b6",
+    "c5g1",
+    "g6h4",
+    "f1e1",
+    "h4g2",
+    "d6c7",
+    "g2e1",
+    "d1e1",
+    "g3g2",
+    "h1g2",
+    "f7g7",
+    "g2h1",
+    "c8h3",
+    "e2f1"
+   ],
+   "moves": [
+    [
+     "d8d3",
+     "rani"
+    ]
+   ],
+   "mark": {},
+   "hide": 1,
+   "badge": [
+    "d3",
+    "!",
+    "muft"
+   ],
+   "title": "Muft ki rani?",
+   "unit": {
+    "ord": [
+     "",
+     "PEHLA",
+     "DOOSRA",
+     "TEESRA",
+     "CHAUTHA",
+     "PAANCHVA",
+     "CHHATHA"
+    ],
+    "word": "PLAN",
+    "side": "Plan",
+    "total": 6,
+    "name": "King's Indian",
+    "flip": 1
+   },
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ],
+    [
+     20,
+     "w",
+     "Kh1"
+    ],
+    [
+     20,
+     "b",
+     "Bf8"
+    ],
+    [
+     21,
+     "w",
+     "d6"
+    ],
+    [
+     21,
+     "b",
+     "axb6"
+    ],
+    [
+     22,
+     "w",
+     "Bg1"
+    ],
+    [
+     22,
+     "b",
+     "Nh4"
+    ],
+    [
+     23,
+     "w",
+     "Re1"
+    ],
+    [
+     23,
+     "b",
+     "Nxg2"
+    ],
+    [
+     24,
+     "w",
+     "dxc7"
+    ],
+    [
+     24,
+     "b",
+     "Nxe1"
+    ],
+    [
+     25,
+     "w",
+     "Qxe1"
+    ],
+    [
+     25,
+     "b",
+     "g2+"
+    ],
+    [
+     26,
+     "w",
+     "Kxg2"
+    ],
+    [
+     26,
+     "b",
+     "Rg7+"
+    ],
+    [
+     27,
+     "w",
+     "Kh1"
+    ],
+    [
+     27,
+     "b",
+     "Bh3"
+    ],
+    [
+     28,
+     "w",
+     "Bf1"
+    ]
+   ],
+   "san": [
+    [
+     28,
+     "b",
+     "Qd3"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "-2.3",
+     "v": 0.303,
+     "pv": "28... Qxc7 29. Bxb6 Bxf1 30. Qxf1",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-3.1",
+     "v": 0.241,
+     "pv": "29. Nxe5 Bxf1 30. Ra2 Qa6",
+     "d": 23,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Kisi ne khaya, toh agli chaal mein checkmate.",
+  "tts": "किसी ने खाया, तो अगली चाल में चेकमेट।",
+  "pause": 0.5,
+  "scene": {
+   "type": "board",
+   "fen": "r4bk1/1pP3r1/1p3n2/P3p2p/2N1Pp2/2Nq1P1b/7P/R3QBBK w - - 5 29",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3",
+    "g1h1",
+    "g7f8",
+    "d5d6",
+    "a7b6",
+    "c5g1",
+    "g6h4",
+    "f1e1",
+    "h4g2",
+    "d6c7",
+    "g2e1",
+    "d1e1",
+    "g3g2",
+    "h1g2",
+    "f7g7",
+    "g2h1",
+    "c8h3",
+    "e2f1",
+    "d8d3"
+   ],
+   "moves": [
+    [
+     "f1d3",
+     "khaya"
+    ],
+    [
+     "h3g2",
+     "agli"
+    ]
+   ],
+   "mark": {},
+   "hide": 1,
+   "title": "Muft ki rani?",
+   "stamp": "checkmate",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ],
+    [
+     20,
+     "w",
+     "Kh1"
+    ],
+    [
+     20,
+     "b",
+     "Bf8"
+    ],
+    [
+     21,
+     "w",
+     "d6"
+    ],
+    [
+     21,
+     "b",
+     "axb6"
+    ],
+    [
+     22,
+     "w",
+     "Bg1"
+    ],
+    [
+     22,
+     "b",
+     "Nh4"
+    ],
+    [
+     23,
+     "w",
+     "Re1"
+    ],
+    [
+     23,
+     "b",
+     "Nxg2"
+    ],
+    [
+     24,
+     "w",
+     "dxc7"
+    ],
+    [
+     24,
+     "b",
+     "Nxe1"
+    ],
+    [
+     25,
+     "w",
+     "Qxe1"
+    ],
+    [
+     25,
+     "b",
+     "g2+"
+    ],
+    [
+     26,
+     "w",
+     "Kxg2"
+    ],
+    [
+     26,
+     "b",
+     "Rg7+"
+    ],
+    [
+     27,
+     "w",
+     "Kh1"
+    ],
+    [
+     27,
+     "b",
+     "Bh3"
+    ],
+    [
+     28,
+     "w",
+     "Bf1"
+    ],
+    [
+     28,
+     "b",
+     "Qd3"
+    ]
+   ],
+   "san": [
+    [
+     29,
+     "w",
+     "Bxd3"
+    ],
+    [
+     29,
+     "b",
+     "Bg2#"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "-3.1",
+     "v": 0.241,
+     "pv": "29. Nxe5 Bxf1 30. Ra2 Qa6",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-M1",
+     "v": 0,
+     "pv": "29... Bg2#",
+     "d": 245,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "0-1",
+     "v": 0,
+     "pv": "Checkmate",
+     "d": 0
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ye asli game hai. 2010. Kaale se Nakamura, saamne Boris Gelfand. Aur ye opening hai, King's Indian.",
+  "tts": "ये असली गेम है। दो हज़ार दस। काले से नाकामुरा, सामने बोरिस गेलफैंड। और ये ओपनिंग है, किंग्स इंडियन।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "r4bk1/1pP3r1/1p3n2/P3p2p/2N1Pp2/2Nq1P1b/7P/R3QBBK w - - 5 29",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3",
+    "g1h1",
+    "g7f8",
+    "d5d6",
+    "a7b6",
+    "c5g1",
+    "g6h4",
+    "f1e1",
+    "h4g2",
+    "d6c7",
+    "g2e1",
+    "d1e1",
+    "g3g2",
+    "h1g2",
+    "f7g7",
+    "g2h1",
+    "c8h3",
+    "e2f1",
+    "d8d3"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Asli game",
+   "pts": [
+    [
+     "Gelfand vs Nakamura",
+     "gelfand"
+    ],
+    [
+     "World Team Championship 2010",
+     "2010"
+    ],
+    [
+     "King's Indian",
+     "kings"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ],
+    [
+     20,
+     "w",
+     "Kh1"
+    ],
+    [
+     20,
+     "b",
+     "Bf8"
+    ],
+    [
+     21,
+     "w",
+     "d6"
+    ],
+    [
+     21,
+     "b",
+     "axb6"
+    ],
+    [
+     22,
+     "w",
+     "Bg1"
+    ],
+    [
+     22,
+     "b",
+     "Nh4"
+    ],
+    [
+     23,
+     "w",
+     "Re1"
+    ],
+    [
+     23,
+     "b",
+     "Nxg2"
+    ],
+    [
+     24,
+     "w",
+     "dxc7"
+    ],
+    [
+     24,
+     "b",
+     "Nxe1"
+    ],
+    [
+     25,
+     "w",
+     "Qxe1"
+    ],
+    [
+     25,
+     "b",
+     "g2+"
+    ],
+    [
+     26,
+     "w",
+     "Kxg2"
+    ],
+    [
+     26,
+     "b",
+     "Rg7+"
+    ],
+    [
+     27,
+     "w",
+     "Kh1"
+    ],
+    [
+     27,
+     "b",
+     "Bh3"
+    ],
+    [
+     28,
+     "w",
+     "Bf1"
+    ],
+    [
+     28,
+     "b",
+     "Qd3"
+    ]
+   ],
+   "san": [],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "-3.1",
+     "v": 0.241,
+     "pv": "29. Nxe5 Bxf1 30. Ra2 Qa6",
+     "d": 23,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Isme tum shuru mein hi, poora center saamne wale ko de dete ho. Aur phir, usi center ko tod dete ho. Sunne mein pagalpan hai na?",
+  "tts": "इसमें तुम शुरू में ही, पूरा सेंटर सामने वाले को दे देते हो। और फिर, उसी सेंटर को तोड़ देते हो। सुनने में पागलपन है ना?",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3"
+   ],
+   "moves": [
+    [
+     "f8g7",
+     "tum"
+    ],
+    [
+     "e2e4",
+     "center"
+    ]
+   ],
+   "mark": {},
+   "hl": [
+    [
+     "c4",
+     "#dbc34c",
+     "de"
+    ],
+    [
+     "d4",
+     "#dbc34c",
+     "de"
+    ],
+    [
+     "e4",
+     "#dbc34c",
+     "de"
+    ]
+   ],
+   "pts": [
+    [
+     "Center unko de do",
+     "de"
+    ],
+    [
+     "Phir usi ko todo",
+     "tod"
+    ]
+   ],
+   "title": "King's Indian",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ]
+   ],
+   "san": [
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.532,
+     "pv": "3... d5 4. Nf3 Bg7 5. cxd5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.555,
+     "pv": "4. e4 O-O 5. Be2 d6",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.554,
+     "pv": "4... d6 5. h3 e5 6. d5",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Aur iska naam Indian kyun hai? 1850 ke aas paas, Calcutta mein ek khiladi the. Moheschunder Bannerjee. Saamne, ek angrez vakeel, John Cochrane.",
+  "tts": "और इसका नाम इंडियन क्यों है? अठारह सौ पचास के आस पास, कलकत्ता में एक खिलाड़ी थे। महेशचंद्र बनर्जी। सामने, एक अंग्रेज़ वकील, जॉन कॉक्रेन।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rn1q1rk1/ppp3bp/4N1p1/3P1p2/2P1p1b1/3B1N2/PP4PP/R1BQK2R b KQ - 1 12",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "e2e4",
+    "d7d6",
+    "d2d4",
+    "g7g6",
+    "c2c4",
+    "f8g7",
+    "b1c3",
+    "g8f6",
+    "f2f4",
+    "e8g8",
+    "g1f3",
+    "c8g4",
+    "f1d3",
+    "e7e5",
+    "f4e5",
+    "d6e5",
+    "d4d5",
+    "f6e4",
+    "c3e4",
+    "f7f5",
+    "e4g5",
+    "e5e4",
+    "g5e6"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Naam Indian kyun?",
+   "pts": [
+    [
+     "Calcutta, 1850 ke aas paas",
+     "calcutta"
+    ],
+    [
+     "Cochrane vs Moheschunder",
+     "moheschunder"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "e4"
+    ],
+    [
+     1,
+     "b",
+     "d6"
+    ],
+    [
+     2,
+     "w",
+     "d4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "c4"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "Nc3"
+    ],
+    [
+     4,
+     "b",
+     "Nf6"
+    ],
+    [
+     5,
+     "w",
+     "f4"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Nf3"
+    ],
+    [
+     6,
+     "b",
+     "Bg4"
+    ],
+    [
+     7,
+     "w",
+     "Bd3"
+    ],
+    [
+     7,
+     "b",
+     "e5"
+    ],
+    [
+     8,
+     "w",
+     "fxe5"
+    ],
+    [
+     8,
+     "b",
+     "dxe5"
+    ],
+    [
+     9,
+     "w",
+     "d5"
+    ],
+    [
+     9,
+     "b",
+     "Nxe4"
+    ],
+    [
+     10,
+     "w",
+     "Nxe4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "Neg5"
+    ],
+    [
+     11,
+     "b",
+     "e4"
+    ],
+    [
+     12,
+     "w",
+     "Ne6"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.7",
+     "v": 0.564,
+     "pv": "12... Bxf3 13. gxf3",
+     "d": 23,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Is game mein Bannerjee ne apni rani de di. Aur phir bhi jeete. Unhi ke khelne ke andaaz se, in openings ka naam Indian pada.",
+  "tts": "इस गेम में बनर्जी ने अपनी रानी दे दी। और फिर भी जीते। उन्हीं के खेलने के अंदाज़ से, इन ओपनिंग्स का नाम इंडियन पड़ा।",
+  "pause": 0.2,
+  "scene": {
+   "type": "board",
+   "fen": "rn1q1rk1/ppp3bp/4N1p1/3P1p2/2P1p1b1/3B1N2/PP4PP/R1BQK2R b KQ - 1 12",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "e2e4",
+    "d7d6",
+    "d2d4",
+    "g7g6",
+    "c2c4",
+    "f8g7",
+    "b1c3",
+    "g8f6",
+    "f2f4",
+    "e8g8",
+    "g1f3",
+    "c8g4",
+    "f1d3",
+    "e7e5",
+    "f4e5",
+    "d6e5",
+    "d4d5",
+    "f6e4",
+    "c3e4",
+    "f7f5",
+    "e4g5",
+    "e5e4",
+    "g5e6"
+   ],
+   "moves": [
+    [
+     "e4f3",
+     "game"
+    ],
+    [
+     "e6d8",
+     "rani"
+    ],
+    [
+     "f3g2",
+     "phir"
+    ]
+   ],
+   "mark": {},
+   "title": "Naam Indian kyun?",
+   "pts": [
+    [
+     "Calcutta, 1850 ke aas paas",
+     0
+    ],
+    [
+     "Cochrane vs Moheschunder",
+     0
+    ],
+    [
+     "Rani di, game jeeta",
+     "jeete"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "e4"
+    ],
+    [
+     1,
+     "b",
+     "d6"
+    ],
+    [
+     2,
+     "w",
+     "d4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "c4"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "Nc3"
+    ],
+    [
+     4,
+     "b",
+     "Nf6"
+    ],
+    [
+     5,
+     "w",
+     "f4"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Nf3"
+    ],
+    [
+     6,
+     "b",
+     "Bg4"
+    ],
+    [
+     7,
+     "w",
+     "Bd3"
+    ],
+    [
+     7,
+     "b",
+     "e5"
+    ],
+    [
+     8,
+     "w",
+     "fxe5"
+    ],
+    [
+     8,
+     "b",
+     "dxe5"
+    ],
+    [
+     9,
+     "w",
+     "d5"
+    ],
+    [
+     9,
+     "b",
+     "Nxe4"
+    ],
+    [
+     10,
+     "w",
+     "Nxe4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "Neg5"
+    ],
+    [
+     11,
+     "b",
+     "e4"
+    ],
+    [
+     12,
+     "w",
+     "Ne6"
+    ]
+   ],
+   "san": [
+    [
+     12,
+     "b",
+     "exf3"
+    ],
+    [
+     13,
+     "w",
+     "Nxd8"
+    ],
+    [
+     13,
+     "b",
+     "fxg2"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.7",
+     "v": 0.564,
+     "pv": "12... Bxf3 13. gxf3",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+1.0",
+     "v": 0.593,
+     "pv": "13. gxf3 Qh4+ 14. Kd2 Bh5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.506,
+     "pv": "13... fxg2 14. Rg1",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "0.0",
+     "v": 0.5,
+     "pv": "14. Rg1 Bxd1 15. Ne6 Bg4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Yaani ye opening apni hai. Toh aaj poori seekhte hain. Paanch chaal ka setup. Phir safed ke chhe plan, aur har plan ka ilaaj.",
+  "tts": "यानी ये ओपनिंग अपनी है। तो आज पूरी सीखते हैं। पाँच चाल का सेटअप। फिर सफ़ेद के छह प्लान, और हर प्लान का इलाज।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [],
+   "moves": [
+    [
+     "d2d4",
+     0.15
+    ],
+    [
+     "g8f6",
+     "aaj"
+    ],
+    [
+     "c2c4",
+     "setup"
+    ],
+    [
+     "g7g6",
+     "plan"
+    ]
+   ],
+   "mark": {},
+   "pts": [
+    [
+     "5 chaal ka setup",
+     "setup"
+    ],
+    [
+     "Safed ke 6 plan",
+     "plan"
+    ],
+    [
+     "Har plan ka ilaaj",
+     "ilaaj"
+    ]
+   ],
+   "title": "King's Indian",
+   "h0": [],
+   "san": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "1. e4 e5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "1... Nf6 2. c4",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.529,
+     "pv": "2. c4 g6 3. Nc3 d5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "2... e6 3. g3",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.528,
+     "pv": "3. Nc3 d5",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ghoda f6. Pyaada g6. Oont g7.",
+  "tts": "घोड़ा f6। प्यादा g6। ऊँट g7।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4"
+   ],
+   "moves": [
+    [
+     "g8f6",
+     "f6"
+    ],
+    [
+     "c2c4",
+     0.38
+    ],
+    [
+     "g7g6",
+     "g6"
+    ],
+    [
+     "b1c3",
+     0.72
+    ],
+    [
+     "f8g7",
+     "g7"
+    ]
+   ],
+   "mark": {},
+   "title": "Setup: 5 chaal",
+   "pts": [
+    [
+     "Ghoda f6, g6, oont g7",
+     "g7"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ]
+   ],
+   "san": [
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "1... Nf6 2. c4",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.529,
+     "pv": "2. c4 g6 3. Nc3 d5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "2... e6 3. g3",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.528,
+     "pv": "3. Nc3 d5",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.532,
+     "pv": "3... d5 4. Nf3 Bg7 5. cxd5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.555,
+     "pv": "4. e4 O-O 5. Be2 d6",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Pyaada d6. Aur castle. Bas. Raja apne qile mein, aur g7 wala oont, uska guard. Is oont ko aasaani se mat badalna.",
+  "tts": "प्यादा d6। और कासल। बस। राजा अपने क़िले में, और g7 वाला ऊँट, उसका गार्ड। इस ऊँट को आसानी से मत बदलना।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4"
+   ],
+   "moves": [
+    [
+     "d7d6",
+     "d6"
+    ],
+    [
+     "g1f3",
+     0.14
+    ],
+    [
+     "e8g8",
+     "castle"
+    ]
+   ],
+   "mark": {},
+   "title": "Setup: 5 chaal",
+   "hl": [
+    [
+     "g7",
+     "rgba(88,190,110,.72)",
+     "oont"
+    ]
+   ],
+   "pts": [
+    [
+     "Ghoda f6, g6, oont g7",
+     0
+    ],
+    [
+     "d6, phir castle",
+     "castle"
+    ],
+    [
+     "g7 ka oont = guard",
+     "guard"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ]
+   ],
+   "san": [
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.554,
+     "pv": "4... d6 5. h3 e5 6. d5",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.551,
+     "pv": "5. h3 e5",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.557,
+     "pv": "5... O-O",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.7",
+     "v": 0.56,
+     "pv": "6. Be2 e5 7. O-O exd4",
+     "d": 24,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ab tumhare paas do hathaude hain. e5, aur c5. Center inhi do se tootega. Kaunsa kab maarna hai, wahi aaj seekhna hai.",
+  "tts": "अब तुम्हारे पास दो हथौड़े हैं। e5, और c5। सेंटर इन्हीं दो से टूटेगा। कौनसा कब मारना है, वही आज सीखना है।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Setup: 5 chaal",
+   "arrows": [
+    [
+     "e7",
+     "e5",
+     "e5",
+     null,
+     "#58be6e"
+    ],
+    [
+     "c7",
+     "c5",
+     "c5",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "hl": [
+    [
+     "c4",
+     "#dbc34c",
+     "center"
+    ],
+    [
+     "d4",
+     "#dbc34c",
+     "center"
+    ],
+    [
+     "e4",
+     "#dbc34c",
+     "center"
+    ]
+   ],
+   "pts": [
+    [
+     "Ghoda f6, g6, oont g7",
+     0
+    ],
+    [
+     "d6, phir castle",
+     0
+    ],
+    [
+     "g7 ka oont = guard",
+     0
+    ],
+    [
+     "2 hathaude: e5 ya c5",
+     "hathaude"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Par saari jagah toh safed ne le li? Ruko, train wali baat suno. Uncle aaye. Bole, beta, thoda khisko. Main khisak gaya.",
+  "tts": "पर सारी जगह तो सफ़ेद ने ले ली? रुको, ट्रेन वाली बात सुनो। अंकल आए। बोले, बेटा, थोड़ा खिसको। मैं खिसक गया।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Thoda khisko",
+   "hl": [
+    [
+     "c4",
+     "#dbc34c",
+     "jagah"
+    ],
+    [
+     "d4",
+     "#dbc34c",
+     "jagah"
+    ],
+    [
+     "e4",
+     "#dbc34c",
+     "jagah"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Phir bole, thoda aur. Main khidki se chipak gaya. Phir uncle ne joote utaare, pair failaaye, aur so gaye. Poori seat unki.",
+  "tts": "फिर बोले, थोड़ा और। मैं खिड़की से चिपक गया। फिर अंकल ने जूते उतारे, पैर फैलाए, और सो गए। पूरी सीट उनकी।",
+  "pause": 0.1,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Thoda khisko",
+   "hl": [
+    [
+     "c4",
+     "#dbc34c",
+     0
+    ],
+    [
+     "d4",
+     "#dbc34c",
+     0
+    ],
+    [
+     "e4",
+     "#dbc34c",
+     0
+    ],
+    [
+     "c5",
+     "#dbc34c",
+     "failaaye"
+    ],
+    [
+     "d5",
+     "#dbc34c",
+     "failaaye"
+    ],
+    [
+     "e5",
+     "#dbc34c",
+     "failaaye"
+    ],
+    [
+     "f5",
+     "#dbc34c",
+     "failaaye"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Mera station aaya. Main chup chaap utar gaya. Unke joote pehen ke.",
+  "tts": "मेरा स्टेशन आया। मैं चुप चाप उतर गया। उनके जूते पहन के।",
+  "pause": 0.7,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Thoda khisko",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "King's Indian bhi yahi hai. Jagah unki. Kaam ki cheez, tumhari. Ab safed ke chhe plan dekho.",
+  "tts": "किंग्स इंडियन भी यही है। जगह उनकी। काम की चीज़, तुम्हारी। अब सफ़ेद के छह प्लान देखो।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Thoda khisko",
+   "arrows": [
+    [
+     "g7",
+     "e5",
+     "kaam",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "hl": [
+    [
+     "e1",
+     "rgba(232,64,44,.72)",
+     "cheez"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Plan ek. Safed center band kar de. Tumne e5 maara, ghoda c6. Usne pyaada d5 pe badha diya. Raasta band.",
+  "tts": "प्लान एक। सफ़ेद सेंटर बंद कर दे। तुमने e5 मारा, घोड़ा c6। उसने प्यादा d5 पे बढ़ा दिया। रास्ता बंद।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [
+    [
+     "e7e5",
+     "e5"
+    ],
+    [
+     "e1g1",
+     0.52
+    ],
+    [
+     "b8c6",
+     "c6"
+    ],
+    [
+     "d4d5",
+     "d5"
+    ]
+   ],
+   "mark": {},
+   "no": 1,
+   "title": "Center band kar de",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.556,
+     "pv": "7. O-O exd4",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.55,
+     "pv": "7... exd4",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.7",
+     "v": 0.56,
+     "pv": "8. d5 Ne7",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.7",
+     "v": 0.561,
+     "pv": "8... Ne7 9. b4 a5 10. bxa5",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ghoda e7 pe hatao. Ab apne pyaadon ki line dekho. c7, d6, e5. Kis taraf ishaara kar rahi hai? Uske raja ki taraf. Hamla wahin.",
+  "tts": "घोड़ा e7 पे हटाओ। अब अपने प्यादों की लाइन देखो। c7, d6, e5। किस तरफ़ इशारा कर रही है? उसके राजा की तरफ़। हमला वहीं।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5"
+   ],
+   "moves": [
+    [
+     "c6e7",
+     "e7"
+    ]
+   ],
+   "mark": {},
+   "hl": [
+    [
+     "c7",
+     "rgba(88,190,110,.72)",
+     "line"
+    ],
+    [
+     "d6",
+     "rgba(88,190,110,.72)",
+     "line"
+    ],
+    [
+     "e5",
+     "rgba(88,190,110,.72)",
+     "line"
+    ]
+   ],
+   "arrows": [
+    [
+     "e5",
+     "g3",
+     "ishaara",
+     null,
+     "#f8553f"
+    ]
+   ],
+   "pts": [
+    [
+     "Line jahan dikhaye, hamla wahan",
+     "hamla"
+    ]
+   ],
+   "no": 1,
+   "title": "Center band kar de",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ]
+   ],
+   "san": [
+    [
+     8,
+     "b",
+     "Ne7"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.7",
+     "v": 0.561,
+     "pv": "8... Ne7 9. b4 a5 10. bxa5",
+     "d": 28,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.559,
+     "pv": "9. b4",
+     "d": 26,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Toh ghoda hataya, aur f5. Phir f4. Phir g5. Pyaadon ki poori baraat, seedha raja ke darwaze pe.",
+  "tts": "तो घोड़ा हटाया, और f5। फिर f4। फिर g5। प्यादों की पूरी बारात, सीधा राजा के दरवाज़े पे।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N2P2/PP2B1PP/R1BQNRK1 b - - 0 10",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3e1",
+    "f6d7",
+    "f2f3"
+   ],
+   "moves": [
+    [
+     "f7f5",
+     "f5"
+    ],
+    [
+     "c1e3",
+     0.33
+    ],
+    [
+     "f5f4",
+     "f4"
+    ],
+    [
+     "e3f2",
+     0.5
+    ],
+    [
+     "g6g5",
+     "g5"
+    ]
+   ],
+   "mark": {},
+   "pts": [
+    [
+     "Line jahan dikhaye, hamla wahan",
+     0
+    ],
+    [
+     "f5, f4, g5: baraat",
+     "baraat"
+    ]
+   ],
+   "no": 1,
+   "title": "Center band kar de",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Ne1"
+    ],
+    [
+     9,
+     "b",
+     "Nd7"
+    ],
+    [
+     10,
+     "w",
+     "f3"
+    ]
+   ],
+   "san": [
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "Be3"
+    ],
+    [
+     11,
+     "b",
+     "f4"
+    ],
+    [
+     12,
+     "w",
+     "Bf2"
+    ],
+    [
+     12,
+     "b",
+     "g5"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.8",
+     "v": 0.569,
+     "pv": "10... a5 11. a3 b6 12. Be3",
+     "d": 22,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.7",
+     "v": 0.563,
+     "pv": "11. Be3",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.7",
+     "v": 0.562,
+     "pv": "11... f4 12. Bf2",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.55,
+     "pv": "12. Bf2 g5",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "12... g5 13. b4",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.556,
+     "pv": "13. Rc1 Ng6 14. c5 Nxc5",
+     "d": 26,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Wo rani wali taraf se aayega, tum raja wali taraf se. Seedhi race. Bas farak itna hai, wo pyaada jeetega, tum game.",
+  "tts": "वो रानी वाली तरफ़ से आएगा, तुम राजा वाली तरफ़ से। सीधी रेस। बस फ़र्क़ इतना है, वो प्यादा जीतेगा, तुम गेम।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3e1",
+    "f6d7",
+    "f2f3",
+    "f7f5",
+    "c1e3",
+    "f5f4",
+    "e3f2",
+    "g6g5"
+   ],
+   "moves": [],
+   "mark": {},
+   "arrows": [
+    [
+     "c4",
+     "c5",
+     "rani",
+     null,
+     "#f8553f"
+    ],
+    [
+     "g5",
+     "g4",
+     "raja",
+     null,
+     "#58be6e"
+    ],
+    [
+     "h7",
+     "h5",
+     "raja",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "pts": [
+    [
+     "Line jahan dikhaye, hamla wahan",
+     0
+    ],
+    [
+     "f5, f4, g5: baraat",
+     0
+    ],
+    [
+     "Race: jo pehle pahunche",
+     "race"
+    ]
+   ],
+   "note": "* engine safed ko thoda aage maanta hai, par bachna mushkil hai",
+   "no": 1,
+   "title": "Center band kar de",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Ne1"
+    ],
+    [
+     9,
+     "b",
+     "Nd7"
+    ],
+    [
+     10,
+     "w",
+     "f3"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "Be3"
+    ],
+    [
+     11,
+     "b",
+     "f4"
+    ],
+    [
+     12,
+     "w",
+     "Bf2"
+    ],
+    [
+     12,
+     "b",
+     "g5"
+    ]
+   ],
+   "san": [],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.556,
+     "pv": "13. Rc1 Ng6 14. c5 Nxc5",
+     "d": 26,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Plan do. Safed e5 pe kha le, aur rani bhi badal de. Sochta hai, ab hamla khatam.",
+  "tts": "प्लान दो। सफ़ेद e5 पे खा ले, और रानी भी बदल दे। सोचता है, अब हमला ख़त्म।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5"
+   ],
+   "moves": [
+    [
+     "d4e5",
+     "kha"
+    ],
+    [
+     "d6e5",
+     0.42
+    ],
+    [
+     "d1d8",
+     "badal"
+    ],
+    [
+     "f8d8",
+     0.75
+    ]
+   ],
+   "mark": {},
+   "no": 2,
+   "title": "e5 pe kha le",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ]
+   ],
+   "san": [
+    [
+     7,
+     "w",
+     "dxe5"
+    ],
+    [
+     7,
+     "b",
+     "dxe5"
+    ],
+    [
+     8,
+     "w",
+     "Qxd8"
+    ],
+    [
+     8,
+     "b",
+     "Rxd8"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.556,
+     "pv": "7. O-O exd4",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.516,
+     "pv": "7... dxe5 8. O-O",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.521,
+     "pv": "8. O-O",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.512,
+     "pv": "8... Rxd8 9. Bg5 Re8 10. Nd5",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.508,
+     "pv": "9. Bg5",
+     "d": 27,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Phir wo e5 ka pyaada utha leta hai. Muft samajh ke. Aur yahin tum muskuraate ho.",
+  "tts": "फिर वो e5 का प्यादा उठा लेता है। मुफ़्त समझ के। और यहीं तुम मुस्कुराते हो।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbr2k1/ppp2pbp/5np1/4p3/2P1P3/2N2N2/PP2BPPP/R1B1K2R w KQ - 0 9",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "d4e5",
+    "d6e5",
+    "d1d8",
+    "f8d8"
+   ],
+   "moves": [
+    [
+     "f3e5",
+     "utha"
+    ]
+   ],
+   "mark": {},
+   "glow": null,
+   "hl": [
+    [
+     "g7",
+     "rgba(88,190,110,.72)",
+     "muskuraate"
+    ]
+   ],
+   "no": 2,
+   "title": "e5 pe kha le",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "dxe5"
+    ],
+    [
+     7,
+     "b",
+     "dxe5"
+    ],
+    [
+     8,
+     "w",
+     "Qxd8"
+    ],
+    [
+     8,
+     "b",
+     "Rxd8"
+    ]
+   ],
+   "san": [
+    [
+     9,
+     "w",
+     "Nxe5"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.1",
+     "v": 0.508,
+     "pv": "9. Bg5",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "0.0",
+     "v": 0.497,
+     "pv": "9... Nxe4 10. Nxe4 Bxe5 11. Bg5",
+     "d": 27,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ghoda e4. Tumhara ghoda hata, toh peeche wala oont jaag gaya. Ab uska e5 wala ghoda bhi nishaane pe.",
+  "tts": "घोड़ा e4। तुम्हारा घोड़ा हटा, तो पीछे वाला ऊँट जाग गया। अब उसका e5 वाला घोड़ा भी निशाने पे।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbr2k1/ppp2pbp/5np1/4N3/2P1P3/2N5/PP2BPPP/R1B1K2R b KQ - 0 9",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "d4e5",
+    "d6e5",
+    "d1d8",
+    "f8d8",
+    "f3e5"
+   ],
+   "moves": [
+    [
+     "f6e4",
+     "e4"
+    ]
+   ],
+   "mark": {
+    "f6e4": "!"
+   },
+   "badge": [
+    "e4",
+    "!",
+    "hata"
+   ],
+   "arrows": [
+    [
+     "g7",
+     "e5",
+     "oont",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "pts": [
+    [
+     "Ghoda hata, oont jaaga",
+     "jaag"
+    ]
+   ],
+   "no": 2,
+   "title": "e5 pe kha le",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "dxe5"
+    ],
+    [
+     7,
+     "b",
+     "dxe5"
+    ],
+    [
+     8,
+     "w",
+     "Qxd8"
+    ],
+    [
+     8,
+     "b",
+     "Rxd8"
+    ],
+    [
+     9,
+     "w",
+     "Nxe5"
+    ]
+   ],
+   "san": [
+    [
+     9,
+     "b",
+     "Nxe4!"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "0.0",
+     "v": 0.497,
+     "pv": "9... Nxe4 10. Nxe4 Bxe5 11. Bg5",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "0.0",
+     "v": 0.5,
+     "pv": "10. Nxe4 Bxe5 11. Bg5 Rd4",
+     "d": 32,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Usne khaya, tumne khaya. Pyaada wapas. Aur ab tumhara oont, board ke beech mein baitha hai.",
+  "tts": "उसने खाया, तुमने खाया। प्यादा वापस। और अब तुम्हारा ऊँट, बोर्ड के बीच में बैठा है।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbr2k1/ppp2pbp/6p1/4N3/2P1n3/2N5/PP2BPPP/R1B1K2R w KQ - 0 10",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "d4e5",
+    "d6e5",
+    "d1d8",
+    "f8d8",
+    "f3e5",
+    "f6e4"
+   ],
+   "moves": [
+    [
+     "c3e4",
+     "khaya"
+    ],
+    [
+     "g7e5",
+     "khaya#2"
+    ]
+   ],
+   "mark": {},
+   "hl": [
+    [
+     "e5",
+     "rgba(88,190,110,.72)",
+     "oont"
+    ]
+   ],
+   "pts": [
+    [
+     "Ghoda hata, oont jaaga",
+     0
+    ],
+    [
+     "Pyaada wapas, game barabar",
+     "wapas"
+    ]
+   ],
+   "no": 2,
+   "title": "e5 pe kha le",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "dxe5"
+    ],
+    [
+     7,
+     "b",
+     "dxe5"
+    ],
+    [
+     8,
+     "w",
+     "Qxd8"
+    ],
+    [
+     8,
+     "b",
+     "Rxd8"
+    ],
+    [
+     9,
+     "w",
+     "Nxe5"
+    ],
+    [
+     9,
+     "b",
+     "Nxe4!"
+    ]
+   ],
+   "san": [
+    [
+     10,
+     "w",
+     "Nxe4"
+    ],
+    [
+     10,
+     "b",
+     "Bxe5"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "0.0",
+     "v": 0.5,
+     "pv": "10. Nxe4 Bxe5 11. Bg5 Rd4",
+     "d": 32,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "0.0",
+     "v": 0.5,
+     "pv": "10... Bxe5 11. Bg5 Rd4 12. Nf6+",
+     "d": 36,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "0.0",
+     "v": 0.5,
+     "pv": "11. Bg5 Rd4 12. Nf6+ Kg7",
+     "d": 37,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Plan teen. Safed ko jaldi hai. Seedha e5, tumhare ghode pe. Darna mat. Kha lo.",
+  "tts": "प्लान तीन। सफ़ेद को जल्दी है। सीधा e5, तुम्हारे घोड़े पे। डरना मत। खा लो।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8"
+   ],
+   "moves": [
+    [
+     "e4e5",
+     "e5"
+    ],
+    [
+     "d6e5",
+     "kha"
+    ]
+   ],
+   "mark": {
+    "e4e5": "?"
+   },
+   "pts": [
+    [
+     "Jaldi e5? Kha lo",
+     "kha"
+    ]
+   ],
+   "no": 3,
+   "title": "Jaldi e5 khele",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ]
+   ],
+   "san": [
+    [
+     6,
+     "w",
+     "e5?"
+    ],
+    [
+     6,
+     "b",
+     "dxe5"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.7",
+     "v": 0.56,
+     "pv": "6. Be2 e5 7. O-O exd4",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-1.0",
+     "v": 0.409,
+     "pv": "6... dxe5 7. Nxe5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-1.0",
+     "v": 0.409,
+     "pv": "7. Nxe5 c5 8. d5 e6",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Usne ghode se khaya. Ab doosra hathauda, c5. Uska center khada toh hai, par neenv hil gayi. Engine bhi kaale ke saath hai.",
+  "tts": "उसने घोड़े से खाया। अब दूसरा हथौड़ा, c5। उसका सेंटर खड़ा तो है, पर नींव हिल गई। इंजन भी काले के साथ है।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/5np1/4p3/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQ - 0 7",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "e4e5",
+    "d6e5"
+   ],
+   "moves": [
+    [
+     "f3e5",
+     "khaya"
+    ],
+    [
+     "c7c5",
+     "c5"
+    ]
+   ],
+   "mark": {},
+   "arrows": [
+    [
+     "c5",
+     "d4",
+     "neenv",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "pts": [
+    [
+     "Jaldi e5? Kha lo",
+     0
+    ],
+    [
+     "Phir c5",
+     "c5"
+    ]
+   ],
+   "no": 3,
+   "title": "Jaldi e5 khele",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "e5?"
+    ],
+    [
+     6,
+     "b",
+     "dxe5"
+    ]
+   ],
+   "san": [
+    [
+     7,
+     "w",
+     "Nxe5"
+    ],
+    [
+     7,
+     "b",
+     "c5"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "-1.0",
+     "v": 0.409,
+     "pv": "7. Nxe5 c5 8. d5 e6",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-0.8",
+     "v": 0.422,
+     "pv": "7... c5 8. d5 e6 9. Nf3",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-0.8",
+     "v": 0.427,
+     "pv": "8. d5 e6 9. Nf3 Re8",
+     "d": 26,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Plan chaar. Chaar pyaade, ek saath. Dikhne mein sabse daraavna. Aur yaad hai? Yahi deewar, Bannerjee ne bhi todi thi.",
+  "tts": "प्लान चार। चार प्यादे, एक साथ। दिखने में सबसे डरावना। और याद है? यही दीवार, बनर्जी ने भी तोड़ी थी।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6"
+   ],
+   "moves": [
+    [
+     "f2f4",
+     "pyaade"
+    ]
+   ],
+   "mark": {},
+   "hl": [
+    [
+     "c4",
+     "rgba(232,64,44,.72)",
+     "daraavna"
+    ],
+    [
+     "d4",
+     "rgba(232,64,44,.72)",
+     "daraavna"
+    ],
+    [
+     "e4",
+     "rgba(232,64,44,.72)",
+     "daraavna"
+    ],
+    [
+     "f4",
+     "rgba(232,64,44,.72)",
+     "daraavna"
+    ]
+   ],
+   "no": 4,
+   "title": "Chaar pyaade bheje",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ]
+   ],
+   "san": [
+    [
+     5,
+     "w",
+     "f4"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.551,
+     "pv": "5. h3 e5",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "5... c5",
+     "d": 24,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ghabrao mat, pehle castle. Phir c5. Itni badi deewar ko saamne se nahi, side se maaro.",
+  "tts": "घबराओ मत, पहले कासल। फिर c5। इतनी बड़ी दीवार को सामने से नहीं, साइड से मारो।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq - 0 5",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "f2f4"
+   ],
+   "moves": [
+    [
+     "e8g8",
+     "castle"
+    ],
+    [
+     "g1f3",
+     0.38
+    ],
+    [
+     "c7c5",
+     "c5"
+    ]
+   ],
+   "mark": {},
+   "arrows": [
+    [
+     "c5",
+     "d4",
+     "side",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "pts": [
+    [
+     "Pehle castle",
+     "castle"
+    ],
+    [
+     "Phir c5, side se",
+     "c5"
+    ]
+   ],
+   "no": 4,
+   "title": "Chaar pyaade bheje",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "f4"
+    ]
+   ],
+   "san": [
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Nf3"
+    ],
+    [
+     6,
+     "b",
+     "c5"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "5... c5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.523,
+     "pv": "6. Nf3",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.517,
+     "pv": "6... c5",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "7. Be2 cxd4 8. Nxd4 Nc6",
+     "d": 27,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Wo kha le, toh rani a5. Ab c5 ka pyaada bhi wapas aayega, aur e4 pe bhi dabaav hai.",
+  "tts": "वो खा ले, तो रानी a5। अब c5 का प्यादा भी वापस आएगा, और e4 पे भी दबाव है।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PPPP2/2N2N2/PP4PP/R1BQKB1R w KQ - 0 7",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "f2f4",
+    "e8g8",
+    "g1f3",
+    "c7c5"
+   ],
+   "moves": [
+    [
+     "d4c5",
+     "kha"
+    ],
+    [
+     "d8a5",
+     "a5"
+    ]
+   ],
+   "mark": {},
+   "arrows": [
+    [
+     "a5",
+     "c5",
+     "c5",
+     null,
+     "#58be6e"
+    ],
+    [
+     "f6",
+     "e4",
+     "e4",
+     null,
+     "#58be6e"
+    ]
+   ],
+   "pts": [
+    [
+     "Pehle castle",
+     0
+    ],
+    [
+     "Phir c5, side se",
+     0
+    ],
+    [
+     "Khaye, toh rani a5",
+     "a5"
+    ]
+   ],
+   "no": 4,
+   "title": "Chaar pyaade bheje",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "f4"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Nf3"
+    ],
+    [
+     6,
+     "b",
+     "c5"
+    ]
+   ],
+   "san": [
+    [
+     7,
+     "w",
+     "dxc5"
+    ],
+    [
+     7,
+     "b",
+     "Qa5"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "7. Be2 cxd4 8. Nxd4 Nc6",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-0.2",
+     "v": 0.481,
+     "pv": "7... Na6",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.543,
+     "pv": "8. Bd3 Qxc5",
+     "d": 24,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Plan paanch. Pyaada f3, oont e3. Matlab, wo tumhare raja pe aane wala hai. Jawaab? Phir wahi, c5.",
+  "tts": "प्लान पाँच। प्यादा f3, ऊँट e3। मतलब, वो तुम्हारे राजा पे आने वाला है। जवाब? फिर वही, c5।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6"
+   ],
+   "moves": [
+    [
+     "f2f3",
+     "f3"
+    ],
+    [
+     "e8g8",
+     0.34
+    ],
+    [
+     "c1e3",
+     "e3"
+    ],
+    [
+     "c7c5",
+     "c5"
+    ]
+   ],
+   "mark": {},
+   "arrows": [
+    [
+     "e3",
+     "h6",
+     "aane",
+     "jawaab",
+     "#f8553f"
+    ]
+   ],
+   "pts": [
+    [
+     "f3, oont e3? c5",
+     "c5"
+    ]
+   ],
+   "no": 5,
+   "title": "f3 aur oont e3",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ]
+   ],
+   "san": [
+    [
+     5,
+     "w",
+     "f3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be3"
+    ],
+    [
+     6,
+     "b",
+     "c5"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.551,
+     "pv": "5. h3 e5",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "5... O-O",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.547,
+     "pv": "6. Nge2",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.545,
+     "pv": "6... c5 7. Nge2 Nc6 8. d5",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.545,
+     "pv": "7. Nge2 Nc6 8. d5 Ne5",
+     "d": 27,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Wo pyaada khaye, toh khaane do. Rani badlo. Ek pyaada uska zyada, par fauj tumhari tez. Engine bolta hai, lagbhag barabar.",
+  "tts": "वो प्यादा खाए, तो खाने दो। रानी बदलो। एक प्यादा उसका ज़्यादा, पर फ़ौज तुम्हारी तेज़। इंजन बोलता है, लगभग बराबर।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "f2f3",
+    "e8g8",
+    "c1e3",
+    "c7c5"
+   ],
+   "moves": [
+    [
+     "d4c5",
+     "khaye"
+    ],
+    [
+     "d6c5",
+     "khaane"
+    ],
+    [
+     "d1d8",
+     "rani"
+    ],
+    [
+     "f8d8",
+     "badlo"
+    ],
+    [
+     "e3c5",
+     "pyaada#2"
+    ],
+    [
+     "b8c6",
+     "fauj"
+    ]
+   ],
+   "mark": {},
+   "pts": [
+    [
+     "f3, oont e3? c5",
+     0
+    ],
+    [
+     "1 pyaada do, tezi lo",
+     "fauj"
+    ]
+   ],
+   "no": 5,
+   "title": "f3 aur oont e3",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "f3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be3"
+    ],
+    [
+     6,
+     "b",
+     "c5"
+    ]
+   ],
+   "san": [
+    [
+     7,
+     "w",
+     "dxc5"
+    ],
+    [
+     7,
+     "b",
+     "dxc5"
+    ],
+    [
+     8,
+     "w",
+     "Qxd8"
+    ],
+    [
+     8,
+     "b",
+     "Rxd8"
+    ],
+    [
+     9,
+     "w",
+     "Bxc5"
+    ],
+    [
+     9,
+     "b",
+     "Nc6"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.5",
+     "v": 0.545,
+     "pv": "7. Nge2 Nc6 8. d5 Ne5",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.52,
+     "pv": "7... dxc5 8. Qxd8 Rxd8 9. Bxc5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.511,
+     "pv": "8. Qxd8 Rxd8",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.511,
+     "pv": "8... Rxd8 9. Bxc5 Nc6 10. Nge2",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.51,
+     "pv": "9. Bxc5 Nc6 10. Ba3 b6",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.506,
+     "pv": "9... Nc6 10. Nd5 Nd7 11. Nxe7+",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.512,
+     "pv": "10. Nd5 Nd7",
+     "d": 27,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Plan chhe. Wahi London wala. Oont f4, pyaada e3, same order. Theek hai. Tum bhi apna same setup.",
+  "tts": "प्लान छह। वही लंडन वाला। ऊँट f4, प्यादा e3, सेम ऑर्डर। ठीक है। तुम भी अपना सेम सेटअप।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqkb1r/pppppp1p/5np1/8/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 0 3",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "g1f3",
+    "g7g6"
+   ],
+   "moves": [
+    [
+     "c1f4",
+     "f4"
+    ],
+    [
+     "f8g7",
+     0.55
+    ],
+    [
+     "e2e3",
+     "e3"
+    ],
+    [
+     "d7d6",
+     "tum"
+    ]
+   ],
+   "mark": {},
+   "no": 6,
+   "title": "London khele",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "Nf3"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ]
+   ],
+   "san": [
+    [
+     3,
+     "w",
+     "Bf4"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e3"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.526,
+     "pv": "3. c4 Bg7",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.514,
+     "pv": "3... Bg7 4. e3",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.518,
+     "pv": "4. e3",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.2",
+     "v": 0.516,
+     "pv": "4... d6 5. h3 c5 6. c3",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.1",
+     "v": 0.508,
+     "pv": "5. h3 c5",
+     "d": 24,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Castle ke baad, ghoda d7 pe hatao. Phir pehla hathauda, e5. Pyaada seedha oont pe. Ab bhaagne ki baari uski.",
+  "tts": "कासल के बाद, घोड़ा d7 पे हटाओ। फिर पहला हथौड़ा, e5। प्यादा सीधा ऊँट पे। अब भागने की बारी उसकी।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1QK2R b KQ - 2 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "g1f3",
+    "g7g6",
+    "c1f4",
+    "f8g7",
+    "e2e3",
+    "d7d6",
+    "h2h3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [
+    [
+     "f6d7",
+     "d7"
+    ],
+    [
+     "e1g1",
+     0.45
+    ],
+    [
+     "e7e5",
+     "e5"
+    ]
+   ],
+   "mark": {},
+   "arrows": [
+    [
+     "e5",
+     "f4",
+     "oont",
+     null,
+     "#f8553f"
+    ]
+   ],
+   "pts": [
+    [
+     "Ghoda d7, phir e5",
+     "e5"
+    ]
+   ],
+   "no": 6,
+   "title": "London khele",
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "Nf3"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Bf4"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e3"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "h3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [
+    [
+     6,
+     "b",
+     "Nfd7"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "e5"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.526,
+     "pv": "6... b6 7. O-O Bb7 8. a4",
+     "d": 25,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.53,
+     "pv": "7. c4 e5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.4",
+     "v": 0.538,
+     "pv": "7... e5 8. Bh2",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.4",
+     "v": 0.539,
+     "pv": "8. Bh2",
+     "d": 27,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ab wapas Nakamura pe. Dekho, naya kuch nahi tha. Plan ek. Center band, aur pyaadon ki baraat, g3 tak.",
+  "tts": "अब वापस नाकामुरा पे। देखो, नया कुछ नहीं था। प्लान एक। सेंटर बंद, और प्यादों की बारात, g3 तक।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "r1bq2k1/ppp2rb1/1P3nn1/P1BPp2p/2N1Pp2/2N2Pp1/4B1PP/R2Q1RK1 w - - 0 20",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Wahi asli game",
+   "hl": [
+    [
+     "f4",
+     "rgba(88,190,110,.72)",
+     "baraat"
+    ],
+    [
+     "g3",
+     "rgba(88,190,110,.72)",
+     "baraat"
+    ],
+    [
+     "h5",
+     "rgba(88,190,110,.72)",
+     "baraat"
+    ]
+   ],
+   "pts": [
+    [
+     "Plan 1: center band",
+     "plan"
+    ],
+    [
+     "Baraat g3 tak",
+     "baraat"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ]
+   ],
+   "san": [],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.2",
+     "v": 0.522,
+     "pv": "20. Kh1 Bf8 21. d6 axb6",
+     "d": 22,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Phir ghoda g2 pe kood gaya. Mar jaayega, pata tha. Par raja ka darwaza khul gaya.",
+  "tts": "फिर घोड़ा g2 पे कूद गया। मर जाएगा, पता था। पर राजा का दरवाज़ा खुल गया।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "r1bq1bk1/1pp2r2/1p1P1n2/P3p2p/2N1Pp1n/2N2Pp1/4B1PP/R2QR1BK b - - 3 23",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3",
+    "g1h1",
+    "g7f8",
+    "d5d6",
+    "a7b6",
+    "c5g1",
+    "g6h4",
+    "f1e1"
+   ],
+   "moves": [
+    [
+     "h4g2",
+     "g2"
+    ]
+   ],
+   "mark": {
+    "h4g2": "!!"
+   },
+   "title": "Wahi asli game",
+   "badge": [
+    "g2",
+    "!",
+    "mar"
+   ],
+   "pts": [
+    [
+     "Plan 1: center band",
+     0
+    ],
+    [
+     "Baraat g3 tak",
+     0
+    ],
+    [
+     "Ghode ki qurbaani",
+     "kood"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ],
+    [
+     20,
+     "w",
+     "Kh1"
+    ],
+    [
+     20,
+     "b",
+     "Bf8"
+    ],
+    [
+     21,
+     "w",
+     "d6"
+    ],
+    [
+     21,
+     "b",
+     "axb6"
+    ],
+    [
+     22,
+     "w",
+     "Bg1"
+    ],
+    [
+     22,
+     "b",
+     "Nh4"
+    ],
+    [
+     23,
+     "w",
+     "Re1"
+    ]
+   ],
+   "san": [
+    [
+     23,
+     "b",
+     "Nxg2!!"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.527,
+     "pv": "23... Nxg2 24. Kxg2",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.525,
+     "pv": "24. Kxg2",
+     "d": 26,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Aur aakhir mein, rani d3. Ab samajh aaya, koi kha kyun nahi sakta? Oont ne nazar hatayi, toh g2 pe checkmate.",
+  "tts": "और आख़िर में, रानी d3। अब समझ आया, कोई खा क्यों नहीं सकता? ऊँट ने नज़र हटाई, तो g2 पे चेकमेट।",
+  "pause": 0.35,
+  "scene": {
+   "type": "board",
+   "fen": "r2q1bk1/1pP3r1/1p3n2/P3p2p/2N1Pp2/2N2P1b/7P/R3QBBK b - - 4 28",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3",
+    "g1h1",
+    "g7f8",
+    "d5d6",
+    "a7b6",
+    "c5g1",
+    "g6h4",
+    "f1e1",
+    "h4g2",
+    "d6c7",
+    "g2e1",
+    "d1e1",
+    "g3g2",
+    "h1g2",
+    "f7g7",
+    "g2h1",
+    "c8h3",
+    "e2f1"
+   ],
+   "moves": [
+    [
+     "d8d3",
+     "d3"
+    ]
+   ],
+   "mark": {
+    "d8d3": "!!"
+   },
+   "title": "Wahi asli game",
+   "arrows": [
+    [
+     "h3",
+     "g2",
+     "g2",
+     null,
+     "#f8553f"
+    ]
+   ],
+   "hl": [
+    [
+     "f1",
+     "#dbc34c",
+     "oont"
+    ]
+   ],
+   "pts": [
+    [
+     "Plan 1: center band",
+     0
+    ],
+    [
+     "Baraat g3 tak",
+     0
+    ],
+    [
+     "Ghode ki qurbaani",
+     0
+    ],
+    [
+     "Rani ka jaal",
+     "rani"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ],
+    [
+     20,
+     "w",
+     "Kh1"
+    ],
+    [
+     20,
+     "b",
+     "Bf8"
+    ],
+    [
+     21,
+     "w",
+     "d6"
+    ],
+    [
+     21,
+     "b",
+     "axb6"
+    ],
+    [
+     22,
+     "w",
+     "Bg1"
+    ],
+    [
+     22,
+     "b",
+     "Nh4"
+    ],
+    [
+     23,
+     "w",
+     "Re1"
+    ],
+    [
+     23,
+     "b",
+     "Nxg2!!"
+    ],
+    [
+     24,
+     "w",
+     "dxc7"
+    ],
+    [
+     24,
+     "b",
+     "Nxe1"
+    ],
+    [
+     25,
+     "w",
+     "Qxe1"
+    ],
+    [
+     25,
+     "b",
+     "g2+"
+    ],
+    [
+     26,
+     "w",
+     "Kxg2"
+    ],
+    [
+     26,
+     "b",
+     "Rg7+"
+    ],
+    [
+     27,
+     "w",
+     "Kh1"
+    ],
+    [
+     27,
+     "b",
+     "Bh3"
+    ],
+    [
+     28,
+     "w",
+     "Bf1"
+    ]
+   ],
+   "san": [
+    [
+     28,
+     "b",
+     "Qd3!!"
+    ]
+   ],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "-2.3",
+     "v": 0.303,
+     "pv": "28... Qxc7 29. Bxb6 Bxf1 30. Qxf1",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "-3.1",
+     "v": 0.241,
+     "pv": "29. Nxe5 Bxf1 30. Ra2 Qa6",
+     "d": 23,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Aur agar safed pehli chaal e4 khele? Setup yahi rakh sakte ho. Bas tab isko Pirc kehte hain.",
+  "tts": "और अगर सफ़ेद पहली चाल e4 खेले? सेटअप यही रख सकते हो। बस तब इसको पिर्क कहते हैं।",
+  "pause": 0.3,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [],
+   "moves": [
+    [
+     "e2e4",
+     "e4"
+    ],
+    [
+     "d7d6",
+     "setup"
+    ],
+    [
+     "d2d4",
+     0.52
+    ],
+    [
+     "g8f6",
+     "rakh"
+    ],
+    [
+     "b1c3",
+     0.72
+    ],
+    [
+     "g7g6",
+     "tab"
+    ]
+   ],
+   "mark": {},
+   "title": "e4 ke saamne?",
+   "pts": [
+    [
+     "e4? Same setup: Pirc",
+     "pirc"
+    ]
+   ],
+   "h0": [],
+   "san": [
+    [
+     1,
+     "w",
+     "e4"
+    ],
+    [
+     1,
+     "b",
+     "d6"
+    ],
+    [
+     2,
+     "w",
+     "d4"
+    ],
+    [
+     2,
+     "b",
+     "Nf6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "g6"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "1. e4 e5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.529,
+     "pv": "1... e6",
+     "d": 23,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.549,
+     "pv": "2. d4 Nf6 3. Nc3 e5",
+     "d": 27,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.55,
+     "pv": "2... Nf6",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.546,
+     "pv": "3. Nc3 e5",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.5",
+     "v": 0.55,
+     "pv": "3... e5 4. Nf3 Nbd7 5. Bc4",
+     "d": 30,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.6",
+     "v": 0.558,
+     "pv": "4. f4 Bg7",
+     "d": 22,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ab tumhari baari. Is baar rani board pe hai, aur safed ne e5 ka pyaada uthaya hai. Kaale ki agli do chaal batao. Paanch second.",
+  "tts": "अब तुम्हारी बारी। इस बार रानी बोर्ड पे है, और सफ़ेद ने e5 का प्यादा उठाया है। काले की अगली दो चाल बताओ। पाँच सेकंड।",
+  "pause": 5.0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp2pbp/5np1/4N3/2P1P3/2N5/PP2BPPP/R1BQK2R b KQ - 0 8",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "d4e5",
+    "d6e5",
+    "f3e5"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Tumhari baari",
+   "hide": 1,
+   "hl": [
+    [
+     "e5",
+     "#dbc34c",
+     "e5"
+    ]
+   ],
+   "timer": [
+    "second",
+    5
+   ],
+   "pts": [
+    [
+     "Kaale ki 2 chaal",
+     "kaale"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "dxe5"
+    ],
+    [
+     7,
+     "b",
+     "dxe5"
+    ],
+    [
+     8,
+     "w",
+     "Nxe5"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "-0.5",
+     "v": 0.451,
+     "pv": "8... Qxd1+ 9. Bxd1",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Mil gaya? Comment karo. Sahi jawaab description mein hai.",
+  "tts": "मिल गया? कमेंट करो। सही जवाब डिस्क्रिप्शन में है।",
+  "pause": 0.35,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp2pbp/5np1/4N3/2P1P3/2N5/PP2BPPP/R1BQK2R b KQ - 0 8",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "d4e5",
+    "d6e5",
+    "f3e5"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Tumhari baari",
+   "hide": 1,
+   "pts": [
+    [
+     "Kaale ki 2 chaal",
+     0
+    ],
+    [
+     "Comment karo",
+     "comment"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "dxe5"
+    ],
+    [
+     7,
+     "b",
+     "dxe5"
+    ],
+    [
+     8,
+     "w",
+     "Nxe5"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "-0.5",
+     "v": 0.451,
+     "pv": "8... Qxd1+ 9. Bxd1",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Jaldi se yaad kar lo. Center band, toh f5. e5 khaya, toh ghoda e4. Jaldi e5, toh khao, phir c5.",
+  "tts": "जल्दी से याद कर लो। सेंटर बंद, तो f5। e5 खाया, तो घोड़ा e4। जल्दी e5, तो खाओ, फिर c5।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "6 ilaaj",
+   "pts": [
+    [
+     "Center band? f5, f4, g5",
+     "f5"
+    ],
+    [
+     "e5 khaya? Ghoda e4",
+     "e4"
+    ],
+    [
+     "Jaldi e5? Khao, phir c5",
+     "c5"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Chaar pyaade, c5. f3, phir bhi c5. Aur London ko, ghoda d7, phir e5.",
+  "tts": "चार प्यादे, c5। f3, फिर भी c5। और लंडन को, घोड़ा d7, फिर e5।",
+  "pause": 0.35,
+  "scene": {
+   "type": "board",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "6 ilaaj",
+   "pts": [
+    [
+     "Center band? f5, f4, g5",
+     0
+    ],
+    [
+     "e5 khaya? Ghoda e4",
+     0
+    ],
+    [
+     "Jaldi e5? Khao, phir c5",
+     0
+    ],
+    [
+     "Chaar pyaade? c5",
+     "c5"
+    ],
+    [
+     "f3? c5",
+     "f3"
+    ],
+    [
+     "London? Ghoda d7, e5",
+     "london"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ]
+   ],
+   "san": [],
+   "turn0": false,
+   "ev": [
+    {
+     "s": "+0.6",
+     "v": 0.55,
+     "pv": "6... e5 7. O-O exd4 8. Nxd4",
+     "d": 28,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Ye video us dost ko bhej do, jo kaale rang se khelte hi darr jaata hai. Subscribe kar lo.",
+  "tts": "ये वीडियो उस दोस्त को भेज दो, जो काले रंग से खेलते ही डर जाता है। सब्सक्राइब कर लो।",
+  "pause": 0,
+  "scene": {
+   "type": "board",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [],
+   "moves": [
+    [
+     "d2d4",
+     0.15
+    ],
+    [
+     "g8f6",
+     0.35
+    ],
+    [
+     "c2c4",
+     0.55
+    ],
+    [
+     "g7g6",
+     0.75
+    ]
+   ],
+   "mark": {},
+   "title": "Jagah, ya raja?",
+   "pts": [
+    [
+     "Dost ko bhejo",
+     "dost"
+    ],
+    [
+     "Subscribe karo",
+     "subscribe"
+    ]
+   ],
+   "h0": [],
+   "san": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ]
+   ],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "+0.3",
+     "v": 0.524,
+     "pv": "1. e4 e5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "1... Nf6 2. c4",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.529,
+     "pv": "2. c4 g6 3. Nc3 d5",
+     "d": 24,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.531,
+     "pv": "2... e6 3. g3",
+     "d": 26,
+     "name": "Stockfish 16"
+    },
+    {
+     "s": "+0.3",
+     "v": 0.528,
+     "pv": "3. Nc3 d5",
+     "d": 25,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ },
+ {
+  "who": "N",
+  "text": "Aur ab batao. Tumhe chess mein kya chahiye? Jagah, ya seedha raja?",
+  "tts": "और अब बताओ। तुम्हें चेस में क्या चाहिए? जगह, या सीधा राजा?",
+  "pause": 1.2,
+  "scene": {
+   "type": "board",
+   "fen": "r4bk1/1pP3r1/1p3n2/P3p2p/2N1Pp2/2Nq1P1b/7P/R3QBBK w - - 5 29",
+   "base": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "pre": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "f8g7",
+    "e2e4",
+    "d7d6",
+    "g1f3",
+    "e8g8",
+    "f1e2",
+    "e7e5",
+    "e1g1",
+    "b8c6",
+    "d4d5",
+    "c6e7",
+    "f3d2",
+    "f6e8",
+    "b2b4",
+    "f7f5",
+    "c4c5",
+    "e8f6",
+    "f2f3",
+    "f5f4",
+    "d2c4",
+    "g6g5",
+    "a2a4",
+    "e7g6",
+    "c1a3",
+    "f8f7",
+    "b4b5",
+    "d6c5",
+    "a3c5",
+    "h7h5",
+    "a4a5",
+    "g5g4",
+    "b5b6",
+    "g4g3",
+    "g1h1",
+    "g7f8",
+    "d5d6",
+    "a7b6",
+    "c5g1",
+    "g6h4",
+    "f1e1",
+    "h4g2",
+    "d6c7",
+    "g2e1",
+    "d1e1",
+    "g3g2",
+    "h1g2",
+    "f7g7",
+    "g2h1",
+    "c8h3",
+    "e2f1",
+    "d8d3"
+   ],
+   "moves": [],
+   "mark": {},
+   "title": "Jagah, ya raja?",
+   "hl": [
+    [
+     "h1",
+     "rgba(232,64,44,.72)",
+     "raja"
+    ]
+   ],
+   "pts": [
+    [
+     "Dost ko bhejo",
+     0
+    ],
+    [
+     "Subscribe karo",
+     0
+    ],
+    [
+     "Comment: jagah ya raja",
+     "jagah"
+    ]
+   ],
+   "h0": [
+    [
+     1,
+     "w",
+     "d4"
+    ],
+    [
+     1,
+     "b",
+     "Nf6"
+    ],
+    [
+     2,
+     "w",
+     "c4"
+    ],
+    [
+     2,
+     "b",
+     "g6"
+    ],
+    [
+     3,
+     "w",
+     "Nc3"
+    ],
+    [
+     3,
+     "b",
+     "Bg7"
+    ],
+    [
+     4,
+     "w",
+     "e4"
+    ],
+    [
+     4,
+     "b",
+     "d6"
+    ],
+    [
+     5,
+     "w",
+     "Nf3"
+    ],
+    [
+     5,
+     "b",
+     "O-O"
+    ],
+    [
+     6,
+     "w",
+     "Be2"
+    ],
+    [
+     6,
+     "b",
+     "e5"
+    ],
+    [
+     7,
+     "w",
+     "O-O"
+    ],
+    [
+     7,
+     "b",
+     "Nc6"
+    ],
+    [
+     8,
+     "w",
+     "d5"
+    ],
+    [
+     8,
+     "b",
+     "Ne7"
+    ],
+    [
+     9,
+     "w",
+     "Nd2"
+    ],
+    [
+     9,
+     "b",
+     "Ne8"
+    ],
+    [
+     10,
+     "w",
+     "b4"
+    ],
+    [
+     10,
+     "b",
+     "f5"
+    ],
+    [
+     11,
+     "w",
+     "c5"
+    ],
+    [
+     11,
+     "b",
+     "Nf6"
+    ],
+    [
+     12,
+     "w",
+     "f3"
+    ],
+    [
+     12,
+     "b",
+     "f4"
+    ],
+    [
+     13,
+     "w",
+     "Nc4"
+    ],
+    [
+     13,
+     "b",
+     "g5"
+    ],
+    [
+     14,
+     "w",
+     "a4"
+    ],
+    [
+     14,
+     "b",
+     "Ng6"
+    ],
+    [
+     15,
+     "w",
+     "Ba3"
+    ],
+    [
+     15,
+     "b",
+     "Rf7"
+    ],
+    [
+     16,
+     "w",
+     "b5"
+    ],
+    [
+     16,
+     "b",
+     "dxc5"
+    ],
+    [
+     17,
+     "w",
+     "Bxc5"
+    ],
+    [
+     17,
+     "b",
+     "h5"
+    ],
+    [
+     18,
+     "w",
+     "a5"
+    ],
+    [
+     18,
+     "b",
+     "g4"
+    ],
+    [
+     19,
+     "w",
+     "b6"
+    ],
+    [
+     19,
+     "b",
+     "g3"
+    ],
+    [
+     20,
+     "w",
+     "Kh1"
+    ],
+    [
+     20,
+     "b",
+     "Bf8"
+    ],
+    [
+     21,
+     "w",
+     "d6"
+    ],
+    [
+     21,
+     "b",
+     "axb6"
+    ],
+    [
+     22,
+     "w",
+     "Bg1"
+    ],
+    [
+     22,
+     "b",
+     "Nh4"
+    ],
+    [
+     23,
+     "w",
+     "Re1"
+    ],
+    [
+     23,
+     "b",
+     "Nxg2!!"
+    ],
+    [
+     24,
+     "w",
+     "dxc7"
+    ],
+    [
+     24,
+     "b",
+     "Nxe1"
+    ],
+    [
+     25,
+     "w",
+     "Qxe1"
+    ],
+    [
+     25,
+     "b",
+     "g2+"
+    ],
+    [
+     26,
+     "w",
+     "Kxg2"
+    ],
+    [
+     26,
+     "b",
+     "Rg7+"
+    ],
+    [
+     27,
+     "w",
+     "Kh1"
+    ],
+    [
+     27,
+     "b",
+     "Bh3"
+    ],
+    [
+     28,
+     "w",
+     "Bf1"
+    ],
+    [
+     28,
+     "b",
+     "Qd3!!"
+    ]
+   ],
+   "san": [],
+   "turn0": true,
+   "ev": [
+    {
+     "s": "-3.1",
+     "v": 0.241,
+     "pv": "29. Nxe5 Bxf1 30. Ra2 Qa6",
+     "d": 23,
+     "name": "Stockfish 16"
+    }
+   ]
+  }
+ }
+]

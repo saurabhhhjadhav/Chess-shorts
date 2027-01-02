@@ -1,4 +1,6 @@
 [
  {"slug": "1500-galtiyan", "date": "2027-01-02", "approved": false},
- {"slug": "ghoda-khatarnaak", "date": "2027-01-06", "approved": true}
+ {"slug": "ghoda-khatarnaak", "date": "2027-01-06", "approved": true},
+ {"slug": "london-system", "date": "2027-01-08", "approved": false},
+ {"slug": "kings-indian", "date": "2027-01-10", "approved": false}
 ]

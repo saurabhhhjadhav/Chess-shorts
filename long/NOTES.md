@@ -12,3 +12,4 @@
 - Music for all long videos: Groove Grove, 23 dB under the voice measured on the phone band, steady from start to end (long/mix.py).
 - Thumbnails: a completely new idea for every video, never the same layout twice (Jan 2, 2027). 3D scene kit in long/thumbs/3d. Shown to Saurabh before the video is approved in queue.json.
 - Thumbnails: simple flat 2D with our own pieces; 3D was "too much overkill" (Jan 2, 2027). Ideas in long/thumbs/2d.
+- Opening videos (Jan 3, 2027): london-system (white, Friday Jan 8) and kings-indian (black, Sunday Jan 10; board from black's side with unit.flip). Shared helpers in scriptlib.py. One solid joke each in its own lines, easy to take out. Never claim "this opening took me to 1800".

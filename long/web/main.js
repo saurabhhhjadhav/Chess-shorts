@@ -8,6 +8,7 @@ function fenPos(fen) { const p = {}; fen.split(' ')[0].split('/').forEach((row, 
 // a film cut: a black title card for about a second while the voice goes on, then straight to the board
 const CARD = s => { if (s.card !== undefined) return s.card; const q = SHOTS.slice(0, s.i).reverse().find(x => x.p.no); if (!s.p.no || (q && q.p.no === s.p.no)) return s.card = 0; const e = s.ws.filter(w => /[.,]$/.test(w.w))[1]; return s.card = clamp((e ? e.e : s.t0 + 1.3) - s.t0 + .1, 1, 1.3); };
 const UNIT = EP[0].scene.unit || { ord: null, word: 'GALTI', side: 'Galti', total: 10, name: 'Chess sudhaar' };   // what the numbered parts are called in this video
+const FLIP = !!UNIT.flip;   // the board from black's side
 const TWO = UNIT.ord || ['', 'PEHLI', 'DOOSRI', 'TEESRI', 'CHAUTHI', 'PAANCHVI', 'CHHATHI', 'SAATVI', 'AATHVI', 'NAUVI', 'DASVI'];
 function titleCard(c, S) {
   const q = S.t - S.t0, k = easeOut(clamp(q / .22)), n = String(S.p.no); c.fillStyle = '#0b0a0e'; c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); const z = lerp(1, 1.035, clamp(q / 1.7)); c.scale(z, z); c.translate(-W / 2, -H / 2);
@@ -32,7 +33,7 @@ function leftDemo(c, S) {
 function left(c, S, st) {
   if (S.p.demo) return leftDemo(c, S);
   const p = S.p, t = S.t, done = st.filter(s => t >= s.land).length, e = p.ev[Math.min(done, p.ev.length - 1)], pv = p.ev[Math.max(0, done - 1)], P = [...SHOTS].slice(0, S.i).reverse().find(q => q.p.ev && q.p.ev.length), k = ease(clamp((t - (done ? st[done - 1].land : S.t0)) / .7)), v0 = done ? pv.v : P ? P.p.ev.slice(-1)[0].v : .5, v = p.hide ? .5 : lerp(v0, e.v, k);
-  c.fillStyle = '#3a3740'; c.fillRect(EX, BY, EW, BS); c.fillStyle = '#cfcbd4'; c.fillRect(EX, BY + BS * (1 - v), EW, BS * v); if (!p.hide) { const neg = e.s[0] === '-' || e.s === '0-1', s = e.s.replace(/^[+-]/, ''); fitT(c, s, EX + EW / 2, neg ? BY + 20 : BY + BS - 18, 19, EW - 4, neg ? '#d3cfd9' : '#26232b'); }
+  c.fillStyle = '#3a3740'; c.fillRect(EX, BY, EW, BS); c.fillStyle = '#cfcbd4'; c.fillRect(EX, FLIP ? BY : BY + BS * (1 - v), EW, BS * v); if (!p.hide) { const neg = e.s[0] === '-' || e.s === '0-1', s = e.s.replace(/^[+-]/, ''); fitT(c, s, EX + EW / 2, neg !== FLIP ? BY + 20 : BY + BS - 18, 19, EW - 4, neg ? '#d3cfd9' : '#26232b'); }
   txt(c, ENGINE_NAME, LX, 44, 25, C2); txt(c, p.hide ? '?' : e.s, LX, 104, 66); if (p.hide) ['Engine ka jawaab', 'abhi chhupa hai'].forEach((z, i) => txt(c, z, LX, 166 + i * 36, 26, C2)); else wrap(c, e.pv.replace(/(\d+\.+) /g, '$1\u00a0'), 26, LW).slice(0, 2).forEach((r, i) => txt(c, r, LX, 166 + i * 36, 26, C2));
   c.fillStyle = '#2e2b33'; c.fillRect(LX, 244, LW, 2);
   const list = [...(p.h0 || []), ...(p.san || []).slice(0, done)], rows = []; list.forEach(([n, s, m]) => { const r = rows[rows.length - 1]; if (r && r.n === n && s === 'b') r.b = m; else rows.push(s === 'w' ? { n, w: m } : { n, w: '...', b: m }); }); const vis = rows.slice(-12);
@@ -55,7 +56,7 @@ function scene(c, S) {
   const shown = { ...pos }; let pc = null, q = 0; if (m) { q = clamp((t - m.t0) / (m.land - m.t0)); pc = shown[m.u.slice(0, 2)]; delete shown[m.u.slice(0, 2)]; if (q > .8) delete shown[m.u.slice(2, 4)]; }
   const rk = m && rookOf(pos, m.u), rp = rk && shown[rk.slice(0, 2)]; if (rk) delete shown[rk.slice(0, 2)];
   const hl = []; if (m) hl.push([m.u.slice(0, 2), HL_MOVE]); else if (last) hl.push([last.slice(0, 2), HL_MOVE], [last.slice(2, 4), HL_MOVE]); (p.hl || []).forEach(([s, cc, a, b]) => { if (t >= at(S, a, .3) && (b == null || t < at(S, b, 1))) hl.push([s, cc]); });
-  const A = drawBoard(c, BX, BY, BS, shown, { hl, checkPos: pos });
+  const A = drawBoard(c, BX, BY, BS, shown, { hl, checkPos: pos, flip: FLIP });
   (p.arrows || []).forEach(([a, b, w, u, cc]) => { const t1 = at(S, w, .4); if (t >= t1 && (u == null || t < at(S, u, 1))) moveArrow(c, A(a), A(b), cc, 30, easeOut(clamp((t - t1) / .3))); });
   if (p.glow) { const [x, y] = A(p.glow), r = SQ * (.5 + .03 * Math.sin(t * 4)); circle(c, x, y, r); c.lineWidth = 9; c.strokeStyle = '#ffce3a'; c.stroke(); }
   if (rk) { const e = ease(q), a = A(rk.slice(0, 2)), b = A(rk.slice(2)); drawPiece(c, 'r', lerp(a[0], b[0], e), lerp(a[1], b[1], e) + SQ * PIECE_DY, SQ * PIECE_S, rp === 'R', { shadow: false }); }
