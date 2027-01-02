@@ -38,7 +38,7 @@ if real.exists():      # phone speakers play almost nothing below 300 Hz: thin o
     mus=mus/heard(sosfilt(band,mus))*heard(sosfilt(band,voice)[on])
 else: mus=music.soften(music.beat(style,end,c['secs']))[:N]*(vr/.1)
 win=int(.5*SR); lev=uniform_filter1d(np.abs(voice),win); duck=1-(.2 if real.exists() else .35)*np.clip(lev/(lev.max()*.2+1e-9),0,1); duck=uniform_filter1d(duck,win)
-MUS=.12 if real.exists() else .03   # a real track, as a phone plays it: 18 dB under the voice in a pause, 20 while someone speaks (28 could not be heard, 12 to 14 was too loud)
+MUS=.085 if real.exists() else .03   # a real track, as a phone plays it: 21 dB under the voice in a pause, 23 while someone speaks (28 could not be heard, 20 was still a little loud)
 out=voice+fx*.8+mus*MUS*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)
 
 if real.exists():      # proof of the balance, on a phone: music against the voice, every 20 seconds
