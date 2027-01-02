@@ -28,7 +28,10 @@ for n,t,g in c['cues']:
 # music: a beat from music.py, with a drop at every new part ("music" in the video's meta.json, or the third argument)
 sys.path.insert(0,str(Path(__file__).resolve().parent)); import music
 style=sys.argv[3] if len(sys.argv)>3 else (json.load(open(D/'meta.json')).get('music','desi') if (D/'meta.json').exists() else 'desi')
-mus=music.beat(style,end,c['secs']); on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2)); mus=music.soften(mus)[:N]*(vr/.1)
+real=Path(__file__).resolve().parent/'music_files'/f'{style}.mp3'      # a real track (music_files/CREDITS.md) or a beat made in code
+on=np.abs(voice)>.01; vr=np.sqrt(np.mean(voice[on]**2))
+if real.exists(): mus=music.from_file(real,end)[:N]; mus=mus/np.sqrt(np.mean(mus**2))*vr
+else: mus=music.soften(music.beat(style,end,c['secs']))[:N]*(vr/.1)
 win=int(.15*SR); lev=np.convolve(np.abs(voice),np.ones(win)/win,'same'); duck=1-.35*np.clip(lev/(lev.max()*.2+1e-9),0,1)
-MUS=.03   # background only: about 30 dB under the voice
+MUS=.07 if real.exists() else .03   # background only: a real track sits about 25 dB under the voice
 out=voice+fx*.8+mus*MUS*duck; sf.write(D/'mix.wav',np.stack([out,out],1),SR,subtype='FLOAT'); print('mixed',round(end),'s, unknown sounds:',miss)

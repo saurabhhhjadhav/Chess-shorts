@@ -67,3 +67,18 @@ def beat(style, sec, cuts=()):
 def soften(x):
     """Take the sharp edges off and leave room for the voice (1 to 4 kHz), then bring it back to the same level."""
     y = lp(lp(x, .22), .35); return y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .1
+
+
+def from_file(path, seconds):
+    """A real track, looped to the length of the video. Each loop starts where its beat lines up with the end of the last one."""
+    import subprocess
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
+    on = np.where(np.abs(x) > .01)[0]; x = x[on[0]:on[-1] + 1]; N = int(seconds * SR); X = int(1.5 * SR); h = SR // 100; w = 4 * SR
+    E = np.log(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-3); on_ = np.maximum(0, np.diff(E, prepend=E[0])); n = w // h; best = (-9, 0, 0); z = lambda a: (a - a.mean()) / (a.std() + 1e-9)
+    from scipy.signal import fftconvolve
+    for end in range(len(on_) - 2500, len(on_) - 50, 20):      # leave the track at a point (last 25 s) ...
+        tail = z(on_[end - n:end]); head = on_[:3000 + n]; c = fftconvolve(head, tail[::-1], 'valid') / n; m = np.convolve(head, np.ones(n) / n, 'valid'); s = np.sqrt(np.maximum(np.convolve(head ** 2, np.ones(n) / n, 'valid') - m ** 2, 1e-12)); c = c / s; o = int(c.argmax())
+        if c[o] > best[0]: best = (float(c[o]), o, end)      # ... and come back in (first 30 s) where the same beat is playing
+    y = x[:best[2] * h].copy(); nxt = x[best[1] * h + w - X:best[2] * h]; f = np.linspace(0, 1, X)
+    while len(y) < N: y = np.concatenate([y[:-X], y[-X:] * np.cos(f * np.pi / 2) + nxt[:X] * np.sin(f * np.pi / 2), nxt[X:]])
+    y = y[:N]; k = int(.6 * SR); y[:k] *= np.linspace(0, 1, k); k = int(1.5 * SR); y[-k:] *= np.linspace(1, 0, k); print(f'music: {path.name}, loops line up {best[0]:.2f}'); return y
