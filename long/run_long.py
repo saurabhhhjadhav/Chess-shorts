@@ -34,7 +34,7 @@ def fit(slug, a, T):
     decides how short), and the whole voice is sped up a little. meta.json: "speed"; "swap" {"15": 24} says line 15's last word
     with the calmer take of the same word from line 24."""
     import numpy as np, soundfile as sf
-    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); M = load(D / 'meta.json', {}); k = float(M.get('speed', 1.12))
+    D = H / 'videos' / slug; SR = R.SR_V; L = json.loads((D / 'lines.json').read_text()); M = load(D / 'meta.json', {}); k = float(M.get('speed', 1.09))
     rms = lambda x: float(np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))) if np.any(np.abs(x) > .01) else 1e-3
     def cut(i, w0=0):      # sound of line i from word w0, without the silence around it
         w = T[i][w0:]; s, e = max(0, w[0][0] - .05), w[-1][1] + .1; x = a[int(s * SR):int(e * SR)].copy(); q = np.where(np.abs(x) > .012)[0]
