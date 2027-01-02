@@ -1,5 +1,5 @@
 {
- "next_ep": 23,
+ "next_ep": 24,
  "log": [
   {
    "ep": 1,
@@ -189,6 +189,13 @@
    "voice": "elevenlabs",
    "at": "2027-01-01 11:52 UTC",
    "drive": "https://drive.google.com/file/d/11UnkcjaKEaPvC32ci-zqpyH8NnosqR4Y/view?usp=drivesdk"
+  },
+  {
+   "ep": 23,
+   "topic": "Puzzle: castling is checkmate",
+   "voice": "elevenlabs",
+   "at": "2027-01-02 02:55 UTC",
+   "drive": "https://drive.google.com/file/d/1MQvealj1C2XvreCMA-ab_5fA3foqQe4E/view?usp=drivesdk"
   }
  ]
 }
