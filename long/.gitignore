@@ -1,0 +1,15 @@
+# only the files the pipeline needs go to GitHub
+/build/
+/out/
+/archive/
+/rating/
+/ghoda/
+/ghoda2/
+/web2/
+/web_v1/
+/web_old_tmp/
+/chars/
+/voice2.py
+/verify.js
+*.wav
+/voice.py

@@ -62,3 +62,27 @@ def upload_thumbnail(path, name):
     fid = folder_id(svc, os.environ.get('DRIVE_THUMB_FOLDER_NAME', 'Chess Shorts - Thumbnails'))
     f = svc.files().create(body={'name': name, 'parents': [fid]}, media_body=MediaFileUpload(str(path), mimetype='image/jpeg'), fields='webViewLink').execute()
     return f['webViewLink']
+
+
+# ---------- folders inside the main folder: Instagram / <month>, YouTube / Shorts / <month>, YouTube / Full videos / <month> ----------
+def ensure(path, svc=None):
+    """The id of a folder inside the main one, creating every missing level. This app must create them itself:
+    with the drive.file permission it cannot see folders made by hand."""
+    svc = svc or service(); pid = folder_id(svc, os.environ.get('DRIVE_FOLDER_NAME', 'Chess Shorts - Ready to post'))
+    for name in path:
+        q = f"mimeType='application/vnd.google-apps.folder' and name='{name}' and '{pid}' in parents and trashed=false"
+        hits = svc.files().list(q=q, fields='files(id)', pageSize=1).execute().get('files', [])
+        pid = hits[0]['id'] if hits else svc.files().create(body={'name': name, 'parents': [pid], 'mimeType': 'application/vnd.google-apps.folder'}, fields='id').execute()['id']
+    return pid
+
+
+def upload_set(path, video, meta, thumb=None):
+    """Video + words + thumbnail under one name, the way AutoReel Hub reads them. The video goes last, so the others are there when it is seen."""
+    import json, re
+    from googleapiclient.http import MediaInMemoryUpload
+    svc = service(); pid = ensure(path, svc); name = re.sub(r'[\\/:*?"<>|]+', ' ', meta.get('file') or meta['title']).strip()
+    words = {'title': yt_title(meta['title']), 'caption': meta['description'], 'tags': meta['tags'], 'privacy': 'public', 'categoryId': '27', 'thumbnailFileName': name + '.jpg'}
+    put = lambda n, media: svc.files().create(body={'name': n, 'parents': [pid]}, media_body=media, fields='id,webViewLink').execute()
+    put(name + '.json', MediaInMemoryUpload(json.dumps(words, ensure_ascii=False, indent=1).encode('utf-8'), mimetype='application/json'))
+    if thumb: put(name + '.jpg', MediaFileUpload(str(thumb), mimetype='image/jpeg'))
+    return put(name + '.mp4', MediaFileUpload(str(video), mimetype='video/mp4', resumable=True))['webViewLink']
