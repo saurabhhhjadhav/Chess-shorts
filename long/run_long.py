@@ -64,7 +64,7 @@ def refit(slug):
     a, _ = sf.read(D / 'raw.wav', dtype='float32'); fit(slug, a, json.loads((D / 'raw_times.json').read_text()))
 
 
-def make(slug, k='1.3333', segs=4):
+def make(slug, k='1.33334', segs=4):
     D, B, v = H / 'videos' / slug, H / 'build' / 'videos' / slug, f'videos/{slug}'
     env = {**os.environ, 'NODE_PATH': str(ROOT / 'engine' / 'node_modules')}
     R.sh('ffmpeg', '-v', 'error', '-y', '-i', D / 'voice.mp3', '-ar', '48000', '-ac', '1', D / 'voice.wav')
