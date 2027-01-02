@@ -44,7 +44,7 @@ class Uploads(unittest.TestCase):
     def send(s): return U.upload_set(['Instagram', 'January'], 'v.mp4', s.META)
     def test_words_arrive_before_the_video(s):
         s.send(); self_names = s.d.names(); s.assertEqual([n.rsplit('.', 1)[1] for n in self_names], ['json', 'mp4'])
-        w = json.loads(s.d.items[-2]['media']); s.assertEqual((w['caption'], w['privacy'], w['tags']), ('Asli game #chess', 'public', ['chess', 'king walk']))
+        w = json.loads(s.d.items[-2]['media']); s.assertEqual((w['caption'], w['privacy'], w['tags']), ('Asli game #chess', 'public', ['chess', 'king walk'])); s.assertIs(w['aiGenerated'], True)
     def test_running_twice_posts_once(s):
         a = s.send(); b = s.send(); s.assertEqual(a, b); s.assertEqual(len(s.d.names()), 2)
     def test_crash_halfway_then_retry(s):
@@ -101,6 +101,8 @@ class Words(unittest.TestCase):
                 p = e['post']; t = U.yt_title(p['title']); R.validate(e)
                 s.assertTrue(0 < u16(t) <= 100); s.assertTrue(p['description'].strip()); s.assertLessEqual(u16(p['description']), 2200); s.assertLessEqual(p['description'].count('#'), 30)
                 s.assertFalse(set('<>') & set(p['description'])); s.assertLessEqual(sum(len(x) + (3 if ' ' in x else 1) for x in p['tags']), 500); s.assertNotIn(t, titles); titles.add(t); s.assertIn('youtube', e)
+                c = e.get('comment', ''); s.assertTrue(c.isascii(), 'no emojis in the comment'); s.assertLessEqual(len(c), 300)
+                if e.get('cover'): s.assertTrue((ROOT / 'covers' / f'ep-{n:03d}.jpg').exists())
 
 
 if __name__ == '__main__': unittest.main()

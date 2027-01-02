@@ -97,7 +97,7 @@ def upload_set(path, video, meta, thumb=None):
     import json
     from googleapiclient.http import MediaInMemoryUpload
     svc = service(); pid = ensure(path, svc); name = yt_title(meta['title'])      # AutoReel uses the file name as the YouTube title
-    words = {'title': yt_title(meta['title']), 'caption': meta['description'], 'tags': meta['tags'], 'privacy': 'public', 'categoryId': '27', **({'thumbnailFileName': name + '.jpg'} if thumb else {})}
+    words = {'title': yt_title(meta['title']), 'caption': meta['description'], 'tags': meta['tags'], 'privacy': 'public', 'categoryId': '27', 'aiGenerated': True, **{k: meta[k] for k in ('starterComment', 'thumbOffsetMs') if meta.get(k) is not None}, **({'thumbnailFileName': name + '.jpg'} if thumb else {})}
     have = {f['name']: f for f in svc.files().list(q=f"'{pid}' in parents and trashed=false", fields='files(id,name,webViewLink)', pageSize=1000).execute(num_retries=5).get('files', [])}
     # a file already there is never uploaded again: a re-run after a crash cannot post a reel twice
     put = lambda n, media: have.get(n) or svc.files().create(body={'name': n, 'parents': [pid]}, media_body=media, fields='id,webViewLink').execute(num_retries=5)

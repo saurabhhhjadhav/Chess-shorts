@@ -396,6 +396,20 @@ def check_folders(posting, now=None):
     return month
 
 
+COVER_S = .2
+
+
+def add_cover(video, cover, out):
+    """Instagram takes its cover from a frame of the video. Put the designed cover on the last 0.2 s and return that moment in ms.
+    (Instagram could also fetch a picture by link, but if that fetch failed the whole reel would fail.)"""
+    d = duration(video)
+    sh('ffmpeg', '-v', 'error', '-y', '-i', video, '-loop', '1', '-framerate', '30', '-t', str(COVER_S), '-i', cover, '-filter_complex',
+       f'[0:v]fps=30,scale=1080:1920,setsar=1,format=yuv420p[a];[1:v]scale=1080:1920,setsar=1,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]apad=pad_dur={COVER_S}[s]',
+       '-map', '[v]', '-map', '[s]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p',
+       '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-t', f'{d + COVER_S:.3f}', out)
+    return int((d + COVER_S / 2) * 1000)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', type=int); ap.add_argument('--file'); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
@@ -477,7 +491,14 @@ def main():
         month = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime('%B')
         meta = {'title': post.get('title') or ep.get('topic', ''), 'description': post.get('description', ''), 'tags': post.get('tags', [])}
         # Instagram: through Zapier (the main folder), or through AutoReel (Instagram / <month>) when "instagram_via" in posting.json is "autoreel"
-        if POSTING['instagram_via'] == 'autoreel': link = upload_set(['Instagram', month], out, meta)
+        if ep.get('comment'): meta['starterComment'] = ep['comment']      # first comment; only Instagram / YouTube themselves can pin it
+        cover = ROOT / 'covers' / f'ep-{n:03d}.jpg'; cover = cover if ep.get('cover') and cover.exists() else None
+        ig, ig_meta = out, dict(meta)
+        if cover:
+            try: ig_meta['thumbOffsetMs'] = add_cover(out, cover, RENDERS / f'ep-{n:03d}-instagram.mp4'); ig = RENDERS / f'ep-{n:03d}-instagram.mp4'
+            except Exception as ex: log('cover skipped, the reel still goes out:', ex)
+        if 'thumbOffsetMs' not in ig_meta: ig_meta['thumbOffsetMs'] = 1600    # the title frame, never a blank first frame
+        if POSTING['instagram_via'] == 'autoreel': link = upload_set(['Instagram', month], ig, ig_meta)
         else: link = upload(out, f'Ep {n:03d} - {ep.get("topic", "")}', post.get('title', ''), post.get('description', ''), post.get('tags', []))
         log('uploaded:', link)
         # YouTube: through AutoReel (YouTube / Shorts / <month>), only reels that pass every check in youtube_guard.py
@@ -486,7 +507,7 @@ def main():
             why = youtube_guard.check(n, ep, mode)
             if why: log('YouTube: skipped,', why)
             else:
-                try: log('YouTube:', upload_set(['YouTube', 'Shorts', month], out, meta)); youtube_guard.note(n)
+                try: log('YouTube:', upload_set(['YouTube', 'Shorts', month], out, meta, cover)); youtube_guard.note(n)
                 except Exception as ex: log('YouTube upload to Drive failed (Instagram is not affected):', ex)
         try: log('thumbnail:', upload_thumbnail(thumb, f'Ep {n:03d} - thumbnail.jpg'))
         except Exception as ex: log('thumbnail upload failed (video already uploaded):', ex)

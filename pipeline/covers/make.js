@@ -1,0 +1,6 @@
+// node make.js [024 ...]  ->  covers/ep-024.jpg (1080 x 1920; everything important is inside the 3:4 crop of the Instagram grid)
+const path=require('path'),fs=require('fs'),{chromium}=require(path.join(__dirname,'../../engine/node_modules/playwright'));
+(async()=>{const all=JSON.parse(fs.readFileSync(path.join(__dirname,'covers.json'))),ids=process.argv.slice(2).length?process.argv.slice(2):Object.keys(all),out=path.join(__dirname,'../../covers');fs.mkdirSync(out,{recursive:true});
+const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--allow-file-access-from-files']});
+for(const id of ids){const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.log('ERR',id,e.message);process.exitCode=1});await p.goto('file://'+path.join(__dirname,'cover.html'));await p.evaluate(()=>document.fonts.load('700 40px Poppins'));const k=all[id];await p.evaluate(D=>draw(D),k);await p.waitForTimeout(700);await p.evaluate(D=>{document.getElementById('c').getContext('2d').clearRect(0,0,1080,1920);draw(D)},k);await p.screenshot({path:path.join(out,`ep-${id}.jpg`),type:'jpeg',quality:92});await p.close();console.log(id)}
+await b.close()})()

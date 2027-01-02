@@ -1,0 +1,11 @@
+{
+ "024": {"fen":"3R2k1/5ppp/8/8/8/8/5PPP/6K1","f0":2,"top":8,"title":["RAJA","JAIL MEIN"],"sub":"Apne hi pyaadon ne band kiya","hl":{"f7":"#ffc531","g7":"#ffc531","h7":"#ffc531","g8":"#ff3a2c"},"arrow":["d8","g8","red"],"badge":["g8","#","red"]},
+ "025": {"big":["B","n"],"title":["OONT","VS GHODA"],"sub":"Aaj faisla hoga","mid":"VS"},
+ "026": {"big":["K","k"],"title":["269 CHAAL","20 GHANTE"],"sub":"Aur result?","mid":"?"},
+ "027": {"fen":"7k/8/8/6KP/8/3B4/8/8","f0":2,"top":8,"title":["GALAT","RANG"],"sub":"Oont zyada, phir bhi draw","hl":{"h8":"#ff3a2c","d3":"#ffc531"},"arrow":["d3","h7","gold"],"badge":["h8","½","red"]},
+ "029": {"fen":"rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR","f0":1,"top":8,"title":["RANI","FREE?"],"sub":"Do chaal baad checkmate","hl":{"d3":"#ffc531","d8":"#22c9b4"},"arrow":["d3","d8","gold"],"badge":["d8","!!","teal"]},
+ "030": {"fen":"rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPPKBP1R/R5k1","f0":0.9,"top":8,"Q":152,"title":["RAJA KI","YATRA"],"sub":"Seedha dushman ke ghar","hl":{"g8":"#ffc531","g1":"#ff3a2c"},"path":["g8","h7","h6","g5","f4","f3","g2","g1"],"badge":["g1","#","red"]},
+ "031": {"fen":"r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1","f0":2,"top":8,"title":["SAB KUCH","DE DIYA"],"sub":"Phir bhi jeeta","hl":{"f3":"#ffc531","f6":"#22c9b4"},"arrow":["f3","f6","gold"],"badge":["f6","!!","teal"]},
+ "032": {"fen":"1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1","f0":2,"top":6,"title":["BAS EK","CHAAL DOOR"],"sub":"Aur game haath se gaya","hl":{"f3":"#ff3a2c","g2":"#ff3a2c"},"arrow":["f3","g2","red"]},
+ "033": {"fen":"5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1","f0":2,"top":6,"title":["IS CHAAL PE","SONE KE SIKKE?"],"sub":"Marshall, 1912","hl":{"c3":"#ffc531","g3":"#22c9b4"},"arrow":["c3","g3","gold"],"badge":["g3","!!","teal"],"coins":true}
+}
