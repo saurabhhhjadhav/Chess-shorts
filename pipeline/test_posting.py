@@ -118,6 +118,11 @@ class Voice(unittest.TestCase):
             for l in e['lines']: s.assertEqual(len(R.soft_text(l['tts']).split()), len(l['tts'].split()))
 
 
+class Pace(unittest.TestCase):
+    def test_fast_take_is_slowed_to_the_usual_pace(s):
+        e = EPS[29]; n = R.natural_speed(e, 1, 9)[1]; s.assertLess(R.natural_speed(e, n / 10.5, 1.1)[0], 1.0); s.assertEqual(R.natural_speed(e, n / 8, 1.1)[0], 1.1)
+
+
 class Guide(unittest.TestCase):
     def test_pdf_is_instagram_only(s):
         src = (ROOT / 'pipeline' / 'run_episode.py').read_text(); s.assertIn("upload_set(['YouTube', 'Shorts', month], out, meta, cover)", src)

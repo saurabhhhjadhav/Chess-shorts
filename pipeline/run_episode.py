@@ -212,7 +212,7 @@ def _tempo(a, k):
     return np.frombuffer(r.stdout, dtype=np.float32).copy()
 
 
-def even_pace(audio, tokens, words, target, most=1.18):
+def even_pace(audio, tokens, words, target, most=1.12):
     """Speed up only the phrases (3+ words) that are clearly slower than the episode's usual pace, never past that pace."""
     import numpy as np
     if len(tokens) != len(words): return audio, words, []
@@ -275,6 +275,15 @@ def calm(raw, mine, most_db=1.5):
     top = lambda v: float(np.percentile(v, 98) - np.median(v)); log(f'  voice levelled: loudest words were {top(before):.1f} dB above normal, now {top(after):.1f} dB'); return out
 
 
+PACE = 9.8      # letters a second in the finished voice, gaps included: the pace of the Shorts from December 30 to January 2
+
+
+def natural_speed(ep, seconds, wanted):
+    """Some takes are spoken faster than others. Keep the usual speed, but never let the finished voice run past PACE."""
+    n = sum(1 for ln in ep['lines'] for _, x in parts_of(ln['tts']) for c in spoken(soft_text(x))[0] if c.isalnum() or '\u0900' <= c <= '\u0963')
+    return round(max(.94, min(wanted, PACE * seconds / n)), 3), n / seconds
+
+
 def take_id(texts, voice, model, vs):
     import hashlib
     return hashlib.sha1(json.dumps([texts, voice, model, vs], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
@@ -290,7 +299,7 @@ def voice_elevenlabs(ep):
     segs = [(i, who, t) for i, ln in enumerate(ep['lines']) for who, t in parts_of(soft_text(ln['tts']).replace('...', '…'))]
     said = [spoken(t) for _, _, t in segs]; toks = [heard(*x) for x in said]; texts = [t for t, _ in said]
     # a take that was already paid for and approved is used again: takes/<id>.npz
-    raw = []; tid = take_id(texts, voice, model, vs); kept = ROOT / 'takes' / f'{tid}.npz'
+    raw = []; tid = take_id(texts, voice, model, vs); kept = Path(os.environ['TAKE']) if os.environ.get('TAKE') else ROOT / 'takes' / f'{tid}.npz'
     if kept.exists():
         z = np.load(kept); raw = [(z[f'a{n}'].astype(np.float32) / 32767, [tuple(x) for x in z[f'w{n}']]) for n in range(len(segs))]; log(f'voice: using the approved take {tid}, no credits spent')
     for n, (i, who, _) in enumerate(segs if not raw else []):
@@ -456,7 +465,7 @@ def add_cover(video, cover, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', type=int); ap.add_argument('--file'); ap.add_argument('--voice', default='auto', choices=['auto', 'free', 'elevenlabs'])
-    ap.add_argument('--audio'); ap.add_argument('--slot', choices=['morning', 'evening']); ap.add_argument('--no-upload', action='store_true')
+    ap.add_argument('--audio'); ap.add_argument('--slot', choices=['morning', 'evening']); ap.add_argument('--no-upload', action='store_true'); ap.add_argument('--voice-only', action='store_true')
     a = ap.parse_args()
     import numpy as np, soundfile as sf
     state = json.loads(STATE.read_text()) if STATE.exists() else {'next_ep': 1, 'log': []}
@@ -468,7 +477,7 @@ def main():
     if not epf.exists(): raise SystemExit(f'No episode file for episode {n}: {epf.name}. Add it, then re-run.')
     ep = json.loads(epf.read_text()); validate(ep)
     log(f'episode {n}: {ep.get("topic")}')
-    if not a.no_upload: check_folders(json.loads((ROOT / 'pipeline' / 'posting.json').read_text()))
+    if not (a.no_upload or a.voice_only): check_folders(json.loads((ROOT / 'pipeline' / 'posting.json').read_text()))
 
     if BUILD.exists(): shutil.rmtree(BUILD)
     BUILD.mkdir(); shutil.copytree(ENGINE / 'web', BUILD / 'web'); shutil.copytree(ENGINE / 'tools', BUILD / 'tools')
@@ -484,6 +493,9 @@ def main():
         log(f'voice: {mode}')
         audio, line_times = voice_elevenlabs(ep) if mode == 'elevenlabs' else voice_free(ep)
     speed = float(ep.get('speed', os.environ.get('VOICE_SPEED', '1.0' if mode == 'elevenlabs' else '1.0')))
+    if mode == 'elevenlabs':
+        if a.voice_only: log('voice made'); return
+        was = speed; speed, rate = natural_speed(ep, len(audio) / SR_V, speed); log(f'pace: {rate:.1f} letters a second as spoken, speed x{speed} (asked x{was})')
     raw = BUILD / 'voice_raw.wav'; sf.write(raw, audio, SR_V)
     voice_wav = BUILD / 'voice.wav'
     filt = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90'

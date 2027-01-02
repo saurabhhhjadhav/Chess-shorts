@@ -1,0 +1,33 @@
+name: Make voices early
+
+# Push takes/request.json, for example {"eps": [30, 31]}: makes only the voices, so they can be heard and approved before the day.
+# Nothing is rendered or posted. It has its own queue, so it never gets in the way of the daily reels.
+on:
+  push:
+    branches: [main]
+    paths: ['takes/request.json']
+permissions:
+  contents: read
+concurrency:
+  group: voices
+  cancel-in-progress: false
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL || 'eleven_multilingual_v2' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: 'pip' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt
+      - name: Make the voices
+        run: |
+          for n in $(python -c "import json;print(*json.load(open('takes/request.json'))['eps'])"); do
+            mkdir -p out/$n && python pipeline/run_episode.py --ep $n --voice elevenlabs --voice-only && (mv renders/take-*.npz out/$n/ 2>/dev/null || true)
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: takes, path: out/, retention-days: 14 }
