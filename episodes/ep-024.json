@@ -151,13 +151,13 @@
    ]
   },
   {
-   "text": "Ye video us dost ko bhej do, jiska raja hamesha jail mein milta hai. Aur follow kar lo.",
-   "tts": "ये वीडियो उस दोस्त को भेज दो, जिसका राजा हमेशा जेल में मिलता है। और फ़ॉलो कर लो।",
+   "text": "Ye video us dost ko bhej do, jiska raja hamesha jail mein milta hai.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जिसका राजा हमेशा जेल में मिलता है।",
    "scenes": [
     {
      "type": "follow_poster",
      "sub": "Raja ko azaad karo",
-     "tapAt": "follow",
+     "tapAt": "milta",
      "piece": "k",
      "wall": [
       "#8a93a3",
@@ -166,7 +166,8 @@
      "head": "ROZ EK RAAZ",
      "headSize": 92
     }
-   ]
+   ],
+   "full_tts": "ये वीडियो उस दोस्त को भेज दो, जिसका राजा हमेशा जेल में मिलता है। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

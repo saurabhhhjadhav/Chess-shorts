@@ -173,8 +173,8 @@
    ]
   },
   {
-   "text": "0 se 1500 ki poori guide free mein chahiye? PDF comment karo, main DM kar dunga. Aur follow kar lo.",
-   "tts": "ज़ीरो से पंद्रह सौ की पूरी गाइड फ़्री में चाहिए? पी डी एफ़ कमेंट करो, मैं डी एम कर दूँगा। और फ़ॉलो कर लो।",
+   "text": "PDF comment karo, main DM kar dunga. Aur follow kar lo.",
+   "tts": "पी डी एफ़ कमेंट करो, मैं डी एम कर दूँगा। और फ़ॉलो कर लो।",
    "scenes": [
     {
      "type": "pdf_poster",
@@ -183,7 +183,8 @@
       "#161006"
      ]
     }
-   ]
+   ],
+   "full_tts": "ज़ीरो से पंद्रह सौ की पूरी गाइड फ़्री में चाहिए? पी डी एफ़ कमेंट करो, मैं डी एम कर दूँगा। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

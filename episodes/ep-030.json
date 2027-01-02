@@ -213,13 +213,13 @@
    ]
   },
   {
-   "text": "Ye video us dost ko bhej do, jo paanch minute bolke teen ghante baad aata hai. Aur follow kar lo.",
-   "tts": "ये वीडियो उस दोस्त को भेज दो, जो पाँच मिनट बोलके तीन घंटे बाद आता है। और फ़ॉलो कर लो।",
+   "text": "Ye video us dost ko bhej do, jo paanch minute bolke teen ghante baad aata hai.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जो पाँच मिनट बोलके तीन घंटे बाद आता है।",
    "scenes": [
     {
      "type": "follow_poster",
      "sub": "Ghar pe raho, safe raho",
-     "tapAt": "follow",
+     "tapAt": "aata",
      "piece": "k",
      "wall": [
       "#6b2a2a",
@@ -228,7 +228,8 @@
      "head": "ASLI GAMES",
      "headSize": 92
     }
-   ]
+   ],
+   "full_tts": "ये वीडियो उस दोस्त को भेज दो, जो पाँच मिनट बोलके तीन घंटे बाद आता है। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

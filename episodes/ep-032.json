@@ -203,13 +203,13 @@
    ]
   },
   {
-   "text": "Ye video us dost ko bhej do, jiski train hamesha chhoot jaati hai. Aur follow kar lo.",
-   "tts": "ये वीडियो उस दोस्त को भेज दो, जिसकी ट्रेन हमेशा छूट जाती है। और फ़ॉलो कर लो।",
+   "text": "Ye video us dost ko bhej do, jiski train hamesha chhoot jaati hai.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जिसकी ट्रेन हमेशा छूट जाती है।",
    "scenes": [
     {
      "type": "follow_poster",
      "sub": "Time pe aana",
-     "tapAt": "follow",
+     "tapAt": "jaati",
      "piece": "q",
      "wall": [
       "#1f5a3a",
@@ -218,7 +218,8 @@
      "head": "ASLI GAMES",
      "headSize": 92
     }
-   ]
+   ],
+   "full_tts": "ये वीडियो उस दोस्त को भेज दो, जिसकी ट्रेन हमेशा छूट जाती है। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

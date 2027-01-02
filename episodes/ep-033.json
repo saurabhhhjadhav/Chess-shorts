@@ -219,13 +219,13 @@
    ]
   },
   {
-   "text": "Ye video us dost ko bhej do, jo hamesha aakhri samosa utha leta hai. Aur follow kar lo.",
-   "tts": "ये वीडियो उस दोस्त को भेज दो, जो हमेशा आख़री समोसा उठा लेता है। और फ़ॉलो कर लो।",
+   "text": "Ye video us dost ko bhej do, jo hamesha aakhri samosa utha leta hai.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जो हमेशा आख़री समोसा उठा लेता है।",
    "scenes": [
     {
      "type": "follow_poster",
      "sub": "Samosa chhod do",
-     "tapAt": "follow",
+     "tapAt": "leta",
      "piece": "q",
      "wall": [
       "#2b4a8a",
@@ -234,7 +234,8 @@
      "head": "ASLI GAMES",
      "headSize": 92
     }
-   ]
+   ],
+   "full_tts": "ये वीडियो उस दोस्त को भेज दो, जो हमेशा आख़री समोसा उठा लेता है। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

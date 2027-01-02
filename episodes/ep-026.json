@@ -101,13 +101,13 @@
    ]
   },
   {
-   "text": "Ye video us dost ko bhej do, jo ek chaal mein aadha ghanta lagaata hai. Aur follow kar lo.",
-   "tts": "ये वीडियो उस दोस्त को भेज दो, जो एक चाल में आधा घंटा लगाता है। और फ़ॉलो कर लो।",
+   "text": "Ye video us dost ko bhej do, jo ek chaal mein aadha ghanta lagaata hai.",
+   "tts": "ये वीडियो उस दोस्त को भेज दो, जो एक चाल में आधा घंटा लगाता है।",
    "scenes": [
     {
      "type": "follow_poster",
      "sub": "Jaldi chalo bhai",
-     "tapAt": "follow",
+     "tapAt": "lagaata",
      "piece": "k",
      "wall": [
       "#8f7a5a",
@@ -116,7 +116,8 @@
      "head": "CHAL BHI DO!",
      "headSize": 84
     }
-   ]
+   ],
+   "full_tts": "ये वीडियो उस दोस्त को भेज दो, जो एक चाल में आधा घंटा लगाता है। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

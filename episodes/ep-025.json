@@ -299,22 +299,23 @@
    ]
   },
   {
-   "text": "Tum kis team mein ho? Comment mein likho. Aur follow kar lo.",
-   "tts": "तुम किस टीम में हो? कमेंट में लिखो। और फ़ॉलो कर लो।",
+   "text": "Tum kis team mein ho? Comment mein likho.",
+   "tts": "तुम किस टीम में हो? कमेंट में लिखो।",
    "scenes": [
     {
      "type": "follow_poster",
      "sub": "Team Oont ya Team Ghoda?",
-     "tapAt": "follow",
+     "tapAt": "mein",
      "piece": "b",
      "wall": [
       "#2a4f9a",
       "#5a1512"
      ],
      "head": "TUMHARI TEAM?",
-     "headSize": 78
+     "headSize": 70
     }
-   ]
+   ],
+   "full_tts": "तुम किस टीम में हो? कमेंट में लिखो। और फ़ॉलो कर लो।"
   }
  ],
  "bg": [

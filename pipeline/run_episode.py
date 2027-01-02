@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE, BUILD, RENDERS, STATE = ROOT / 'engine', ROOT / 'build', ROOT / 'renders', ROOT / 'state' / 'progress.json'
 CACHE = Path(os.environ.get('CHESS_SHORTS_CACHE', Path.home() / '.cache' / 'chess-shorts'))
-OUTRO = 1.0
+OUTRO = 0.3      # seconds after the last word: no dead air, the reel loops straight away
 SR_V = 44100
 norm = lambda w: re.sub(r"[^a-z0-9]+", '', w.lower())
 
@@ -299,7 +299,7 @@ def voice_elevenlabs(ep):
     model = os.environ.get('ELEVENLABS_MODEL', 'eleven_multilingual_v2')
     vs = ep.get('voice_settings', {'stability': 0.58, 'similarity_boost': 0.8, 'style': 0.18, 'use_speaker_boost': True})
     quiet = {**vs, 'stability': max(.72, vs.get('stability', .5)), 'style': min(.05, vs.get('style', 0))}      # lines with check, checkmate or counting
-    segs = [(i, who, t) for i, ln in enumerate(ep['lines']) for who, t in parts_of(soft_text(ln['tts']).replace('...', '…'))]
+    segs = [(i, who, t) for i, ln in enumerate(ep['lines']) for who, t in parts_of(soft_text(ln.get('full_tts') or ln['tts']).replace('...', '…'))]
     said = [spoken(t) for _, _, t in segs]; toks = [heard(*x) for x in said]; texts = [t for t, _ in said]
     # a take that was already paid for and approved is used again: takes/<id>.npz
     raw = []; tid = take_id(texts, voice, model, vs); kept = Path(os.environ['TAKE']) if os.environ.get('TAKE') else ROOT / 'takes' / f'{tid}.npz'
@@ -319,6 +319,16 @@ def voice_elevenlabs(ep):
     if not kept.exists(): RENDERS.mkdir(exist_ok=True); np.savez_compressed(RENDERS / f'take-{tid}.npz', **{f'a{n}': (np.clip(a, -1, 1) * 32767).astype(np.int16) for n, (a, _) in enumerate(raw)}, **{f'w{n}': np.array(w, float) for n, (_, w) in enumerate(raw)})
     mine = [n for n, sg in enumerate(segs) if not sg[1]]
     raw = calm(raw, mine)
+    # a line can use just a part of an existing take: full_tts is what was recorded, tts the part that stays
+    for n, (i, who, _) in enumerate(segs):
+        ln = ep['lines'][i]
+        if not ln.get('full_tts'): continue
+        bare = lambda x: re.sub(r'[^\w\u0900-\u097f]', '', x); part = heard(*spoken(soft_text(ln['tts']))); k = len(part); a, w = raw[n]
+        at = next((j for j in range(len(w) - k + 1) if [bare(x) for x in toks[n][j:j + k]] == [bare(x) for x in part]), None)
+        if at is None or len(w) != len(toks[n]): raise SystemExit(f'line {i}: tts is not a part of full_tts')
+        s = max(0.0, w[at][0] - .04) if not at else max((w[at - 1][1] + w[at][0]) / 2, w[at][0] - .05); e = len(a) / SR_V if at + k == len(w) else min((w[at + k - 1][1] + w[at + k][0]) / 2, w[at + k - 1][1] + .08)
+        x = a[int(s * SR_V):int(e * SR_V)].copy(); f = int(.015 * SR_V); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        raw[n] = (x, [(max(0, b - s), c - s) for b, c in w[at:at + k]]); toks[n] = part; texts[n] = ln['tts']; log(f'  line {i}: {len(a) / SR_V:.1f}s cut to {len(x) / SR_V:.1f}s')
     # short pauses, like the long videos: inside a line at most .42 s (cut to .28), between lines about .28
     full = sum(len(a) for a, _ in raw); tight = []
     for a, w in raw: a, f = squeeze(a, .42, .28); tight.append((a, [(f(x), f(y)) for x, y in w]))
@@ -335,7 +345,9 @@ def voice_elevenlabs(ep):
             for ph, k in done: log(f'  slow phrase x{k}: {ph}')
         lines[i] += [(s + t, e + t) for s, e in w]
         p = float(ln.get('pause_after', 0)); old = (0.45 if re.search(r'[.?!।]["”]*$', texts[n]) else 0.25) + p if ends else 0.2
-        gap = min(old, .28 + min(.3, .4 * p)) if ends else .2; ep['_cut'] += old - gap
+        gap = min(old, .28 + min(.3, .4 * p)) if ends else .2
+        if ends and i == len(ep['lines']) - 2: gap = min(gap, .12)      # straight into the outro
+        ep['_cut'] += old - gap
         parts += [a, np.zeros(int(gap * SR_V), np.float32)]; t += len(a) / SR_V + gap
         log(f'  line {i}{" (" + who + ")" if who else ""}: {len(a) / SR_V:.1f}s')
     return np.concatenate(parts), lines
@@ -517,7 +529,7 @@ def main():
     if not (0.4 * exp < vdur < 2.5 * exp): raise SystemExit(f'voice length {vdur:.1f}s looks wrong (expected ~{exp:.0f}s): refusing to publish')
 
     words, lines = map_words(ep, line_times)
-    end = round(max(vdur, lines[-1]['end']) + OUTRO, 3)
+    end = round(lines[-1]['end'] + OUTRO, 3)
     (data / 'episode.js').write_text('const EP = ' + json.dumps(ep, ensure_ascii=False) + ';\n')
     (data / 'timing.js').write_text('const WORDS = ' + json.dumps(words, ensure_ascii=False) + ';\nconst LINES = ' + json.dumps(lines) + f';\nconst END = {end};\n')
 
