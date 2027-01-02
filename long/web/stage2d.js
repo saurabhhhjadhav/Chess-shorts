@@ -51,5 +51,5 @@
     P(c, 'M938,722 L988,628 Q996,620 1003,630 L1046,718 Q992,738 938,722Z', '#e09a45', 0); P(c, 'M992,624 L1003,630 L1046,718 Q1022,728 1002,729Z', '#c67d2c', 0); P(c, 'M938,722 L988,628 Q996,620 1003,630 L1046,718 Q992,738 938,722Z', null); P(c, 'M994,628 Q990,680 1002,728', null, 4); steam(c, 990, 605, t);
     if (dr > 0) for (let i = 0; i < 13; i++) { const f = clamp((dr - i * .035) / .22); if (f > 0) { const Y = lerp(-60, 742 - i * 20, f * f), X = 800 + Math.sin(i * 2.1) * 6; O(c, X, Y, 78, 16, i % 3 ? '#fff' : '#ffc933', 6); O(c, X, Y - 3, 48, 7, null, 3); } }
   }
-  window.STAGE2 = { draw(c, j, t, o) { c.save(); const k = ease(clamp(t / 8)), z = lerp(1, 1.07, k); c.translate(960, 620); c.scale(z, z); c.translate(-960, -620); (j === 'gate' ? gate : samosa)(c, t, o); c.restore(); } };
+  window.STAGE2 = { person, stand, tree, draw(c, j, t, o) { c.save(); const k = ease(clamp(t / 8)), z = lerp(1, 1.07, k); c.translate(960, 620); c.scale(z, z); c.translate(-960, -620); (j === 'gate' ? gate : samosa)(c, t, o); c.restore(); } };
 })();
